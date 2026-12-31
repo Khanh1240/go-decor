@@ -5,16 +5,19 @@ window.GD = (() => {
   const mode = C.url && C.key ? 'supabase' : isAdmin || /[?&]demo/.test(location.search) ? 'demo' : 'static';
   const STATUS = {moi:'Chờ thanh toán',chokiem:'Chờ kiểm tra tiền',xacnhan:'Đã xác nhận',donggoi:'Đang đóng gói',danggiao:'Đang giao',hoanthanh:'Đã giao',huy:'Đã đóng',hoan:'Hoàn hàng'};
   const CHANNEL = {web:'Web',shopee:'Shopee',zalo:'Zalo',instagram:'Instagram',threads:'Threads',khac:'Khác'};
-  const DEF = {public:{links:{shopee:'https://shopee.vn/tiemgodecor.since2026',zalo:'',instagram:'',threads:''},ship_fee:14000,free_ship_min:null,pay:{bin:'',acc:'',name:''},banner:''},private:{low_stock:5,last_backup:'',fees:{web:0,shopee:0,zalo:0,instagram:0,threads:0,khac:0}}};
+  const DEF = {public:{links:{shopee:'https://shopee.vn/tiemgodecor.since2026',zalo:'',instagram:'',threads:''},ship_fee:14000,ship_tiers:[{from:11,fee:20000},{from:20,fee:25000}],free_ship_min:null,pay:{bin:'',acc:'',name:''},banner:''},private:{low_stock:5,last_backup:'',fees:{web:0,shopee:0,zalo:0,instagram:0,threads:0,khac:0}}};
   const clone = o => JSON.parse(JSON.stringify(o)), now = () => new Date().toISOString();
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2);
-  const settings = rows => ({public:{...clone(DEF.public),...(rows.public||{}),links:{...DEF.public.links,...(rows.public?.links||{})},pay:{...DEF.public.pay,...(rows.public?.pay||{})}},private:{...clone(DEF.private),...(rows.private||{}),fees:{...DEF.private.fees,...(rows.private?.fees||{})}}});
+  const settings = rows => ({public:{...clone(DEF.public),...(rows.public||{}),ship_tiers:rows.public?.ship_tiers||[],links:{...DEF.public.links,...(rows.public?.links||{})},pay:{...DEF.public.pay,...(rows.public?.pay||{})}},private:{...clone(DEF.private),...(rows.private||{}),fees:{...DEF.private.fees,...(rows.private?.fees||{})}}});
   const live = (m,t=Date.now()) => m.active && (!m.starts_at || +new Date(m.starts_at)<=t) && (!m.ends_at || +new Date(m.ends_at)>t);
   // Giá sau chương trình giảm tự động. Phải khớp với hàm price_of trong schema.sql
   function price(p, promos){
     let best=0; for(const m of promos) if(m.kind==='sale' && live(m) && (m.scope==='all'||m.scope===p.theme||m.scope===p.id)) best=Math.max(best,m.value);
     return best ? Math.round(p.price*(100-best)/100/100)*100 : p.price;
   }
+  // Phí giao theo số phần trong đơn. Phải khớp với hàm ship_of trong schema.sql
+  const ship = (S,n) => S.ship_fee==null ? S.ship_fee : (S.ship_tiers||[]).filter(t=>n>=t.from).sort((a,b)=>b.from-a.from)[0]?.fee ?? S.ship_fee;
+  const shipRows = S => { if(S.ship_fee==null) return []; const T=[{from:1,fee:S.ship_fee},...(S.ship_tiers||[]).slice().sort((a,b)=>a.from-b.from)]; return T.map((t,i)=>[T.length<2?'Mỗi đơn':T[i+1]?`${t.from} đến ${T[i+1].from-1} phần`:`Từ ${t.from} phần`,t.fee]) };
   const cut = (m,sub) => Math.min(sub, m.unit==='percent' ? Math.round(sub*m.value/100/100)*100 : m.value);
   const phone = s => { s=String(s||'').replace(/[^\d+]/g,'').replace(/^\+?84/,'0'); return /^0\d{9}$/.test(s) ? s : ''; };
   const err = m => { throw new Error(m) };
@@ -55,6 +58,7 @@ window.GD = (() => {
   const fresh = () => { const d=clone(read()); let n=0; for(const o of d.orders) if(o.status==='moi'&&o.expires_at&&new Date(o.expires_at)<new Date()){ release(d,o,'Trả kho, đơn '+o.code); o.status='huy'; o.events.push({status:'huy',at:now(),note:'Quá 30 phút chưa chuyển khoản'}); n++ } if(n) write(d); return d };
   const off = s => s==='huy'||s==='hoan';
 
+  const say = (d,c,who,body) => { d.chat_msgs.push({id:Math.max(0,...d.chat_msgs.map(m=>m.id))+1,chat_id:c.id,who,body,at:now()}); c.last_who=who; c.last_body=body.slice(0,120); c.updated_at=now() };
   const demo = {
     async shop(){ const d=fresh(); return {products:d.products.filter(p=>p.active).sort((a,b)=>a.sort-b.sort),promos:d.promos.filter(m=>m.kind!=='code'&&live(m)),settings:d.settings.public} },
     async checkCode(c,sub){ const m=read().promos.find(m=>m.kind==='code'&&live(m)&&m.code===String(c).trim().toUpperCase()); if(!m) err('Mã này không đúng hoặc đã hết hạn.'); if(sub<m.min_total) err('Mã này dùng cho đơn từ '+m.min_total.toLocaleString('vi-VN')+'đ.'); return cut(m,sub) },
@@ -62,11 +66,19 @@ window.GD = (() => {
       const d=fresh(), ph=phone(o.phone); if(!d.settings.public.pay?.acc) err('Shop chưa mở nhận đơn trên web. Bạn nhắn shop giúp nhé.'); if(!o.name?.trim()) err('Bạn chưa nhập tên.'); if(!ph) err('Số điện thoại cần đủ 10 số.'); if((o.address||'').trim().length<8) err('Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường.'); if(!o.items?.length) err('Bạn chưa chọn mẫu nào.');
       const items=o.items.map(i=>{ const p=d.products.find(x=>x.id===i.id&&x.active); if(!p) err('Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.'); if(p.stock!=null&&p.stock<i.qty) err(p.name+' chỉ còn '+p.stock+' cái.'); return {product_id:p.id,name:p.name,price:price(p,d.promos),cost:d.costs[p.id]??null,qty:i.qty,variant:''} });
       const subtotal=items.reduce((a,x)=>a+x.price*x.qty,0); let discount=0; if(o.code){ discount=await demo.checkCode(o.code,subtotal); d.promos.find(m=>m.code===o.code.trim().toUpperCase()).used++ }
-      const S=d.settings.public, ship=S.free_ship_min&&subtotal-discount>=S.free_ship_min?0:S.ship_fee, n=norm({id:uid(),code:code(),created_at:now(),channel:'web',status:'moi',customer_name:o.name.trim(),phone:ph,address:o.address.trim(),note:(o.note||'').trim(),admin_note:'',subtotal,discount,ship_fee:ship,promo_code:o.code?o.code.trim().toUpperCase():'',pay_method:'ck',paid:false,held:false,expires_at:new Date(Date.now()+18e5).toISOString(),carrier:'',tracking:'',items,events:[{status:'moi',at:now(),note:''}]});
+      const S=d.settings.public, fee=S.free_ship_min&&subtotal-discount>=S.free_ship_min?0:ship(S,items.reduce((a,x)=>a+x.qty,0)), n=norm({id:uid(),code:code(),created_at:now(),channel:'web',status:'moi',customer_name:o.name.trim(),phone:ph,address:o.address.trim(),note:(o.note||'').trim(),admin_note:'',subtotal,discount,ship_fee:fee,promo_code:o.code?o.code.trim().toUpperCase():'',pay_method:'ck',paid:false,held:false,expires_at:new Date(Date.now()+18e5).toISOString(),carrier:'',tracking:'',items,events:[{status:'moi',at:now(),note:''}]});
       hold(d,n,'Đơn '+n.code); d.orders.unshift(n); write(d); return {code:n.code,total:n.total};
     },
     async track(c,p){ const o=fresh().orders.find(o=>o.code===String(c).trim().toUpperCase()&&o.phone===phone(p)); return o?{...o,left:o.status==='moi'&&o.expires_at?Math.max(0,Math.round((new Date(o.expires_at)-Date.now())/1000)):null}:null },
     async claim(c,p){ const d=fresh(), o=d.orders.find(o=>o.code===String(c).trim().toUpperCase()&&o.phone===phone(p)); if(!o) err('Không thấy đơn này.'); if(o.status!=='moi'&&o.status!=='huy') return; let n='Khách báo đã chuyển khoản'; if(o.status==='huy'){ if(!o.expires_at||Date.now()-new Date(o.expires_at)>864e5||o.events.some(e=>e.status==='chokiem')) err('Đơn này đã đóng. Nếu bạn đã chuyển tiền, nhắn shop kèm mã đơn nhé.'); n+=', sau khi đơn đã đóng'; try{ hold(d,o,'Mở lại đơn '+o.code) }catch(e){ n+='. Kho không đủ hàng' } } o.status='chokiem'; o.events.push({status:'chokiem',at:now(),note:n}); write(d) },
+    async chatPoll(t,since=0){ const d=read(), c=(d.chats||[]).find(c=>c.token===t); return c?{name:c.name,msgs:d.chat_msgs.filter(m=>m.chat_id===c.id&&m.id>since)}:null },
+    async chatSend(o){ const d=clone(read()), b=(o.body||'').trim(); d.chats=d.chats||[]; d.chat_msgs=d.chat_msgs||[]; let c; if(!b) err('Bạn chưa nhập tin nhắn.'); if(o.token){ c=d.chats.find(c=>c.token===o.token); if(!c) return null } else { if(!o.name?.trim()) err('Bạn chưa nhập tên.'); if(o.phone?.trim()&&!phone(o.phone)) err('Số điện thoại cần đủ 10 số.'); c={id:uid(),token:uid(),name:o.name.trim(),phone:phone(o.phone),created_at:now(),unread:0}; d.chats.push(c) }
+      say(d,c,'khach',b); c.unread++; write(d); return {...await demo.chatPoll(c.token,o.since),token:c.token} },
+    async chats(){ return clone(read().chats||[]).sort((a,b)=>a.updated_at<b.updated_at?1:-1) },
+    async msgs(cid,after=0){ return (read().chat_msgs||[]).filter(m=>m.chat_id===cid&&m.id>after) },
+    async chatReply(cid,b){ const d=clone(read()), c=d.chats.find(c=>c.id===cid); if(!c) err('Cuộc chat này đã bị xóa.'); say(d,c,'shop',b.trim()); write(d) },
+    async chatRead(cid,upto){ const d=clone(read()), c=d.chats.find(c=>c.id===cid); if(!c) return; c.unread=d.chat_msgs.filter(m=>m.chat_id===cid&&m.who==='khach'&&m.id>upto).length; write(d) },
+    async delChat(cid){ const d=clone(read()); d.chats=d.chats.filter(c=>c.id!==cid); d.chat_msgs=d.chat_msgs.filter(m=>m.chat_id!==cid); write(d) },
     async session(){ return {email:'Dữ liệu mẫu'} }, async login(){}, async logout(){},
     async load(){ const d=fresh(); return {...d,settings:settings(d.settings)} },
     async saveProduct(p,cost){ const d=clone(read()), i=d.products.findIndex(x=>x.id===p.id), old=d.products[i]; if(old&&old.stock!=null&&p.stock!=null&&old.stock!==p.stock) d.moves.unshift({id:uid(),product_id:p.id,delta:p.stock-old.stock,reason:'Sửa số tồn',at:now()}); i<0?d.products.push(p):d.products[i]=p; if(cost==null) delete d.costs[p.id]; else d.costs[p.id]=cost; write(d) },
@@ -98,6 +110,10 @@ window.GD = (() => {
   const supa = {
     async shop(){ const d=await rpc('shop_data'); return {products:d.products.map(p=>({...p,active:true})),promos:d.promos,settings:settings({public:d.settings}).public} },
     checkCode:(c,sub)=>rpc('check_code',{c,sub}), placeOrder:o=>rpc('place_order',{o}), track:(c,p)=>rpc('track_order',{c,p}), claim:(c,p)=>rpc('claim_paid',{c,p}),
+    chatPoll:(t,since=0)=>rpc('chat_poll',{t,since}), chatSend:o=>rpc('chat_send',{t:o.token||null,nm:o.name||'',ph:o.phone||'',b:o.body,since:o.since||0}),
+    chats:since=>{ let x=cl().from('chats').select('id,name,phone,created_at,updated_at,last_who,last_body,unread'); if(since) x=x.gte('updated_at',since); return q(x.order('updated_at',{ascending:false}).limit(200)) },
+    msgs:(cid,after=0)=>q(cl().from('chat_msgs').select('id,who,body,at').eq('chat_id',cid).gt('id',after).order('id',{ascending:false}).limit(200)).then(L=>L.reverse()),
+    chatReply:(cid,b)=>q(cl().rpc('chat_reply',{cid,b})), chatRead:(cid,upto)=>q(cl().rpc('chat_read',{cid,upto})), delChat:cid=>q(cl().from('chats').delete().eq('id',cid)),
     async session(){ const {data}=await cl().auth.getSession(); if(!data.session) return null; if(!await q(cl().rpc('is_admin'))){ await cl().auth.signOut(); err('Tài khoản này chưa được cấp quyền quản trị.') } return {email:data.session.user.email} },
     async login(email,password){ const {error}=await cl().auth.signInWithPassword({email,password}); if(error) err('Email hoặc mật khẩu chưa đúng.') }, async logout(){ await cl().auth.signOut() },
     // Bảng nhỏ tải lại sau mỗi lần sửa. Đơn hàng thì chỉ tải phần mới thay đổi, để ít tốn băng thông.
@@ -124,5 +140,5 @@ window.GD = (() => {
     saveSettings:s=>q(cl().from('settings').upsert([{key:'public',value:s.public},{key:'private',value:s.private}]))
   };
   const stat = {async shop(){ return {products:clone(window.GD_SEED),promos:[],settings:clone(DEF.public)} }};
-  return {mode,STATUS,CHANNEL,BANKS,vietqr,price,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
+  return {mode,STATUS,CHANNEL,BANKS,vietqr,price,ship,shipRows,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
 })();

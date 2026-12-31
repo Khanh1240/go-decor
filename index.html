@@ -246,12 +246,11 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0}footer .i
 <dl>
 <div><dt>Thanh toán</dt><dd><p>Shop không hỗ trợ thanh toán khi nhận hàng (COD).</p><ul>
 <li><b>Đơn đặt trên web</b>Chuyển khoản trước 100% tiền hàng và phí giao, trong 30 phút từ lúc đặt.</li>
-<li><b>Đơn hỏa tốc trong ngày, nhắn shop để đặt</b>Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.</li>
-<li><b>Hàng order, nhắn shop để đặt</b>Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.</li></ul></dd></div>
+<li><b>Đơn hỏa tốc trong ngày, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.</li>
+<li><b>Hàng order, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.</li></ul></dd></div>
 <div><dt>Vận chuyển</dt><dd><ul>
-<li><b>Đơn đặt trên web</b>Giao qua SPX, <span id="cs-ship">14.000đ</span> một đơn, đồng giá cả nước.</li>
-<li><b>Đơn nội thành trong ngày, nhắn shop để đặt</b>Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.</li>
-<li><b>Đơn giao thường, nhắn shop để đặt</b>Giao qua SPX, phí 14.000đ đến 25.000đ.</li></ul></dd></div>
+<li><b>Đơn đặt trên web</b>Giao qua SPX, phí tính theo số phần. <span id="cs-ship">1 đến 10 phần: 14.000đ; 11 đến 19 phần: 20.000đ; từ 20 phần: 25.000đ</span>. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.</li>
+<li><b>Đơn nội thành trong ngày, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.</li></ul></dd></div>
 <div><dt>Hỗ trợ sau khi mua</dt><dd><ul>
 <li><b>Quay video khi nhận hàng</b>Quay từ lúc hàng còn nguyên seal tới khi mở xong, thấy rõ tình trạng hàng.</li>
 <li><b>Shop nhận đổi trả</b>Khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.</li>
@@ -265,12 +264,28 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0}footer .i
 </style>
 <section id="hoi-dap"><div class="in faq"><div><h2>Thắc mắc thường gặp</h2><label class="tim">Tìm câu trả lời<input id="tim" type="search" placeholder="Ví dụ: phí giao, vỡ, mã đơn"></label></div><div><div id="faq"></div><p id="tim0" role="status"></p></div></div></section>
 </main>
+<style>
+.lc{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}footer .lc{display:block;padding:6px 0}
+#nhan{position:fixed;right:clamp(14px,3vw,28px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 0 0 3px #fff,0 8px 22px rgba(var(--sh),.35)}#nhan i{width:12px;height:12px;border-radius:50%;background:var(--main)}
+#chat{position:fixed;z-index:10;right:clamp(14px,3vw,28px);bottom:16px;width:min(380px,calc(100vw - 28px));height:min(580px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px rgba(var(--sh),.45);animation:chat 200ms var(--out)}@keyframes chat{from{opacity:0;transform:translateY(14px)}}
+.ct{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px;background:var(--main)}.ct h2{font-size:22px}.ct .x{position:static;background:#fff}
+#cb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:15px}#cb>p{color:var(--inkh)}
+.tn{max-width:84%;align-self:flex-start;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--blush);white-space:pre-wrap;overflow-wrap:anywhere}.tn.toi{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--ink);color:#fff}.tn small{display:block;font-size:12.5px;opacity:.85}
+#cf{display:grid;gap:10px;padding:12px;border-top:1px solid var(--track)}#cf[hidden],#ci[hidden]{display:none}#ci{display:grid;gap:10px}#cf label{display:grid;gap:4px;font-weight:500;font-size:15px}
+#cf input,#cf textarea{width:100%;min-height:46px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:16px/1.4 "Be Vietnam Pro",sans-serif;resize:none}#cf input:focus,#cf textarea:focus{border-color:var(--strong);outline:0}.cr{display:flex;gap:8px;align-items:end}.cr textarea{flex:1}.cr .btn{flex:none;padding:10px 18px}
+footer{padding-bottom:96px}
+@media(max-width:520px){#chat{inset:auto 0 0;width:100%;height:min(100dvh,640px);border-radius:20px 20px 0 0}}
+</style>
+<button class="btn" id="nhan" data-chat hidden aria-expanded="false" aria-controls="chat">Nhắn shop<i hidden></i></button>
+<section id="chat" role="dialog" aria-labelledby="ch2" hidden style="padding:0"><div class="ct"><h2 id="ch2">Nhắn shop</h2><button class="x" id="cx" aria-label="Đóng khung chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+<div id="cb" role="log" aria-live="polite" tabindex="0" aria-label="Tin nhắn"></div>
+<form id="cf" novalidate><div id="ci"><label>Tên của bạn<input id="c-name" maxlength="80" autocomplete="name"></label><label>Số điện thoại, không bắt buộc<input id="c-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel"></label></div><p class="bad" id="cerr" role="alert"></p><div class="cr"><textarea id="c-body" rows="1" maxlength="1000" aria-label="Tin nhắn" placeholder="Nhập tin nhắn"></textarea><button class="btn" id="cgui">Gửi</button></div></form></section>
 <dialog class="track" id="tra-don" aria-labelledby="th"><button class="x" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="th">Đơn của bạn tới đâu rồi?</h2>
 <form class="trk" id="trk" novalidate><label>Mã đơn<input id="t-code" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="GO..."></label><label>Số điện thoại đặt hàng<input id="t-phone" type="tel" inputmode="tel" maxlength="16"></label><button class="btn">Xem đơn</button></form>
 <div class="res" id="res" role="status"></div></dialog>
 <dialog id="dlg" aria-labelledby="dten"></dialog>
-<footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Xem hàng</b><a href="#mau">Mẫu lót ly</a><a href="#phan-qua">Phần quà</a><a href="#qua-tet">Bao lì xì Tết</a></div><div><b>Mua hàng</b><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách mua hàng</a><a href="#hoi-dap">Thắc mắc</a><a id="fsp" hidden>Shopee</a></div></div></footer>
+<footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Xem hàng</b><a href="#mau">Mẫu lót ly</a><a href="#phan-qua">Phần quà</a><a href="#qua-tet">Bao lì xì Tết</a></div><div><b>Mua hàng</b><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách mua hàng</a><a href="#hoi-dap">Thắc mắc</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="config.js?v=2"></script><script src="data.js?v=2"></script><script src="store.js?v=2"></script><script src="shop.js?v=5" defer></script>
+<script src="config.js?v=2"></script><script src="data.js?v=2"></script><script src="store.js?v=3"></script><script src="shop.js?v=6" defer></script><script src="chat.js?v=1" defer></script>
 </body>
 </html>

@@ -9,9 +9,9 @@ const KEY='godecor-chon',LAST='godecor-don'+(GD.mode==='demo'?'-thu':'');let loo
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s)if(by[k]&&s[k]>0)cart[k]=Math.min(99,s[k]|0)}catch(e){}
 const sub=()=>Object.keys(cart).reduce((a,i)=>a+cart[i]*by[i].gia,0),het=p=>p.stock===0;
 
-const I=window.GD_INFO||{},LY=P.filter(p=>p.theme!=='qua'),gia=LY.map(p=>p.gia),phi=S.ship_fee;
+const I=window.GD_INFO||{},LY=P.filter(p=>p.theme!=='qua'),gia=LY.map(p=>p.gia),phi=S.ship_fee,muc=GD.shipRows(S),mucT=muc.map(([t,f],i)=>(i?t.toLowerCase():t)+': '+vnd(f)).join('; ');
 $('fgia').textContent='Từ '+vnd(Math.min(...gia));
-if(canTrack){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);if(phi)$('fship').innerHTML=`<b>Giao ${vnd(phi)}</b>Đồng giá cả nước, gửi từ TP. Hồ Chí Minh`}
+if(canTrack){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);if(phi)$('fship').innerHTML=`<b>Giao ${muc.length>1?'từ ':''}${vnd(phi)}</b>${muc.length>1?'Tính theo số phần, gửi':'Gửi'} từ TP. Hồ Chí Minh`}
 if(web(S.links.shopee)){$('fsp').href=S.links.shopee;$('fsp').hidden=false}
 if(GD.mode==='demo')$('demo').hidden=false;
 if(S.banner||shop.promos.length){$('bar').hidden=false;$('bar').textContent=S.banner||shop.promos.map(m=>`${m.name}: giảm ${m.value}%`+(m.scope==='all'?'':' '+(window.GD_THEMES[m.scope]||by[m.scope]?.name||'').toLowerCase())).join(' · ')}
@@ -32,8 +32,8 @@ function list(){
   sums();
 }
 function sums(){
-  if(!orderable)return;const t=sub()-cut,free=S.free_ship_min&&t>=S.free_ship_min,ship=free?0:S.ship_fee;
-  $('br').innerHTML=(cut?`<div><span>Mã ${esc(ma)}</span><span>-${vnd(cut)}</span></div>`:'')+`<div><span>Phí giao</span><span>${ship==null?'Shop báo sau':ship?vnd(ship):'Miễn phí'}</span></div>`+(S.free_ship_min&&!free?`<div><span>Mua thêm ${vnd(S.free_ship_min-t)} để được miễn phí giao</span></div>`:'')+`<div class="tt"><span>Tổng cộng</span><span>${vnd(t+(ship||0))}</span></div>`;
+  if(!orderable)return;const t=sub()-cut,free=S.free_ship_min&&t>=S.free_ship_min,n=Object.values(cart).reduce((a,x)=>a+x,0),ship=free?0:GD.ship(S,n);
+  $('br').innerHTML=(cut?`<div><span>Mã ${esc(ma)}</span><span>-${vnd(cut)}</span></div>`:'')+`<div><span>Phí giao${muc.length>1&&!free?`, ${n} phần`:''}</span><span>${ship==null?'Shop báo sau':ship?vnd(ship):'Miễn phí'}</span></div>`+(S.free_ship_min&&!free?`<div><span>Mua thêm ${vnd(S.free_ship_min-t)} để được miễn phí giao</span></div>`:'')+`<div class="tt"><span>Tổng cộng</span><span>${vnd(t+(ship||0))}</span></div>`;
 }
 function set(id,d){
   const max=by[id].stock??99;if(d>0&&(cart[id]||0)+d>max){$('msg').textContent=`${by[id].name} chỉ còn ${max} cái.`;return}
@@ -75,23 +75,23 @@ $('faq').innerHTML=[
 ['Giá ghi trên web là giá một miếng hay cả bộ?',`Giá một miếng. Hiện các mẫu từ ${vnd(lo)} đến ${vnd(hi)}.`],
 ['Mỗi mẫu có nhiều hình, chọn hình thế nào?',canTrack?'Bấm vào mẫu để xem các hình, rồi ghi hình bạn muốn lấy vào ô ghi chú khi đặt.':'Bấm vào mẫu để xem các hình, rồi nhắn shop hình bạn muốn lấy.'],
 ...(canTrack?[
-...(phi?[['Phí giao hàng bao nhiêu?',`${vnd(phi)} một đơn, đồng giá cả nước, giao qua SPX.`]]:[]),
+...(phi?[['Phí giao hàng bao nhiêu?',muc.length>1?`Giao qua SPX, tính theo số phần trong đơn. ${mucT}. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.`:`${vnd(phi)} một đơn, giao qua SPX.`]]:[]),
 ['Có được trả tiền khi nhận hàng không?','Không. Đơn đặt trên web chuyển khoản trước toàn bộ.'],
 ['Quá 30 phút chưa kịp chuyển khoản thì sao?','Đơn tự đóng, bạn đặt lại đơn mới. Nếu tiền đã chuyển rồi, bấm "Tra đơn" ở đầu trang rồi bấm "Tôi đã chuyển khoản" để shop kiểm tra.'],
 ['Đặt rồi có hủy được không?','Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt. Shop không nhận hoàn trả khi bạn đổi ý sau khi đơn đã được xác nhận.']]:[]),
 ...(canTrack?[['Tôi không nhớ mã đơn thì tra bằng cách nào?','Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.']]:[]),
 ['Mua trên web và mua trên Shopee khác nhau chỗ nào?','Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển khoản trước cho shop, mua trên Shopee thì theo quy định của Shopee.'],
 ['Lót ly bị bẩn hoặc hút nước chậm thì làm sao?','Mài nhẹ chỗ bẩn bằng giấy nhám mịn. Hút chậm thì để ở chỗ thoáng cho khô hẳn, miếng lót sẽ hút lại như cũ.'],
-['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi gửi cho shop. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.']
+['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn cho shop để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.']
 ].map(([a,b])=>`<details><summary>${a}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>${b}</p></details>`).join('');
 $('faq').firstElementChild.open=true;
-if(phi)$('cs-ship').textContent=vnd(phi);
+if(phi)$('cs-ship').textContent=mucT;
 const bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-$('tim').oninput=e=>{const q=bo(e.target.value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác.'};
+$('tim').oninput=e=>{const q=bo(e.target.value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;const d=b.dataset,id=d.add||d.inc||d.dec;set(id,d.dec?-1:1);
   if(d.add&&b.closest('.tet')){const t=d.t||(d.t=b.textContent);b.textContent='Đã thêm';setTimeout(()=>b.textContent=t,1400)}
   if(!d.add)([...document.querySelectorAll(d.dec?'[data-dec]':'[data-inc]')].find(x=>(x.dataset.dec||x.dataset.inc)===id)||$('list').querySelector('button,a'))?.focus()});
-$('cach').textContent='Mua trên Shopee thì bấm vào từng sản phẩm.'+(['zalo','instagram','threads'].some(k=>web(S.links[k]))?' Cần hỏi thêm thì nhắn shop.':'');
+$('cach').innerHTML='Mua trên Shopee thì bấm vào từng sản phẩm. Cần hỏi thêm thì <button class="lc" data-chat>nhắn shop</button>.';
 $('way').innerHTML=[['shopee','Mua trên Shopee','Xem cả gian hàng'],['zalo','Zalo','Nhắn shop'],['instagram','Instagram','Nhắn shop'],['threads','Threads','Nhắn shop']].map(([k,t,s])=>web(S.links[k])?`<a class="${k==='shopee'?'main':''}" href="${esc(S.links[k])}">${t}<small>${s}</small></a>`:'').join('');
 
 if(orderable){
@@ -116,7 +116,7 @@ if(canTrack){
   look=async()=>{const c=$('t-code').value,p=$('t-phone').value;say('Đang tìm đơn');let o;try{o=await GD.track(c,p)}catch(x){return say(x.message)}
     if(!o)return say('Không thấy đơn khớp với mã và số điện thoại này. Bạn kiểm tra lại giúp nhé.');
     const T={...GD.STATUS,moi:'Chờ bạn chuyển khoản',chokiem:'Shop đang kiểm tra tiền',xacnhan:'Shop đã nhận tiền',huy:'Đơn đã đóng'},at=s=>{const v=o.events.filter(x=>x.status===s).pop();return v?new Date(v.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''},off=o.status==='huy'||o.status==='hoan',path=off?['moi',o.status]:['moi','chokiem','xacnhan','donggoi','danggiao','hoanthanh'],now=path.indexOf(o.status),claimed=o.events.some(x=>x.status==='chokiem');
-    $('res').innerHTML=`<h3>${esc(o.code)}: ${T[o.status]}</h3><p>${o.items.map(i=>esc(i.name)+' x '+i.qty).join(', ')}. Tổng ${vnd(o.total)}.</p>${o.status==='moi'?payBox(o):''}${o.status==='chokiem'?'<p style="margin-top:12px">Shop xem tài khoản rồi xác nhận, bạn không cần làm gì thêm. Giữ mã đơn này để theo dõi.</p>':''}${o.status==='huy'?`<p style="margin-top:12px">${claimed?'Shop chưa thấy tiền của đơn này. Nếu bạn đã chuyển, nhắn shop kèm mã đơn nhé.':'Đơn chưa được báo chuyển khoản trong 30 phút nên đã đóng. Bạn đã chuyển tiền rồi thì bấm nút dưới đây.'}</p>${claimed?'':'<div class="act" style="margin-top:12px"><button class="btn" id="paid">Tôi đã chuyển khoản</button></div><p class="bad" id="perr" role="alert"></p>'}`:''}${o.tracking?`<p>${esc(o.carrier)}, mã vận đơn <b>${esc(o.tracking)}</b> <button class="cp" data-cp="${esc(o.tracking)}">Sao chép</button></p>`:''}<ol class="line" style="--n:${path.length}">${path.map((s,i)=>`<li class="${i<=now?'on':''}">${T[s]}<small>${at(s)}</small></li>`).join('')}</ol>`;
+    $('res').innerHTML=`<h3>${esc(o.code)}: ${T[o.status]}</h3><p>${o.items.map(i=>esc(i.name)+' x '+i.qty).join(', ')}. Tổng ${vnd(o.total)}.</p>${o.status==='moi'?payBox(o):''}${o.status==='chokiem'?'<p style="margin-top:12px">Shop xem tài khoản rồi xác nhận, bạn không cần làm gì thêm. Giữ mã đơn này để theo dõi.</p>':''}${o.status==='huy'?`<p style="margin-top:12px">${claimed?'Shop chưa thấy tiền của đơn này. Nếu bạn đã chuyển, <button class="lc" data-chat>nhắn shop</button> kèm mã đơn nhé.':'Đơn chưa được báo chuyển khoản trong 30 phút nên đã đóng. Bạn đã chuyển tiền rồi thì bấm nút dưới đây.'}</p>${claimed?'':'<div class="act" style="margin-top:12px"><button class="btn" id="paid">Tôi đã chuyển khoản</button></div><p class="bad" id="perr" role="alert"></p>'}`:''}${o.tracking?`<p>${esc(o.carrier)}, mã vận đơn <b>${esc(o.tracking)}</b> <button class="cp" data-cp="${esc(o.tracking)}">Sao chép</button></p>`:''}<ol class="line" style="--n:${path.length}">${path.map((s,i)=>`<li class="${i<=now?'on':''}">${T[s]}<small>${at(s)}</small></li>`).join('')}</ol>`;
     if($('paid'))$('paid').onclick=async()=>{$('paid').disabled=true;try{await GD.claim(c,p);await look()}catch(e){$('perr').textContent=e.message;$('paid').disabled=false}};
     if(o.status==='moi'&&o.left!=null){const end=Date.now()+o.left*1000,f=()=>{const n=Math.max(0,Math.round((end-Date.now())/1000));if($('cd'))$('cd').textContent=hm(n);if(!n){clearInterval(tick);setTimeout(look,1500)}};f();tick=setInterval(f,1000)}
     if($('qr'))qr(o).catch(()=>{$('qr').textContent='Không tạo được mã QR, bạn chuyển theo thông tin bên cạnh nhé.'});
