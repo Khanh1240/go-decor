@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Gỗ Decor 'n more</title>
-<meta name="claude:search" content="Website cửa hàng lót ly đá diatomite. Khách lọc mẫu theo chủ đề, đặt thử lót ly lên mặt bàn, chọn mẫu rồi sao chép tin nhắn đặt hàng hoặc mua trên Shopee. Giao diện vàng, hồng, cam với hình mèo và thỏ.">
+<meta name="claude:search" content="Website cửa hàng lót ly đá diatomite. Khách lọc mẫu theo chủ đề, đặt thử lót ly lên mặt bàn, chọn mẫu rồi sao chép tin nhắn đặt hàng hoặc mua trên Shopee. Giao diện màu hồng với hình mèo và thỏ.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Đặt trên Shopee hoặc nhắn shop.">
 <link rel="icon" href="img/c-meo-good.webp">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light;--ink:#2a1208;--yellow:#ffc72c;--pink:#d60f70;--orange:#f8762e;--paper:#fff;--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1)}
+:root{color-scheme:light;--ink:#3b0a24;--rose:#ff86b8;--blush:#ffe6f0;--pink:#d60f70;--sun:#ffd23f;--paper:#fff;--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -24,29 +24,32 @@ a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;heigh
 </style>
 </head>
 <body>
+<style>.bar{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:15px}.bar[hidden]{display:none}.bar a{color:var(--sun)}</style>
+<div class="bar" id="demo" hidden>Bản xem thử, đơn đặt ở đây chỉ lưu trong trình duyệt này. <a href="admin.html">Về trang quản trị</a></div>
+<div class="bar" id="bar" hidden></div>
 
 <style>
-header{position:sticky;top:0;z-index:9;background:var(--yellow)}
+header{position:sticky;top:0;z-index:9;background:var(--rose)}
 header .in{display:flex;align-items:center;gap:26px;height:72px}
 header img{height:50px;width:auto}header nav{display:flex;gap:24px;margin-left:auto}
 header nav a{text-decoration:none;font-weight:500;padding:10px 0}
-@media(hover:hover){header nav a:hover{text-decoration:underline}.btn:hover{background:#4a2414}.btn.w:hover{background:#fff1c9}}
+@media(hover:hover){header nav a:hover{text-decoration:underline}.btn:hover{background:#5c1239}.btn.w:hover{background:var(--blush)}}
 @media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}}
 </style>
 <header><div class="in">
 <a href="#dau-trang" aria-label="Gỗ Decor 'n more, về đầu trang"><img src="img/logo.png" alt="Gỗ Decor 'n more" width="372" height="215"></a>
-<nav aria-label="Chính"><a href="#mau">Mẫu lót ly</a><a href="#thu-ban">Thử lên bàn</a><a href="#qua-tet">Quà và Tết</a><a href="#cach-dung">Cách dùng</a></nav>
+<nav aria-label="Chính"><a href="#mau">Mẫu lót ly</a><a href="#thu-ban">Thử lên bàn</a><a href="#qua-tet">Quà và Tết</a><a href="#cach-dung">Cách dùng</a><a href="#tra-don" id="navtra" hidden>Tra đơn</a></nav>
 <a class="btn" href="#dat-hang">Đã chọn <span id="count">0</span></a>
 </div></header>
 
 <style>
-.hero{background:var(--yellow);padding:clamp(20px,3vw,40px) 0 clamp(48px,6vw,80px);overflow:clip}
+.hero{background:var(--rose);padding:clamp(20px,3vw,40px) 0 clamp(48px,6vw,80px);overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(42px,6.6vw,84px);line-height:1.06}
 .hero p{font-size:18px;margin:20px 0 28px;max-width:40ch}
 .act{display:flex;flex-wrap:wrap;gap:12px}
 .pile{position:relative;aspect-ratio:1/.98}
-.pile button{position:absolute;width:51%;padding:0;border:0;border-radius:50%;background:#fffaf0;cursor:pointer;box-shadow:0 7px 0 #efe3cc,0 9px 6px rgba(90,45,0,.35),0 24px 34px rgba(120,60,0,.28);transition:transform 220ms var(--out);overflow:visible}
+.pile button{position:absolute;width:51%;padding:0;border:0;border-radius:50%;background:#fffaf0;cursor:pointer;box-shadow:0 7px 0 #efe3cc,0 9px 6px rgba(110,0,55,.35),0 24px 34px rgba(130,0,65,.28);transition:transform 220ms var(--out);overflow:visible}
 .pile button:active{transform:rotate(var(--r)) scale(.98)}
 .pile img{width:100%;border:4px solid #fffaf0;border-radius:50%}
 .pile button{transform:rotate(var(--r))}
@@ -77,12 +80,12 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
 .card img{width:100%;aspect-ratio:1/.815;object-fit:cover;border-radius:16px;background:#eee}
-.card h3{margin:12px 0 0}.card .pr{font-weight:700}
+.card h3{margin:12px 0 0}.card del{opacity:.75;font-weight:400;margin-left:8px;font-size:15px}.card .pic{position:relative}.tag{position:absolute;left:10px;top:10px;background:var(--sun);border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}.btn:disabled{background:#8d7480;cursor:default}.card .pr{font-weight:700}
 .card .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px}
 .card .btn{min-height:44px;padding:8px 18px;font-size:15px}.card .btn.on{background:var(--pink)}
 .card .row a{font-size:15px;padding:10px 0}
 .more{display:flex;justify-content:center;margin-top:36px}
-.oth{margin-top:44px;padding:26px clamp(18px,3vw,34px);background:#fff1c9;border-radius:20px}
+.oth{margin-top:44px;padding:26px clamp(18px,3vw,34px);background:var(--blush);border-radius:20px}
 .oth ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 22px}.oth li a{display:inline-block;padding:9px 0}
 .note{font-size:14px;margin-top:20px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .row a{padding:4px 0}}
@@ -92,11 +95,11 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 <div class="grid" id="grid"></div>
 <div class="more"><button class="btn" id="all">Xem hết các mẫu</button></div>
 <div class="oth"><h3>Các mẫu nhân vật và đồ dùng khác, xem hình trên Shopee</h3><ul id="oth"></ul></div>
-<p class="note">Giá một miếng, ghi ngày 31/12/2026. Shopee hay có khuyến mãi nên giá cuối tính theo trang sản phẩm.</p>
+<p class="note" id="pnote">Giá một miếng, ghi ngày 31/12/2026. Shopee hay có khuyến mãi nên giá cuối tính theo trang sản phẩm.</p>
 </div></section>
 
 <style>
-.desk{background:#fff1c9}
+.desk{background:var(--blush)}
 .lab{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:clamp(20px,3vw,44px);align-items:center}
 .wood{--u:clamp(12px,2vw,25px);position:relative;height:calc(var(--u)*24);border-radius:24px;overflow:hidden;background:#d9a066;isolation:isolate}
 .wood::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 158px,rgba(70,30,0,.28) 158px 160px),repeating-linear-gradient(91deg,rgba(90,40,0,.07) 0 3px,transparent 3px 11px,rgba(255,235,200,.1) 11px 14px,transparent 14px 23px)}
@@ -150,13 +153,13 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 .use{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
 .dim{width:100%;height:auto;margin-top:26px}
 .steps{margin:0;padding:0;list-style:none}.steps li{padding:20px 0;border-top:2px solid var(--ink)}.steps li:last-child{border-bottom:2px solid var(--ink)}.steps p{margin-top:4px}
-.rv{margin-top:clamp(44px,6vw,76px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 48px;align-items:center;background:var(--yellow);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.rv{margin-top:clamp(44px,6vw,76px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 48px;align-items:center;background:var(--rose);border-radius:24px;padding:clamp(24px,4vw,44px)}
 .rv strong{font:400 clamp(60px,8vw,96px)/1 Coiny,system-ui}.rv blockquote{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.5}.rv cite{display:block;font:14px "Be Vietnam Pro",sans-serif;margin-top:8px}
 @media(max-width:760px){.use,.rv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="cach-dung"><div class="in"><div class="use">
 <div><h2>Một miếng đá mỏng, hút nước dưới đáy ly</h2>
-<svg class="dim" viewBox="0 0 490 210" role="img" aria-label="Lót ly rộng 10 cm, dày 0,9 cm"><ellipse cx="220" cy="98" rx="170" ry="56" fill="#cdbfa9"/><path d="M50 70v24c0 31 76 56 170 56s170-25 170-56V70Z" fill="#efe3cc"/><ellipse cx="220" cy="70" rx="170" ry="56" fill="#fffaf0" stroke="#e2d3b8" stroke-width="2"/><ellipse cx="220" cy="70" rx="150" ry="47" fill="#f0469a"/><ellipse cx="220" cy="70" rx="104" ry="32" fill="#ffc72c"/><ellipse cx="220" cy="70" rx="58" ry="17" fill="#f8762e"/><g stroke="#2a1208" stroke-width="2" fill="none"><path d="M50 172h340M50 164v16M390 164v16M406 72v24M400 72h12M400 96h12"/></g><g fill="#2a1208" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="16"><text x="220" y="198" text-anchor="middle">10 cm</text><text x="420" y="90">0,9 cm</text></g></svg></div>
+<svg class="dim" viewBox="0 0 490 210" role="img" aria-label="Lót ly rộng 10 cm, dày 0,9 cm"><ellipse cx="220" cy="98" rx="170" ry="56" fill="#cdbfa9"/><path d="M50 70v24c0 31 76 56 170 56s170-25 170-56V70Z" fill="#efe3cc"/><ellipse cx="220" cy="70" rx="170" ry="56" fill="#fffaf0" stroke="#e2d3b8" stroke-width="2"/><ellipse cx="220" cy="70" rx="150" ry="47" fill="#f0469a"/><ellipse cx="220" cy="70" rx="104" ry="32" fill="#ffc72c"/><ellipse cx="220" cy="70" rx="58" ry="17" fill="#f8762e"/><g stroke="#3b0a24" stroke-width="2" fill="none"><path d="M50 172h340M50 164v16M390 164v16M406 72v24M400 72h12M400 96h12"/></g><g fill="#3b0a24" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="16"><text x="220" y="198" text-anchor="middle">10 cm</text><text x="420" y="90">0,9 cm</text></g></svg></div>
 <ol class="steps">
 <li><h3>Mới mở hộp</h3><p>Mặt đá có thể còn ít bột mịn. Rửa sơ bằng nước sạch rồi dùng.</p></li>
 <li><h3>Hút nước chậm hơn trước</h3><p>Để ở chỗ thoáng cho hơi ẩm bên trong bay hết, miếng lót sẽ hút lại như cũ.</p></li>
@@ -167,80 +170,44 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 </div></section>
 
 <style>
-.ord{background:var(--orange)}
+.ord{background:var(--rose)}
 .og{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:30px;align-items:start}
 .list{background:#fff;border-radius:20px;padding:clamp(18px,3vw,30px)}
 .li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0}.li img{width:56px;height:56px;object-fit:cover;border-radius:12px}
-.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;border:0;border-radius:50%;background:#fff1c9;font:700 20px/1 sans-serif;color:var(--ink);cursor:pointer}.qty span{min-width:30px;text-align:center;font-weight:700}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;border:0;border-radius:50%;background:var(--blush);font:700 20px/1 sans-serif;color:var(--ink);cursor:pointer}.qty span{min-width:30px;text-align:center;font-weight:700}
 .sum{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:18px;padding-top:14px;margin:8px 0 16px;border-top:2px solid var(--ink)}
 .way{display:grid;gap:10px}.way>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:10px 22px;border-radius:16px;background:#fff;text-decoration:none;font-weight:700}.way .main{background:var(--ink);color:#fff}.way small{font-weight:400;font-size:14px;text-align:right}
 .og>div>p{margin:0 0 16px}
+.frm{display:grid;gap:14px;margin-top:20px;padding-top:20px;border-top:2px solid var(--ink)}.frm[hidden]{display:none}.frm label,.trk label{display:grid;gap:5px;font-weight:500}
+.frm input,.frm textarea,.trk input{width:100%;min-height:48px;padding:11px 14px;border:2px solid #b98aa0;border-radius:12px;background:#fff;color:var(--ink);font:16px "Be Vietnam Pro",sans-serif}.frm input:focus,.frm textarea:focus,.trk input:focus{border-color:var(--pink);outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pay{display:flex;flex-wrap:wrap;gap:8px 22px;border:0;margin:0;padding:0}.pay legend{font-weight:500;padding:0 0 4px}.pay label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}.pay input{width:20px;min-height:20px;accent-color:var(--pink)}
+.cd{display:flex;gap:8px}.cd .btn{flex:none}.br{display:grid;gap:4px}.br div{display:flex;justify-content:space-between;gap:12px}.br .tt{font-weight:700;font-size:19px;padding-top:6px}
+.bad{color:#b3003c;font-weight:500}.bad:empty,.okm:empty{display:none}.done{display:grid;gap:12px}.done strong{font:400 36px/1.1 Coiny,system-ui;letter-spacing:.02em}.done pre{margin:0;white-space:pre-wrap;font:inherit;background:var(--blush);padding:14px;border-radius:12px}
+.track{background:var(--blush)}.track[hidden]{display:none}.trk{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:22px;max-width:760px}
+.line{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.line li{border-top:6px solid #e9b6cd;padding:10px 10px 0 0;font-size:15px}.line li.on{border-color:var(--pink);font-weight:700}.line small{display:block;font-weight:400;font-size:14px}
+.res{background:#fff;border-radius:20px;padding:clamp(18px,3vw,30px);margin-top:22px;max-width:920px}.res:empty{display:none}
+@media(max-width:620px){.two,.trk{grid-template-columns:1fr}.line{grid-template-columns:1fr}.line li{border-top:0;border-left:6px solid #e9b6cd;padding:8px 14px}}
 footer{background:var(--ink);color:#fff;padding:34px 0}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
 @media(max-width:760px){.og{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="ord" id="dat-hang"><div class="in"><h2>Chọn xong, nhắn shop một câu</h2>
-<div class="og"><div class="list"><div id="list"></div><div class="act"><button class="btn" id="copy">Sao chép tin nhắn đặt hàng</button></div><p id="msg" role="status" style="margin-top:12px"></p></div>
+<section class="ord" id="dat-hang"><div class="in"><h2 id="oh">Chọn xong, nhắn shop một câu</h2>
+<div class="og"><div class="list"><div id="list"></div><div class="act"><button class="btn" id="copy">Sao chép tin nhắn đặt hàng</button></div><p id="msg" role="status" style="margin-top:12px"></p>
+<form class="frm" id="frm" hidden novalidate><h3>Đặt giao tận nhà</h3>
+<div class="two"><label>Tên người nhận<input id="f-name" autocomplete="name" maxlength="80"></label><label>Số điện thoại<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"></label></div>
+<label>Địa chỉ giao<textarea id="f-addr" rows="2" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường, tỉnh thành"></textarea></label>
+<label>Ghi chú, hình muốn lấy<textarea id="f-note" rows="2" maxlength="500" placeholder="Ví dụ: Mèo Thỏ lấy hình thỏ hồng"></textarea></label>
+<label>Mã giảm giá<span class="cd"><input id="f-code" maxlength="30" autocapitalize="characters" autocomplete="off"><button type="button" class="btn" id="apply">Áp dụng</button></span></label>
+<fieldset class="pay"><legend>Thanh toán</legend><label><input type="radio" name="pay" value="cod" checked>Khi nhận hàng</label><label><input type="radio" name="pay" value="ck">Chuyển khoản</label></fieldset>
+<div class="br" id="br"></div><p class="bad" id="ferr" role="alert"></p>
+<button class="btn" id="send">Đặt hàng</button><p style="font-size:14px">Shop chỉ dùng tên, số điện thoại và địa chỉ để giao đơn này.</p></form></div>
 <div><p>Mua trên Shopee thì bấm vào từng sản phẩm. Mua qua mạng xã hội thì sao chép danh sách đã chọn và gửi cho shop.</p><div class="way" id="way"></div></div></div>
 </div></section>
+<section class="track" id="tra-don" hidden><div class="in"><h2>Đơn của bạn tới đâu rồi?</h2>
+<form class="trk" id="trk" novalidate><label>Mã đơn<input id="t-code" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="GO..."></label><label>Số điện thoại đặt hàng<input id="t-phone" type="tel" inputmode="tel" maxlength="16"></label><button class="btn">Xem đơn</button></form>
+<div class="res" id="res" role="status"></div></div></section>
 </main>
 <footer><div class="in"><span>Gỗ Decor 'n more, từ 2026</span><span>Phường Phước Long, TP. Hồ Chí Minh</span></div></footer>
 
-<script>
-{
-// ===== CHỖ SỬA CỦA SHOP: dán link vào giữa hai dấu nháy =====
-const LINK={
-  shopee:'https://shopee.vn/tiemgodecor.since2026',
-  zalo:'',       // ví dụ https://zalo.me/so-dien-thoai
-  instagram:'',  // ví dụ https://www.instagram.com/ten-shop
-  threads:''     // ví dụ https://www.threads.net/@ten-shop
-};
-// mã, tên, giá, chủ đề, mã sản phẩm Shopee
-const P=[
-['meo-rung','Mèo rừng',59400,'thu','47167621569'],['meo-tho','Mèo Thỏ bá đạo',59400,'thu','54415757596'],['little-puppy','Little Puppy',58800,'thu','57765748256'],['tao-meo','Táo mèo',59400,'thu','53117592434'],
-['to-ma-to','Tô ma tô',59800,'an','57768762155'],['pastel','Pastel đáng yêu',59400,'hoa','51817567972'],['gau-meo','Gấu mèo đen',59400,'thu','50564185778'],['donut','Bánh donut',58800,'an','42781760981'],
-['banh-ngot','Bánh ngọt',59400,'an','44234314042'],['cun-vang','Cún vàng vuông',69750,'thu','46067612810'],['gach-hoa','Gạch hoa',69750,'hoa','57318450282'],['starlight','Starlight',59800,'hoa','47465784351'],
-['khuy-ao','Khuy cài áo',58500,'hoa','53818911097'],['tao-meo-do','Táo mèo đỏ',59400,'thu','57761100428'],['emoji','Emoji hoạt hình',69750,'thu','50817583433'],['tao-apple','Táo Apple',84600,'an','46117587500'],
-['be-cuu','Bé Cừu',58800,'thu','46765782801'],['bien-ca','Biển cả',69750,'hoa','57973906541'],['animal','Animal Friends',67900,'thu','52567376193'],['cherry','Cherry ice cream',69750,'an','46822860525'],
-['meo-cung','Mèo cưng',69750,'thu','49523928770'],['bunny','Thỏ Bunny',58500,'thu','45268924984'],
-['li-xi','Bao lì xì Thỏ Mèo, set 10',24750,'','55623673417'],['hop-qua','Hộp quà buộc nơ',8000,'','48967283071']
-].map(([id,ten,gia,loai,sp])=>({id,ten,gia,loai,url:'https://shopee.vn/product/1820462524/'+sp}));
-const KHAC=[['Bé Sao Nhỏ','45261114134'],['Shin-chan','50611096948'],['Cún iu Puppy','56463529727'],['Đĩa CD retro','41736464592'],['Hello Kitty','45265773317'],['Miffy','46715910153'],['Tom & Jerry','50813538464'],['Butter Bear','53865753313'],['Câu chuyện đồ chơi','56169614866'],['Maruko và Hanawa','46015768425'],['Xóm nhí nhố','57972514281'],['Lót chuột kê tay','42532419731'],['Bình nước 500ml','57663639293'],['Hàng in lệch, 40.000đ','50464483590']];
-const DESK=[['c-tho-hoa','meo-tho'],['c-meo-good','meo-tho'],['c-rung','meo-rung'],['c-puppy','little-puppy'],['c-tao','tao-meo'],['c-toma','to-ma-to'],['c-tim','pastel'],['c-panda','gau-meo'],['c-banh','banh-ngot'],['c-sao','starlight'],['c-cuu','be-cuu'],['c-khuy','khuy-ao'],['c-bunny','bunny'],['c-gach','gach-hoa'],['c-gach2','gach-hoa']];
-const $=i=>document.getElementById(i),by=Object.fromEntries(P.map(p=>[p.id,p])),vnd=n=>n.toLocaleString('vi-VN')+'đ';
-const KEY='godecor-chon';let cart={},loai='',all=false,desk=0;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s)if(by[k]&&s[k]>0)cart[k]=Math.min(99,s[k]|0)}catch(e){}
-
-function grid(){
-  const f=P.filter(p=>p.loai&&(!loai||p.loai===loai)),v=all||loai?f:f.slice(0,12);
-  $('grid').innerHTML=v.map(p=>`<article class="card"><img src="img/${p.id}.webp" alt="Lót ly ${p.ten}, bốn hình khác nhau" loading="lazy" width="543" height="441"><h3>${p.ten}</h3><span class="pr">${vnd(p.gia)}</span><div class="row"><button class="btn${cart[p.id]?' on':''}" data-add="${p.id}" aria-label="Chọn ${p.ten}">${cart[p.id]?'Đã chọn '+cart[p.id]:'Chọn'}</button><a href="${p.url}" aria-label="Xem ${p.ten} trên Shopee">Shopee</a></div></article>`).join('');
-  $('all').parentNode.style.display=v.length<f.length?'':'none';
-}
-function list(){
-  const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0);
-  $('count').textContent=n;$('copy').hidden=!n;$('copy').style.display=n?'':'none';
-  $('list').innerHTML=n?k.map(i=>`<div class="li"><img src="img/${i}.webp" alt=""><div><b>${by[i].ten}</b><br><a href="${by[i].url}">Mua trên Shopee</a></div><div class="qty"><button data-dec="${i}" aria-label="Bớt ${by[i].ten}">−</button><span>${cart[i]}</span><button data-inc="${i}" aria-label="Thêm ${by[i].ten}">+</button></div></div>`).join('')+`<div class="sum"><span>Tạm tính, chưa gồm phí giao</span><span>${vnd(k.reduce((a,i)=>a+cart[i]*by[i].gia,0))}</span></div>`:'<h3>Bạn chưa chọn mẫu nào</h3><p style="margin:6px 0 16px">Bấm "Chọn" ở mẫu bạn thích, danh sách sẽ hiện ở đây.</p><a class="btn" href="#mau">Xem các mẫu</a>';
-}
-function set(id,d){cart[id]=Math.max(0,Math.min(99,(cart[id]||0)+d));if(!cart[id])delete cart[id];try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}$('msg').textContent='';list();
-  document.querySelectorAll(`#grid [data-add="${id}"]`).forEach(b=>{b.textContent=cart[id]?'Đã chọn '+cart[id]:'Chọn';b.classList.toggle('on',!!cart[id])})}
-const text=()=>'Chào shop, mình muốn đặt:\n'+Object.keys(cart).map(i=>`- ${by[i].ten} x ${cart[i]}`).join('\n')+`\nTạm tính: ${vnd(Object.keys(cart).reduce((a,i)=>a+cart[i]*by[i].gia,0))}\nNhờ shop gửi mình các hình còn hàng để chọn nhé.`;
-
-$('chips').innerHTML=[['','Tất cả'],['thu','Thú cưng'],['an','Bánh trái'],['hoa','Họa tiết']].map(([k,t])=>`<button class="chip" data-l="${k}" aria-pressed="${!k}">${t}</button>`).join('');
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;loai=b.dataset.l;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);grid()};
-$('all').onclick=()=>{all=true;grid()};
-$('oth').innerHTML=KHAC.map(([t,i])=>`<li><a href="https://shopee.vn/product/1820462524/${i}">${t.replace('&','&amp;')}</a></li>`).join('');
-$('pick').innerHTML=DESK.map(([im,id],i)=>`<button class="sw" data-i="${i}" aria-pressed="${!i}" aria-label="${by[id].ten}, hình ${i+1}"><img src="img/${im}.webp" alt=""></button>`).join('');
-$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;desk=+b.dataset.i;for(const c of $('pick').children)c.setAttribute('aria-pressed',c===b);const [im,id]=DESK[desk];$('cst').src=`img/${im}.webp`;$('cst').alt=`Lót ly ${by[id].ten} trên mặt bàn`;$('cname').textContent=`${by[id].ten}, 10 × 10 cm. Laptop và ly vẽ theo cùng tỉ lệ.`};
-$('tables').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('wood').dataset.t=b.dataset.t;for(const c of $('tables').children)c.setAttribute('aria-pressed',c===b)};
-$('put').onclick=()=>{$('put').textContent=$('cup').classList.toggle('on')?'Nhấc ly ra':'Đặt ly lên'};
-$('addd').onclick=()=>{set(DESK[desk][1],1);$('addd').textContent='Đã thêm';setTimeout(()=>$('addd').textContent='Chọn mẫu này',1400)};
-$('pile').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.querySelector('.wet')?.remove();const w=document.createElement('i');w.className='wet';b.append(w);setTimeout(()=>w.remove(),5000)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;const d=b.dataset,id=d.add||d.inc||d.dec;set(id,d.dec?-1:1);
-  if(d.add&&b.closest('.tet')){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='Đã thêm';setTimeout(()=>b.textContent=t,1400)}
-  if(!d.add)(document.querySelector(`[data-${d.dec?'dec':'inc'}="${id}"]`)||$('list').querySelector('button,a'))?.focus()});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='Đã sao chép. Dán vào khung chat với shop để gửi.'}catch(e){$('msg').style.whiteSpace='pre-line';$('msg').textContent='Trình duyệt chặn sao chép, bạn chép tay giúp shop:\n'+text()}};
-$('way').innerHTML=[['shopee','Mua trên Shopee','Xem cả gian hàng'],['zalo','Zalo','Nhắn đặt hàng'],['instagram','Instagram','Nhắn đặt hàng'],['threads','Threads','Nhắn đặt hàng']].map(([k,t,s])=>LINK[k]?`<a class="${k==='shopee'?'main':''}" href="${LINK[k]}">${t}<small>${s}</small></a>`:`<div>${t}<small>Chờ link của shop</small></div>`).join('');
-grid();list();
-}
-</script>
+<script src="config.js"></script><script src="data.js"></script><script src="store.js"></script><script src="shop.js" defer></script>
 </body>
 </html>
