@@ -149,7 +149,7 @@ document.addEventListener('submit',e=>{const id=e.target.id;if(id==='xf'){e.prev
 document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]'),p=$('tip');if(!t){p.hidden=true;return}p.textContent=t.dataset.tip;p.hidden=false;p.style.left=Math.min(innerWidth-p.offsetWidth-8,e.clientX+14)+'px';p.style.top=e.clientY-46+'px'});
 
 // ---------- Khởi động ----------
-async function start(){let s=null;try{s=await GD.session()}catch(e){$('l-err').textContent=e.message}if(!s){$('app').hidden=true;$('login').hidden=false;return}$('login').hidden=true;$('who').textContent=s.email;$('out').hidden=GD.mode==='demo';if(GD.mode==='demo')$('view').href='index.html?demo';try{await load();$('app').hidden=false}catch(e){$('login').hidden=false;$('l-err').textContent=e.message}}
+async function start(){let s=null;try{s=await GD.session()}catch(e){$('l-err').textContent=e.message}if(!s){$('app').hidden=true;$('login').hidden=false;return}$('login').hidden=true;$('who').textContent=s.email;$('out').hidden=GD.mode==='demo';if(GD.mode==='demo')$('view').href='index.html?demo';try{D=null;await load();$('app').hidden=false;draw(view)}catch(e){$('login').hidden=false;$('l-err').textContent=e.message}}
 $('lf').onsubmit=async e=>{e.preventDefault();$('l-err').textContent='';try{await GD.login($('l-mail').value.trim(),$('l-pass').value);await start()}catch(x){$('l-err').textContent=x.message}};
 $('out').onclick=async()=>{await GD.logout();location.reload()};
 await start();
