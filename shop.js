@@ -16,7 +16,7 @@ if(web(S.links.shopee)){$('fsp').href=S.links.shopee;$('fsp').hidden=false}
 if(GD.mode==='demo')$('demo').hidden=false;
 if(S.banner||shop.promos.length){$('bar').hidden=false;$('bar').textContent=S.banner||shop.promos.map(m=>`${m.name}: giảm ${m.value}%`+(m.scope==='all'?'':' '+(window.GD_THEMES[m.scope]||by[m.scope]?.name||'').toLowerCase())).join(' · ')}
 if(!orderable){$('off').hidden=false;$('off').textContent=(canTrack?'Web tạm chưa nhận đơn vì shop đang cài đặt tài khoản nhận tiền.':'Web đang không kết nối được để nhận đơn, bạn thử tải lại trang.')+' Các mẫu bạn chọn vẫn được giữ trên máy này.'}
-if(canTrack){$('tra-don').hidden=false;$('navtra').hidden=false}
+if(canTrack){$('navtra').hidden=false}
 if(GD.mode!=='static')$('pnote').textContent='Giá trên web và trên Shopee có thể khác nhau theo từng chương trình.';
 
 function grid(){
@@ -77,11 +77,17 @@ $('faq').innerHTML=[
 ...(canTrack?[
 ...(phi?[['Phí giao hàng bao nhiêu?',`${vnd(phi)} một đơn, đồng giá cả nước, giao qua SPX.`]]:[]),
 ['Có được trả tiền khi nhận hàng không?','Không. Đơn đặt trên web chuyển khoản trước toàn bộ.'],
-['Quá 30 phút chưa kịp chuyển khoản thì sao?','Đơn tự đóng, bạn đặt lại đơn mới. Nếu tiền đã chuyển rồi, mở mục tra đơn và bấm "Tôi đã chuyển khoản" để shop kiểm tra.'],
-['Đặt rồi có hủy được không?','Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt.']]:[]),
-['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video lúc mở hộp và gửi cho shop. Shop nhận xử lý và đổi trả, kể cả lỗi do vận chuyển.']
+['Quá 30 phút chưa kịp chuyển khoản thì sao?','Đơn tự đóng, bạn đặt lại đơn mới. Nếu tiền đã chuyển rồi, bấm "Tra đơn" ở đầu trang rồi bấm "Tôi đã chuyển khoản" để shop kiểm tra.'],
+['Đặt rồi có hủy được không?','Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt. Shop không nhận hoàn trả khi bạn đổi ý sau khi đơn đã được xác nhận.']]:[]),
+...(canTrack?[['Tôi không nhớ mã đơn thì tra bằng cách nào?','Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.']]:[]),
+['Mua trên web và mua trên Shopee khác nhau chỗ nào?','Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển khoản trước cho shop, mua trên Shopee thì theo quy định của Shopee.'],
+['Lót ly bị bẩn hoặc hút nước chậm thì làm sao?','Mài nhẹ chỗ bẩn bằng giấy nhám mịn. Hút chậm thì để ở chỗ thoáng cho khô hẳn, miếng lót sẽ hút lại như cũ.'],
+['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi gửi cho shop. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.']
 ].map(([a,b])=>`<details><summary>${a}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>${b}</p></details>`).join('');
 $('faq').firstElementChild.open=true;
+if(phi)$('cs-ship').textContent=vnd(phi);
+const bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+$('tim').oninput=e=>{const q=bo(e.target.value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác.'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;const d=b.dataset,id=d.add||d.inc||d.dec;set(id,d.dec?-1:1);
   if(d.add&&b.closest('.tet')){const t=d.t||(d.t=b.textContent);b.textContent='Đã thêm';setTimeout(()=>b.textContent=t,1400)}
   if(!d.add)([...document.querySelectorAll(d.dec?'[data-dec]':'[data-inc]')].find(x=>(x.dataset.dec||x.dataset.inc)===id)||$('list').querySelector('button,a'))?.focus()});
@@ -97,10 +103,14 @@ if(orderable){
     try{const r=await GD.placeOrder({name:$('f-name').value,phone:ph,address:$('f-addr').value,note:$('f-note').value,code:ma,items:Object.keys(cart).map(id=>({id,qty:cart[id]}))});
       cart={};cut=0;ma='';try{localStorage.removeItem(KEY)}catch(e){}$('frm').reset();list();grid();
       $('t-code').value=r.code;$('t-phone').value=ph;try{localStorage.setItem(LAST,JSON.stringify({c:r.code,p:ph}))}catch(e){}
-      await look();$('tra-don').scrollIntoView();
+      tra(false);await look();$('tra-don').scrollTop=0;
     }catch(e){$('ferr').textContent=e.message}
     $('send').disabled=false;$('send').textContent='Đặt hàng và chuyển khoản'};
 }
+// Hộp tra đơn. Đóng rồi mở lại thì đơn đang xem vẫn còn.
+const td=$('tra-don'),tra=(f=true)=>{if(!td.open)td.showModal();if(f)$($('t-code').value?'t-phone':'t-code').focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-tra]')){tra(!$('t-code').value);if($('t-code').value&&$('t-phone').value)look()}});
+td.addEventListener('click',e=>{if(e.target===td&&e.clientY&&(b=>e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)(td.getBoundingClientRect())||e.target.closest('.x'))td.close()});
 if(canTrack){
   const say=t=>{clearInterval(tick);$('res').textContent=t},hm=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');let tick;
   look=async()=>{const c=$('t-code').value,p=$('t-phone').value;say('Đang tìm đơn');let o;try{o=await GD.track(c,p)}catch(x){return say(x.message)}
@@ -119,7 +129,7 @@ if(canTrack){
   $('res').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Đã sao chép'}catch(x){b.textContent=b.dataset.cp}setTimeout(()=>b.textContent='Sao chép',1600)});
   $('trk').onsubmit=e=>{e.preventDefault();look()};
   // Khách lỡ tải lại trang thì đơn gần nhất vẫn hiện lại
-  try{const l=JSON.parse(localStorage.getItem(LAST)||'null');if(l){$('t-code').value=l.c;$('t-phone').value=l.p;look()}}catch(e){}
+  try{const l=JSON.parse(localStorage.getItem(LAST)||'null');if(l){$('t-code').value=l.c;$('t-phone').value=l.p;look().then(()=>{if($('qr'))tra(false)})}}catch(e){}
 }
 grid();list();
 })();
