@@ -9,3 +9,14 @@ window.GD_SEED = [
 ['li-xi','Bao lì xì Thỏ Mèo, set 10',24750,'qua','55623673417'],['hop-qua','Hộp quà buộc nơ',8000,'qua','48967283071']
 ].map(([id,name,price,theme,shopee_id],i)=>({id,name,price,theme,shopee_id,image:`img/${id}.webp`,stock:null,active:true,sort:(i+1)*10}));
 window.GD_THEMES = {thu:'Thú cưng',an:'Bánh trái',hoa:'Họa tiết',qua:'Quà tặng'};
+
+// Hình dáng và các hình trong bộ, ghi theo ảnh sản phẩm. Mẫu mới chưa có ở đây thì web bỏ qua phần này.
+window.GD_INFO = {
+'meo-rung':['Tròn','mèo đen trắng trên nền vải chắp, sọc xanh lá, viền Happy day'],'meo-tho':['Tròn','mèo Good, mèo giơ tay, thỏ cài hoa, thỏ giơ tay'],'little-puppy':['Tròn','cún đốm, cún đeo tai nghe, nền xanh rêu Happy, cún dài'],
+'tao-meo':['Tròn','mèo đen trong quả táo, táo thắt nơ, chữ Apple, nền xanh lá'],'to-ma-to':['Tròn','cà chua lớn, chùm cà chua, nền kẻ ô, túi lưới Lucky'],'pastel':['Tròn','sao, trái tim, nơ, sọc lượn'],
+'gau-meo':['Tròn','gấu trúc, mèo đen, gấu đen, voi'],'donut':['Tròn','dâu tây, kem xanh, sô cô la, dâu hồng. Miếng lót có lỗ ở giữa'],'banh-ngot':['Tròn','pretzel, croissant, doughnut dâu, bánh mì sô cô la'],
+'cun-vang':['Vuông','bốn chú cún trên nền vàng, có cún nơ đỏ và cún đội mũ xanh'],'gach-hoa':['Vuông','hai mẫu hoa hồng, hai mẫu hoa xanh lá'],'starlight':['Tròn','sao đen nền ca rô, sao hồng nền sọc đen, sao xanh nền cam, sao đen nền trắng'],
+'khuy-ao':['Tròn','khuy vàng, khuy hồng chấm bi, khuy xanh ca rô, khuy chắp vải'],'tao-meo-do':['Tròn','mèo và táo đỏ, chữ Do you enjoy, nền nhiều táo, kem và táo'],'emoji':['Vuông','bốn khuôn mặt màu vàng, hồng, trắng tím, xanh dương'],
+'tao-apple':['Cắt theo hình','táo ca rô xanh, táo xanh lá, táo đỏ chấm bi, táo hồng'],'be-cuu':['Tròn','cừu ôm trăng, cừu gặm cỏ, cừu nền hồng, cừu nền xanh'],'bien-ca':['Lục giác','sao biển, ốc và sò, màu xanh hoặc màu cam đất'],
+'animal':['Cắt theo hình','hổ, cừu, gấu, chuột hamster'],'cherry':['Vuông','cherry nền ca rô, bánh kem hồng, bánh kem xanh, cherry nhỏ'],'meo-cung':['Lục giác','bốn chú mèo vẽ như thật: nâu trắng, trắng, cam, xám'],'bunny':['Tròn','hai thỏ Lucky Bunny, thỏ và sao, ba chú thỏ, thỏ Have a nice day']
+};

@@ -11,7 +11,7 @@
 | `supabase/schema.sql` | Tạo bảng, phân quyền và các hàm đặt hàng |
 
 Khi `config.js` còn trống:
-- Trang bán hàng chỉ cho chọn mẫu và sao chép tin nhắn, chưa nhận đơn trên web.
+- Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
 - Trang quản trị chạy bằng dữ liệu mẫu, lưu trong trình duyệt đang mở.
 - Mở `index.html?demo` để thử đặt hàng, đơn sẽ hiện ở trang quản trị trong cùng trình duyệt.
 
