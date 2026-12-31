@@ -180,11 +180,11 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 .og>div>p{margin:0 0 16px}
 .frm{display:grid;gap:14px;margin-top:20px;padding-top:20px;border-top:2px solid var(--ink)}.frm[hidden]{display:none}.frm label,.trk label{display:grid;gap:5px;font-weight:500}
 .frm input,.frm textarea,.trk input{width:100%;min-height:48px;padding:11px 14px;border:2px solid #b98aa0;border-radius:12px;background:#fff;color:var(--ink);font:16px "Be Vietnam Pro",sans-serif}.frm input:focus,.frm textarea:focus,.trk input:focus{border-color:var(--pink);outline:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pay{display:flex;flex-wrap:wrap;gap:8px 22px;border:0;margin:0;padding:0}.pay legend{font-weight:500;padding:0 0 4px}.pay label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}.pay input{width:20px;min-height:20px;accent-color:var(--pink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:18px}.qr{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;text-align:center}.qr svg{display:block;width:100%;height:auto}.pb dl{margin:14px 0 18px}.pb dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:5px 0;align-items:center}.pb dd{margin:0;font-weight:700;overflow-wrap:anywhere}.cd2{color:var(--pink);font-variant-numeric:tabular-nums}.cp{min-height:36px;padding:4px 12px;margin-left:6px;border:0;border-radius:99px;background:var(--blush);color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}@media(max-width:620px){.pb{grid-template-columns:minmax(0,1fr)}.qr{max-width:300px;width:100%;margin:auto}}
 .cd{display:flex;gap:8px}.cd .btn{flex:none}.br{display:grid;gap:4px}.br div{display:flex;justify-content:space-between;gap:12px}.br .tt{font-weight:700;font-size:19px;padding-top:6px}
 .bad{color:#b3003c;font-weight:500}.bad:empty,.okm:empty{display:none}.done{display:grid;gap:12px}.done strong{font:400 36px/1.1 Coiny,system-ui;letter-spacing:.02em}.done pre{margin:0;white-space:pre-wrap;font:inherit;background:var(--blush);padding:14px;border-radius:12px}
 .track{background:var(--blush)}.track[hidden]{display:none}.trk{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:22px;max-width:760px}
-.line{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.line li{border-top:6px solid #e9b6cd;padding:10px 10px 0 0;font-size:15px}.line li.on{border-color:var(--pink);font-weight:700}.line small{display:block;font-weight:400;font-size:14px}
+.line{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}.line li{border-top:6px solid #e9b6cd;padding:10px 10px 0 0;font-size:15px}.line li.on{border-color:var(--pink);font-weight:700}.line small{display:block;font-weight:400;font-size:14px}
 .res{background:#fff;border-radius:20px;padding:clamp(18px,3vw,30px);margin-top:22px;max-width:920px}.res:empty{display:none}
 @media(max-width:620px){.two,.trk{grid-template-columns:1fr}.line{grid-template-columns:1fr}.line li{border-top:0;border-left:6px solid #e9b6cd;padding:8px 14px}}
 footer{background:var(--ink);color:#fff;padding:34px 0}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
@@ -197,9 +197,9 @@ footer{background:var(--ink);color:#fff;padding:34px 0}footer .in{display:flex;f
 <label>Địa chỉ giao<textarea id="f-addr" rows="2" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường, tỉnh thành"></textarea></label>
 <label>Ghi chú, hình muốn lấy<textarea id="f-note" rows="2" maxlength="500" placeholder="Ví dụ: Mèo Thỏ lấy hình thỏ hồng"></textarea></label>
 <label>Mã giảm giá<span class="cd"><input id="f-code" maxlength="30" autocapitalize="characters" autocomplete="off"><button type="button" class="btn" id="apply">Áp dụng</button></span></label>
-<fieldset class="pay"><legend>Thanh toán</legend><label><input type="radio" name="pay" value="cod" checked>Khi nhận hàng</label><label><input type="radio" name="pay" value="ck">Chuyển khoản</label></fieldset>
+<p>Shop nhận chuyển khoản trước, không thu tiền khi giao. Đặt xong bạn có 30 phút để quét mã QR. Đơn đã đặt không hủy được, hàng lỗi hoặc vỡ thì nhắn shop.</p>
 <div class="br" id="br"></div><p class="bad" id="ferr" role="alert"></p>
-<button class="btn" id="send">Đặt hàng</button><p style="font-size:14px">Shop chỉ dùng tên, số điện thoại và địa chỉ để giao đơn này.</p></form></div>
+<button class="btn" id="send">Đặt hàng và chuyển khoản</button><p style="font-size:14px">Shop chỉ dùng tên, số điện thoại và địa chỉ để giao đơn này.</p></form></div>
 <div><p>Mua trên Shopee thì bấm vào từng sản phẩm. Mua qua mạng xã hội thì sao chép danh sách đã chọn và gửi cho shop.</p><div class="way" id="way"></div></div></div>
 </div></section>
 <section class="track" id="tra-don" hidden><div class="in"><h2>Đơn của bạn tới đâu rồi?</h2>

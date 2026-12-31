@@ -6,6 +6,7 @@
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `store.js` | Lớp dữ liệu chung của hai trang |
 | `data.js` | Sản phẩm ban đầu, dùng khi chưa nối Supabase |
+| `vendor/qrcode.js` | Tạo mã QR chuyển khoản |
 | `config.js` | Địa chỉ và khóa công khai của Supabase |
 | `supabase/schema.sql` | Tạo bảng, phân quyền và các hàm đặt hàng |
 
@@ -16,26 +17,34 @@ Khi `config.js` còn trống:
 
 ## Nối Supabase để nhận đơn thật
 
-Tên nút trên Supabase có thể thay đổi theo thời gian.
+Tên nút trên Supabase có thể thay đổi theo thời gian. Làm đúng thứ tự.
 
-1. Tạo tài khoản và một project ở https://supabase.com. Chọn khu vực gần Việt Nam như Singapore. Giữ mật khẩu database cho riêng mình.
-2. Vào SQL Editor, dán toàn bộ `supabase/schema.sql`, bấm Run. Chỉ chạy một lần.
-3. Vào Authentication, mục Users, bấm Add user, nhập email và mật khẩu của người quản trị. Đánh dấu tự xác nhận email.
+1. Tạo tài khoản và một project gói Free ở https://supabase.com. Chọn khu vực Singapore. Giữ mật khẩu database cho riêng mình.
+2. Vào Authentication > Users, bấm Add user, nhập email và mật khẩu để vào trang quản trị. Đánh dấu tự xác nhận email. Chỉ tạo đúng một tài khoản.
+3. Vào SQL Editor, dán toàn bộ `supabase/schema.sql`, bấm Run. Chỉ chạy một lần. File này tự cấp quyền quản trị cho tài khoản ở bước 2.
 4. Trong phần cài đặt đăng nhập của Authentication, tắt cho phép người lạ tự đăng ký.
-5. Quay lại SQL Editor, chạy câu này với email vừa tạo:
-
-   ```sql
-   insert into admins select id from auth.users where email = 'email-cua-ban@example.com';
-   ```
-
-6. Vào Project Settings, mục API, lấy Project URL và khóa công khai (anon hoặc publishable). Dán hai giá trị vào `config.js`.
-7. Mở `admin.html`, đăng nhập, vào Cài đặt để điền link shop, phí giao và thông tin chuyển khoản.
-8. Đặt thử một đơn trên trang bán hàng, kiểm tra đơn hiện ở trang quản trị.
+5. Vào Project Settings, lấy Project URL và khóa publishable (hoặc anon). Dán vào `config.js`.
+6. Mở `admin.html`, đăng nhập, vào Cài đặt điền tài khoản nhận tiền. Chưa điền thì web chưa nhận đơn.
+7. Đặt thử một đơn, quét mã QR xem đúng tên chủ tài khoản chưa.
 
 Khóa `service_role` hoặc `secret` có toàn quyền với dữ liệu. Không dán vào `config.js`, không đưa lên GitHub, không gửi cho ai.
 
+## Đơn đi như thế nào
+1. Khách đặt, web hiện mã QR ghi sẵn số tiền và mã đơn. Hàng được giữ 30 phút.
+2. Khách bấm "Tôi đã chuyển khoản", đơn ngừng đếm giờ. Không bấm thì đủ 30 phút đơn tự đóng và hàng về kho.
+3. Shop xem app ngân hàng, bấm "Đã nhận tiền". Không thấy tiền thì đóng đơn.
+4. Shop gói hàng, chép từng ô sang MoMo để book ship, dán mã vận đơn lại.
+5. Khách tra đơn bằng mã đơn và số điện thoại.
+
+Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo được trong 24 giờ. Đơn hoàn không tự cộng lại kho, shop kiểm hàng rồi nhập tay.
+
+## Giữ trong gói miễn phí
+- Gói Free của Supabase: 500 MB dữ liệu, 1 GB ảnh, 5 GB băng thông mỗi tháng, tự tạm dừng nếu cả tuần ít người dùng. Bị tạm dừng thì vào trang Supabase bấm khôi phục.
+- Ảnh có sẵn nằm trên GitHub Pages. Ảnh tải lên ở trang quản trị được thu nhỏ rồi mới lưu vào Supabase.
+- Trang quản trị chỉ tải đơn 62 ngày gần đây, sau đó mỗi phút chỉ hỏi đơn mới thay đổi.
+- Gói Free không tự sao lưu. Vào Cài đặt bấm "Tải bản sao lưu" mỗi tuần, trang Tổng quan sẽ nhắc. File có thông tin khách nên không để lên GitHub.
+
 ## Lưu ý khi vận hành
 - Tồn kho để trống nghĩa là không theo dõi, web vẫn cho đặt.
-- Đơn mới tự trừ kho. Đơn hủy hoặc hoàn tự cộng lại kho.
 - Doanh thu trong báo cáo chỉ tính đơn đã giao.
-- Đơn Shopee hiện nhập tay bằng nút Tạo đơn. Sẽ tự kéo về khi shop được Shopee duyệt API.
+- Tồn kho trên web tách riêng với Shopee. Đơn Shopee nhập tay bằng nút Tạo đơn nếu muốn gộp báo cáo.
