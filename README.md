@@ -56,6 +56,7 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 ## SKU
 - Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: tải ảnh, chọn dáng, kéo 4 chấm vào mép miếng lót, xem trước rồi lưu.
 - SKU để trống giá thì lấy giá chung của sản phẩm. Để trống tồn kho thì trừ vào kho chung.
+- Mẫu xoay 3D ở đầu trang chọn trong Cài đặt, mục Mẫu đại diện đầu trang. Đổi tên SKU thì chọn lại ở đó.
 - Hình có sẵn nằm trong `data.js`. SKU trùng tên với hình có sẵn thì web dùng SKU.
 - Dáng khác (lục giác, cắt theo hình) chưa có khối 3D, khách xem ảnh phẳng.
 

@@ -64,3 +64,4 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 20px))
 .xoay{position:relative;aspect-ratio:1;max-width:340px;margin:auto}.xoay canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.xoay>img{width:82%;margin:9%}.phg{display:block;width:80%;max-width:280px;margin:14px auto;border-radius:12px}
 .mats{display:flex;justify-content:center;gap:4px}.mats button{min-height:40px;padding:6px 12px;border:0;border-radius:99px;background:none;cursor:pointer}.mats button[aria-pressed=true]{background:var(--soft);font-weight:700}#y-xg{text-align:center}
 .ngan:not(:has(>:not([hidden]))){display:none}.ngan:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
+.sk>b{min-width:12px}.sk select{width:100%;margin:0}.dtr{border:2px dashed var(--ln)}

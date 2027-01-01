@@ -84,7 +84,8 @@ $('tables').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('wood'
 $('put').onclick=()=>{$('put').textContent=$('cup').classList.toggle('on')?'Nhấc ly ra':'Đặt ly lên'};
 $('addd').onclick=()=>{const d=D[desk];$('addd').textContent=set(khoa(d.id,d.ten),1)?'Hết hàng':'Đã thêm';setTimeout(()=>$('addd').textContent='Chọn hình này',1400)};
 // Miếng lót xoay ở đầu trang
-const DAU=['c-tho-hoa','c-meo-good','c-gach','c-toma','c-panda'].map(c=>CAT.find(d=>d.src===`img/${c}.webp?v=2`)).filter(Boolean),tam=el=>m=>el.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===m));
+// Mẫu chủ shop chọn trong Cài đặt đứng trước, ô trống hoặc mẫu hết hàng thì lấy mẫu còn hàng khác cho đủ 5
+const DAU=[...(S.dau||[]),'meo-tho|Thỏ cài hoa','meo-tho|Mèo Good','little-puppy|Cún đốm','to-ma-to|Chùm cà chua','gau-meo|Gấu trúc',...P.flatMap(p=>CAT.filter(d=>d.id===p.id&&con(khoa(d.id,d.ten))!==0).slice(0,1).map(d=>khoa(d.id,d.ten)))].filter((k,i,L)=>k&&L.indexOf(k)===i).map(k=>CAT.find(d=>khoa(d.id,d.ten)===k)).filter(d=>d&&con(khoa(d.id,d.ten))!==0).slice(0,5),tam=el=>m=>el.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===m));
 if(DAU.length){const M=MAT($('xoay'),{nut:$('mats'),doi:tam($('mats'))}),di=i=>{[...$('doi').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));return M.dat(DAU[i].src,DAU[i].v)};
   $('doi').innerHTML=DAU.map((d,i)=>`<button data-i="${i}" aria-label="${esc(by[d.id].name)}, ${esc(d.ten)}"><img src="${d.src}" alt="" width="60" height="60"></button>`).join('');
   $('doi').onclick=e=>{const b=e.target.closest('button');if(b)di(+b.dataset.i)};$('uot').addEventListener('click',()=>M.uot());
