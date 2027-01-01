@@ -1,0 +1,75 @@
+/* Lớp giao diện mới, nằm trên kiểu có sẵn trong index.html. Bỏ file này, moi.js và các chỗ ghi "moi" trong index.html là về giao diện cũ. */
+/* Menu: các tab nằm chung một viên bo tròn */
+.tr header nav{gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.5)}
+.tr header nav a{display:flex;align-items:center;min-height:42px;padding:6px 18px;border-radius:99px;transition:background-color 160ms ease}
+.tr header nav a[aria-current]{background:var(--ink);color:#fff;box-shadow:none}
+.tr .kinh{border-color:transparent}
+@media(hover:hover){.tr header nav a:not([aria-current]):hover{background:#fff;text-decoration:none}.tr .kinh:hover{border-color:var(--ink)}}
+@media(min-width:1001px) and (max-width:1320px){.tr header nav a{padding:6px 13px}}
+@media(max-width:1000px){.tr header .in{padding-bottom:8px}.tr header nav{flex:0 1 auto;width:auto;max-width:none;margin:0;padding:3px;gap:0}.tr header nav a{min-height:40px;padding:4px 14px}}
+@media(max-width:430px){.tr header .in{column-gap:6px}.tr header nav{flex:1 1 0;width:0;max-width:340px}.tr header nav a{padding:4px 6px;font-size:13.5px}.tr header .ngu{font-size:13.5px}}
+@media(max-width:380px){.tr header nav a{padding:4px 5px;font-size:13px}.tr header .ngu{font-size:13px}}
+
+/* Đầu trang: miếng lót to hơn, vài miếng nhỏ trôi quanh */
+.tr .hero{position:relative;isolation:isolate;padding:clamp(8px,1.5vw,20px) 0 0}
+.tr .hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(16px,2.4vw,32px)}
+.tr .hero h1{font-size:clamp(42px,5.4vw,78px);line-height:1.04}
+html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
+/* Mẫu đang xem to ở giữa, các mẫu khác nhỏ hơn ở bốn góc */
+.tr .san{position:relative;max-width:600px;aspect-ratio:1.1}
+.tr .hero .xoay{position:absolute;z-index:1;left:12%;top:5%;width:76%;will-change:transform}
+.san .lui{position:absolute;aspect-ratio:1;pointer-events:none;will-change:transform}.lui>*{position:absolute;inset:0;width:100%;height:100%}.san .lui img{inset:8.75%;width:82.5%;height:82.5%;object-fit:contain}
+#quanh button{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 12px 10px rgba(var(--sh),.28))}
+#quanh img{display:block;width:100%;height:100%;object-fit:contain;transform:rotate(var(--r));animation:troi var(--t) ease-in-out infinite alternate}
+@keyframes troi{from{translate:0 -5px;rotate:-3deg}to{translate:0 7px;rotate:4deg}}
+#quanh .q1{--x:9%;--y:16%;--w:21%;--r:-12deg;--t:4.6s}#quanh .q2{--x:92%;--y:15%;--w:23%;--r:10deg;--t:5.4s}#quanh .q3{--x:8%;--y:80%;--w:22%;--r:9deg;--t:3.9s}#quanh .q4{--x:92%;--y:79%;--w:20%;--r:-9deg;--t:5s}
+#quanh button{translate:-50% -50%}
+@media(hover:hover){#quanh button{transition:scale 200ms var(--out)}#quanh button:hover{scale:1.08}}#quanh button:active{scale:.96}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.tr .hero .in{grid-template-columns:minmax(0,1fr);gap:18px}.tr .san{width:100%;max-width:440px}}
+
+/* Dải chữ uốn lượn ngăn đầu trang với phần dưới */
+.dai{position:relative;height:clamp(108px,11vw,150px);margin-top:clamp(12px,2vw,30px);overflow:hidden}
+.dai svg{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%)}
+.dai .n{fill:#fff}.dai .b{fill:none;stroke:var(--ink);stroke-width:62}.dai text{fill:var(--sun);font:400 30px Coiny,"Baloo 2",system-ui}
+
+/* Bốn ô thông tin */
+.tr .fact{background:none;color:var(--ink)}
+.tr .fact ul{grid-template-columns:1.35fr 1fr 1.15fr 1.15fr;gap:14px;justify-content:stretch;padding-top:6px;padding-bottom:0}
+.tr .fact li{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:124px;padding:16px 20px;border-radius:24px;background:var(--blush);line-height:1.4}
+.tr .fact b{font-size:25px;line-height:1.15;margin-bottom:3px}
+.tr .fact li:nth-child(1){padding-right:136px}.tr .fact li:nth-child(1)::after{content:"";position:absolute;right:-26px;top:50%;width:148px;aspect-ratio:1;margin-top:-74px;background:url(img/c-tho-manh.webp?v=2) center/contain no-repeat;transform:rotate(12deg)}
+.tr .fact li:nth-child(2){background:var(--main)}.tr .fact li:nth-child(3){background:var(--ink);color:#fff}
+@media(max-width:900px){.tr .fact ul{grid-template-columns:1fr 1fr;gap:10px}.tr .fact li{min-height:122px;padding:14px 16px;border-radius:20px;font-size:14px}.tr .fact b{font-size:21px}}@media(max-width:600px){.tr .fact li:nth-child(1){padding-right:16px}.tr .fact li:nth-child(1)::after{width:64px;right:-16px;top:-20px;margin:0}}
+
+/* Thẻ sản phẩm */
+.tr #vai-mau{padding:clamp(48px,6vw,80px) 0 clamp(36px,4vw,56px)}
+.tr .grid{gap:20px 18px}
+.tr .card{display:flex;flex-direction:column;padding:10px 10px 14px;border-radius:26px;background:var(--blush);transition:background-color 200ms ease}
+.tr .card .pic,.tr .card .see{border-radius:18px}.tr .card img{border-radius:0}
+.tr .card h3{margin:14px 8px 0;font-size:20px}.tr .card .ds{margin:8px 8px 6px}.tr .card .ds .hh{box-shadow:0 0 0 2px #fff;margin-right:-7px}.tr .card .ds .hh:last-child{margin-right:0}
+.tr .card .pr{margin:auto 8px 0;font-size:18px}.tr .card .kd{margin-inline:8px}
+.tr .card .row{margin:10px 4px 0;flex-wrap:nowrap;gap:12px}.tr .card .row .btn{flex:1;white-space:nowrap;background:var(--main);color:var(--ink)}.tr .card .row .btn.on{background:var(--ink);color:#fff}.tr .card .row .btn:disabled{background:var(--track);color:var(--ink);opacity:.75}
+.tr .card .row a{padding:10px 6px}
+@media(hover:hover){.tr .card:hover{background:#ffeab0}.tr .card .row .btn:not(:disabled):hover{background:var(--ink);color:#fff}}
+@media(max-width:680px){.tr .grid{gap:12px 10px}.tr .card{padding:7px 7px 10px;border-radius:20px}.tr .card .pic,.tr .card .see{border-radius:14px}.tr .card h3{margin:10px 5px 0;font-size:17px}.tr .card .ds{margin:7px 5px 4px}.tr .card .ds .hh{width:28px}.tr .card .pr{margin:auto 5px 0;font-size:16px}.tr .card .row{margin:8px 0 0;gap:4px}.tr .card .row .btn{padding:8px 6px;font-size:14.5px}.tr .card .row a{font-size:14px;padding:10px 5px}}
+
+/* Lối đi tới các mục khác */
+.tr .ml{gap:14px;margin-top:22px}
+.tr .ml a{position:relative;overflow:hidden;min-height:116px;padding:20px 132px 20px 24px;border:0;border-radius:24px;background:var(--blush);transition:background-color 200ms ease}
+.tr .ml b{font-size:24px;margin-bottom:2px}
+.tr .ml a::after{content:"";position:absolute;right:-14px;bottom:-30px;width:128px;aspect-ratio:1;background:var(--h) center/contain no-repeat;transform:rotate(-10deg);transition:transform 320ms var(--out)}
+.tr .ml a:nth-child(1){--h:url(img/c-banh.webp?v=2);background:var(--main)}.tr .ml a:nth-child(2){--h:url(img/c-meo-good.webp?v=2)}.tr .ml a:nth-child(3){--h:url(img/c-puppy.webp?v=2)}.tr .ml a:nth-child(4){--h:url(img/c-panda.webp?v=2)}
+@media(hover:hover){.tr .ml a:hover b{text-decoration:none}.tr .ml a:hover::after{transform:rotate(4deg) translateY(-10px)}.tr .ml a:not(:first-child):hover{background:#ffeab0}}
+@media(max-width:600px){.tr .ml{gap:10px}.tr .ml a{min-height:92px;padding:16px 108px 16px 18px;border-radius:20px}.tr .ml a::after{width:100px;bottom:-22px}}
+
+/* Khung sản phẩm: bên trái chỉ hiện miếng đang chọn, cỡ khung giữ nguyên khi đổi mẫu */
+.tr .dt>.dx{padding:clamp(14px,2.4vw,28px)}
+.mieng{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
+.mieng>*{position:absolute;inset:0;width:100%;height:100%}.mieng>[hidden]{display:none}
+.mieng>img{object-fit:contain}#danh{padding:7%;filter:drop-shadow(0 14px 12px rgba(var(--sh),.26))}
+#dbanh{inset:9% 0;height:82%;object-fit:cover;border-radius:20px}
+.dx .mieng .xoay{width:100%;margin:0}
+.dbo{display:block;min-height:44px;margin:8px auto 0;padding:8px 18px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:500 15px/1.3 "Be Vietnam Pro",sans-serif;cursor:pointer}
+@media(max-width:680px){.mieng{width:min(74vw,300px)}}
+.tr .dg2 button{min-height:48px;justify-content:center;align-content:center;text-align:center}

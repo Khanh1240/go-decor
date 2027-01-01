@@ -3,6 +3,23 @@
 // Thêm câu mới: ghi "câu tiếng Việt|câu tiếng Anh" vào D. Câu có số hoặc tên thay đổi thì ghi vào R.
 (() => {
 const D=new Map(`
+một miếng|per piece
+một phần|each
+Nước lạnh đang đọng dưới đáy ly.|Cold water is collecting under the glass.
+Vệt nước ngấm vào đá rồi khô dần. Hình mô phỏng, đã tua nhanh.|The water mark soaks into the stone and dries. Simulated and sped up.
+Cách gói|Wrapping
+Gói thường|Standard wrap
+Không thêm tiền|No extra cost
+Gói quà|Gift wrap
+Hết hộp|Boxes sold out
+Chọn hộp quà|Choose a gift box
+Mỗi miếng một hộp. Mỗi hộp cũng tính là một phần khi tính phí giao.|One box per coaster. Each box also counts as one item for the delivery fee.
+đổi cách gói|change wrapping
+Bạn chọn một hộp quà ở trên trước nhé.|Please choose a gift box above first.
+Lời nhắn hơi dài, bạn viết ngắn lại giúp shop nhé.|Your note is a little long. Please shorten it.
+Đơn có nhiều món gói quà quá, bạn tách làm hai đơn giúp shop nhé.|There are too many gift-wrapped items in this order. Please split it into two orders.
+Shop có gói quà không?|Do you offer gift wrapping?
+Có. Lúc chọn mẫu, bạn bấm "Gói quà" rồi chọn loại hộp. Mỗi miếng một hộp, tiền hộp cộng vào đơn. Không chọn thì shop gói thường, không thêm tiền.|Yes. While choosing a design, tap "Gift wrap" and pick a box. Each coaster gets its own box, and the box price is added to your order. Otherwise the shop wraps it the standard way at no extra cost.
 Một hộp quà đựng được mấy miếng?|How many coasters fit in a gift box?
 Một miếng. Tặng hai miếng thì bạn chọn hai hộp.|One. For two coasters, choose two boxes.
 Thông tin miếng lót|About the coasters
@@ -12,8 +29,8 @@ Mẫu nào cũng cùng chất liệu và cỡ này, chỉ khác hình in và dá
 Công dụng|Use
 Hút nước đọng dưới đáy ly trà sữa, cà phê, nước đá để bàn không bị ướt.|Absorbs the water under milk tea, coffee and iced drinks so the table stays dry.
 Cách bán|Sold as
-Bán từng miếng. Một mẫu có nhiều hình, bạn chọn đúng hình muốn lấy, mỗi hình lấy một miếng cũng được.|Sold one by one. A coaster comes in several designs. Pick the exact ones you want, even one of each.
-Số hình đang có|Designs available
+Bán từng miếng. Một sản phẩm có nhiều mẫu, bạn chọn đúng mẫu muốn lấy, mỗi mẫu lấy một miếng cũng được.|Sold one by one. A coaster comes in several designs. Pick the exact ones you want, even one of each.
+Số mẫu đang có|Designs available
 Hàng in lệch|Misprints
 Miếng có hình in hơi lệch, màu mờ, loang hoặc dính dơ nhẹ nên bán rẻ hơn.|Pieces with a slightly off-centre, faded, smudged or lightly stained print, sold for less.
 Xem hàng in lệch|See misprints
@@ -136,9 +153,9 @@ Gửi thẳng cho người khác làm quà được không?|Can I send it direct
 Được. Bạn điền tên, số điện thoại, địa chỉ của người nhận. Đơn đã trả trước nên người nhận không phải trả tiền.|Yes. Enter the recipient's details. The order is prepaid, so they pay nothing.
 Điền sai địa chỉ thì sửa thế nào?|I entered the wrong address. What now?
 Nhắn shop ngay kèm mã đơn để shop xem đơn đã gửi đi chưa.|Message the shop right away with your order code so they can check whether it has shipped.
-Vài mẫu để bắt đầu|A few to start with
+Mẫu lót ly của shop|Our coasters
 Xem tất cả mẫu|See all coasters
-Mỗi miếng rộng 10 cm, dày 0,9 cm. Bấm vào một mẫu để xem từng hình và xoay thử trước khi chọn.|Each coaster is 10 cm wide and 0.9 cm thick. Tap one to see every design and turn it around before you choose.
+Mỗi miếng rộng 10 cm, dày 0,9 cm. Bấm vào một sản phẩm để xem từng mẫu và xoay thử trước khi chọn.|Each coaster is 10 cm wide and 0.9 cm thick. Tap one to see every design and turn it around before you choose.
 Miếng lót|Coaster
 Rộng 10 cm, dày 0,9 cm. Ly có đáy nhỏ hơn 10 cm thì nằm gọn bên trong.|10 cm wide, 0.9 cm thick. A glass with a base under 10 cm fits inside it.
 Ly trong hình|Glass in the picture
@@ -146,7 +163,7 @@ Rộng 7,6 cm. Bạn đo ly của mình rồi so với số này.|7.6 cm wide. M
 Laptop trong hình|Laptop in the picture
 Rộng 30 cm, để bạn ước chừng chỗ còn trống trên bàn.|30 cm wide, to help you judge the space left on your desk.
 Chọn hộp theo dịp tặng|Choose a box for the occasion
-Mỗi hộp đựng một miếng lót ly. Hộp bán riêng, tặng mấy miếng thì chọn bấy nhiêu hộp.|Each box holds one coaster. Boxes are sold separately, so choose one box per coaster.
+Mỗi hộp đựng một miếng lót ly. Hộp bán riêng, tặng mấy miếng thì chọn bấy nhiêu hộp. Lúc chọn mẫu, bạn cũng có thể bấm "Gói quà" để thêm hộp luôn.|Each box holds one coaster. Boxes are sold separately, so choose one box per coaster. You can also tap "Gift wrap" while choosing a design to add a box.
 Bạn cần tìm gì?|What are you looking for?
 Đặt miếng lót cạnh laptop và ly để xem cỡ|See the size next to a laptop and a glass
 Phần ghép sẵn, hộp quà và bao lì xì|Ready-made sets, gift boxes and lucky money envelopes
@@ -178,7 +195,7 @@ Mèo|Cat
 Thỏ|Rabbit
 Cún|Puppy
 Bánh|Cake
-Cả mẫu|Whole collection
+Cả bộ|Whole collection
 Mẫu này chưa bán trên web, bạn xem trên Shopee.|This one is not sold on this site yet. See it on Shopee.
 Chưa thấy mẫu nào khớp. Bạn thử từ ngắn hơn, ví dụ "mèo" hoặc "bánh".|No match found. Try a shorter word, for example "cat" or "cake".
 Đã chọn|Selected
@@ -186,6 +203,10 @@ Chính|Main
 Gỗ Decor 'n more, về đầu trang|Gỗ Decor 'n more, back to top
 Bản xem thử, đơn đặt ở đây chỉ lưu trong trình duyệt này.|Demo version. Orders placed here are saved in this browser only.
 Về trang quản trị|Back to admin
+Lót ly đá diatomite|Diatomite stone coasters
+Các mẫu khác, bấm để đưa vào giữa|Other designs, select one to bring it to the centre
+một miếng|per piece
+Chọn đúng mẫu bạn thích|Pick the exact design you like
 Ly đổ mồ hôi, bàn vẫn khô|The glass sweats, the table stays dry
 Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Hút nước đọng dưới đáy ly, gửi từ TP. Hồ Chí Minh.|Diatomite stone coasters printed with cats, rabbits, cakes and fruit. They absorb the water under your glass. Shipped from Ho Chi Minh City.
 Chọn mẫu|Choose a coaster
@@ -239,7 +260,7 @@ Các mẫu nhân vật và đồ dùng khác, xem hình trên Shopee|Other chara
 Giá trên web và trên Shopee có thể khác nhau theo từng chương trình.|Prices here and on Shopee may differ depending on each promotion.
 Giá một miếng, ghi ngày 31/12/2026. Shopee hay có khuyến mãi nên giá cuối tính theo trang sản phẩm.|Price per piece, recorded on 31 Dec 2026. Shopee often runs promotions, so the final price is the one on the product page.
 Chọn|Select
-Chọn hình|Choose design
+Chọn mẫu|Choose design
 Hết hàng|Sold out
 Đặt thử lên bàn của bạn|Try it on your desk
 Chọn miếng lót ly|Choose a coaster
@@ -249,10 +270,10 @@ Gỗ tối|Dark wood
 Trắng|White
 Đặt ly lên|Put the glass on
 Nhấc ly ra|Lift the glass off
-Chọn hình này|Choose this design
+Chọn mẫu này|Choose this design
 Đã thêm|Added
 Ghép sẵn vài phần quà|A few ready-made gift sets
-Bấm một nút là cả phần vào đơn. Bạn vẫn đổi hình, bớt hoặc thêm từng món được.|One tap puts the whole set in your order. You can still change designs, remove or add single items.
+Bấm một nút là cả phần vào đơn. Bạn vẫn đổi mẫu, bớt hoặc thêm từng món được.|One tap puts the whole set in your order. You can still change designs, remove or add single items.
 Tết cho nhóm bạn|Tết gifts for a group of friends
 Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.|Four Cat and Rabbit coasters in four different designs and a set of 10 lucky money envelopes. One coaster each, and envelopes for giving lucky money.
 Cho người nuôi mèo|For cat owners
@@ -293,7 +314,7 @@ tính đến 31/12/2026|as of 31 Dec 2026
 "Lot ly xinh, hinh in dep ro net, sop dong goi hang can than, giao hang nhanh"|"Pretty coaster, the print is nice and sharp, the shop packed it carefully, fast delivery" (translated from Vietnamese)
 l*****7 trên Shopee, mẫu Mèo mạnh mẽ, 02/11/2026|l*****7 on Shopee, Strong Cat design, 2 Nov 2026
 Đặt ngay trên web, không cần tài khoản|Order right here, no account needed
-Mở mẫu bạn thích, chọn đúng hình muốn lấy và số miếng.|Open a coaster you like, pick the exact design and how many you want.
+Mở sản phẩm bạn thích, chọn mẫu, cách gói và số miếng.|Open a coaster you like, pick the design, wrapping and quantity.
 Điền nơi giao|Enter delivery details
 Tên, số điện thoại và địa chỉ. Tổng tiền gồm phí giao hiện sẵn.|Name, phone number and address. The total, delivery included, is already shown.
 Chuyển khoản|Bank transfer
@@ -336,9 +357,9 @@ Tìm câu trả lời|Find an answer
 Ví dụ: phí giao, vỡ, mã đơn|For example: delivery fee, broken, order code
 Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.|No answer for this yet. Try another word or message the shop.
 Giá ghi trên web là giá một miếng hay cả bộ?|Is the price for one piece or a whole set?
-Mỗi mẫu có nhiều hình, chọn hình thế nào?|Each coaster has several designs. How do I choose one?
-Bấm "Chọn hình" ở mẫu bạn thích rồi bấm vào hình muốn lấy. Hình nào cũng được thì để shop chọn giúp. Trong đơn vẫn đổi hình được, trước khi bấm đặt.|Tap "Choose design" on a coaster you like, then tap the design you want. If any design is fine, let the shop choose. You can still change it in your order before you place it.
-Bấm vào mẫu để xem các hình, rồi nhắn shop hình bạn muốn lấy.|Tap a coaster to see its designs, then message the shop with the one you want.
+Một sản phẩm có nhiều mẫu, chọn thế nào?|Each coaster has several designs. How do I choose one?
+Bấm "Chọn mẫu" ở sản phẩm bạn thích rồi bấm vào mẫu muốn lấy. Mẫu nào cũng được thì để shop chọn giúp. Trong đơn vẫn đổi mẫu được, trước khi bấm đặt.|Tap "Choose design" on a coaster you like, then tap the design you want. If any design is fine, let the shop choose. You can still change it in your order before you place it.
+Bấm vào sản phẩm để xem các mẫu, rồi nhắn shop mẫu bạn muốn lấy.|Tap a coaster to see its designs, then message the shop with the one you want.
 Phí giao hàng bao nhiêu?|How much is delivery?
 Có được trả tiền khi nhận hàng không?|Can I pay on delivery?
 Không. Đơn đặt trên web chuyển khoản trước toàn bộ.|No. Orders on this website are paid in full by bank transfer in advance.
@@ -420,9 +441,9 @@ Tiếp tục, điền nơi giao|Continue to delivery details
 Đặt hàng và lấy mã QR|Place order and get QR code
 Đang gửi đơn|Placing your order
 Đơn đang trống|Your order is empty
-Đơn đang trống. Mở một mẫu rồi chọn hình bạn thích là bắt đầu được.|Your order is empty. Open a coaster and choose a design you like to get started.
-Mở một mẫu, chọn hình bạn thích rồi bấm "Thêm vào đơn".|Open a coaster, choose a design you like, then tap "Add to order".
-đổi hình|change design
+Đơn đang trống. Mở một sản phẩm rồi chọn mẫu bạn thích là bắt đầu được.|Your order is empty. Open a coaster and choose a design you like to get started.
+Mở một sản phẩm, chọn mẫu bạn thích rồi bấm "Thêm vào đơn".|Open a coaster, choose a design you like, then tap "Add to order".
+đổi mẫu|change design
 Tiền hàng|Goods
 Phí giao|Delivery fee
 Miễn phí|Free
@@ -452,7 +473,10 @@ Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.|Can
 Máy chủ đang bận, bạn thử lại sau.|The server is busy. Please try again later.
 Trình duyệt đã đầy bộ nhớ, thử ảnh nhỏ hơn.|The browser's storage is full. Try a smaller photo.
 Ảnh chụp|Photo
-Hình nào cũng được, shop chọn giúp|Any design, let the shop choose
+Xem ảnh cả bộ|See the whole set
+Xem riêng mẫu đang chọn|See the chosen design
+Miếng lót ly 3D, kéo để xoay mọi hướng|3D coaster, drag to turn it any way
+Mẫu nào cũng được, shop chọn giúp|Any design, let the shop choose
 Shop chọn giúp|Shop's choice
 Bớt số lượng|Decrease quantity
 Thêm số lượng|Increase quantity
@@ -462,9 +486,9 @@ Cỡ|Size
 10 × 10 cm, dày 0,9 cm|10 × 10 cm, 0.9 cm thick
 Còn lại|Left
 Xem trên Shopee|View on Shopee
-Đổi sang hình này|Change to this design
+Lưu thay đổi|Save changes
 Xem đơn và đặt|View order and check out
-Bạn chọn một hình ở trên trước nhé.|Please choose a design above first.
+Bạn chọn một mẫu ở trên trước nhé.|Please choose a design above first.
 Đặt hàng thành công|Order placed
 Đơn của bạn tới đâu rồi?|Where is your order?
 Mã đơn|Order code
@@ -625,18 +649,18 @@ const phi=s=>tien(s).replace(/Mỗi đơn/i,'Per order').replace(/(\d+) đến (
 const mon=s=>s.replace(/(.+?)(?: \((.+?)\))? x (\d+)(, |$)/g,(_,a,b,n,c)=>d(a)+(b?' ('+d(b)+')':'')+' x '+n+c);
 const cap=s=>{if(D.has(s))return D.get(s);const i=s.lastIndexOf(', ');return i<0?d(s):d(s.slice(0,i))+', '+d(s.slice(i+2))};
 const giam=s=>s.split(' · ').map(x=>x.replace(/^(.+): giảm (\d+)%(?: (.+))?$/,(_,a,n,b)=>`${d(a)}: ${n}% off`+(b?' '+(nho.get(b)||b):''))).join(' · '),nho=new Map([...D].map(([a,b])=>[a.toLowerCase(),b.toLowerCase()]));
-const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) hình còn hàng, thuộc (\d+) mẫu\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
+const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) mẫu còn hàng, thuộc (\d+) sản phẩm\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
 [/^.+: giảm \d+%.*$/,s=>giam(s)],
 [/^Từ ([\d.]+đ)$/,(_,a)=>'From '+tien(a)],[/^Giao từ ([\d.]+đ)$/,(_,a)=>'Delivery from '+tien(a)],[/^Giao ([\d.]+đ)$/,(_,a)=>'Delivery '+tien(a)],
-[/^(\d+) mẫu$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],
+[/^(\d+) sản phẩm$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],
 [/^([\d.]+đ) một (miếng|phần)$/,(_,a,b)=>tien(a)+(b==='phần'?' each':' per piece')],[/^Thêm vào đơn, (.+)$/,(_,a)=>'Add to order, '+tien(a)],
-[/^Đã thêm (\d+) miếng, shop chọn hình\.$/,(_,n)=>`Added ${nh(n,'piece')}, shop's choice of design.`],[/^Đã thêm (\d+) miếng (.+)\.$/,(_,n,h)=>`Added ${nh(n,'piece')}: ${d(h)}.`],[/^Đã thêm (\d+)\.$/,(_,n)=>`Added ${n}.`],
+[/^Đã thêm (\d+) miếng, shop chọn mẫu(, gói quà)?\.$/,(_,n,g)=>`Added ${nh(n,'piece')}, shop's choice of design${g?', gift-wrapped':''}.`],[/^Đã thêm (\d+) miếng (.+?)(, gói quà)?\.$/,(_,n,h,g)=>`Added ${nh(n,'piece')}: ${d(h)}${g?', gift-wrapped':''}.`],[/^Đã thêm (\d+)(, gói quà)?\.$/,(_,n,g)=>`Added ${n}${g?', gift-wrapped':''}.`],
 [/^(.+), hình (.+), 10 × 10 cm\. Laptop và ly vẽ theo cùng tỉ lệ\.$/,(_,a,b)=>`${d(a)}, ${d(b)} design, 10 × 10 cm. The laptop and glass are drawn to the same scale.`],
 [/^Lót ly (.+), (.+), trên mặt bàn$/,(_,a,b)=>`${d(a)} coaster, ${d(b)}, on a desk`],[/^Lót ly (.+)$/,(_,a)=>d(a)+' coaster'],
-[/^Chọn (.+)$/,(_,a)=>'Choose '+d(a)],[/^Xem (.+) trên Shopee$/,(_,a)=>`View ${d(a)} on Shopee`],[/^Đổi hình (.+)$/,(_,a)=>'Change design: '+cap(a)],[/^Bớt (.+)$/,(_,a)=>'Remove one: '+cap(a)],[/^Thêm (.+)$/,(_,a)=>'Add one: '+cap(a)],
+[/^Đang xem (.+)$/,(_,a)=>'Showing '+cap(a)],[/^Chọn (.+)$/,(_,a)=>'Choose '+d(a)],[/^Xem (.+) trên Shopee$/,(_,a)=>`View ${d(a)} on Shopee`],[/^Đổi mẫu (.+)$/,(_,a)=>'Change design: '+cap(a)],[/^Đổi cách gói (.+)$/,(_,a)=>'Change wrapping: '+cap(a)],[/^Gói quà, hộp (.+)$/,(_,a)=>'Gift wrap, '+d(a)+' box'],[/^hộp ([\d.]+đ)$/,(_,a)=>'box '+tien(a)],[/^Thêm (từ )?([\d.]+đ)$/,(_,t,a)=>(t?'From ':'')+'+'+tien(a)],[/^Bớt (.+)$/,(_,a)=>'Remove one: '+cap(a)],[/^Thêm (.+)$/,(_,a)=>'Add one: '+cap(a)],
 [/^(\d+) món, chưa gồm phí giao$/,(_,n)=>nh(n,'item')+', delivery not included'],[/^Đơn đang có (\d+) món, tạm tính (.+)\.$/,(_,n,a)=>`Your order has ${nh(n,'item')}, subtotal ${tien(a)}.`],
 [/^Phí giao, (\d+) phần$/,(_,n)=>'Delivery fee, '+nh(n,'item')],[/^Mua thêm (.+) để được miễn phí giao$/,(_,a)=>`Add ${tien(a)} more for free delivery`],[/^Mã QR chuyển khoản (.+)$/,(_,a)=>'Transfer QR code '+tien(a)],[/^Mã này dùng cho đơn từ (.+)\.$/,(_,a)=>`This code is for orders from ${tien(a)}.`],
-[/^Tìm thấy (\d+) kết quả$/,(_,n)=>nh(n,'result')],[/^Cả mẫu, (\d+) hình$/,(_,n)=>'Whole collection, '+nh(n,'design')],[/^Hình này còn (\d+) miếng\.$/,(_,n)=>`Only ${n} left in this design.`],[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
+[/^Tìm thấy (\d+) kết quả$/,(_,n)=>nh(n,'result')],[/^Cả bộ, (\d+) mẫu$/,(_,n)=>'Whole collection, '+nh(n,'design')],[/^Mẫu này còn (\d+) miếng\.$/,(_,n)=>`Only ${n} left in this design.`],[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
 [/^(.+) vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé\.$/,(_,a)=>d(a)+' has just sold out. Remove it, then continue.'],[/^(.+) vừa ngừng bán nên đã bỏ khỏi đơn\.$/,(_,a)=>d(a)+' is no longer on sale, so it was removed from your order.'],
 [/^Giá hoặc phí giao vừa đổi, tổng mới là (.+?đ)\. .+$/,(_,a)=>`The price or delivery fee has just changed. The new total is ${tien(a)}. Check it, then place the order again.`],
 [/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Giao qua SPX, tính theo số phần trong đơn\. (.+)\. Mỗi miếng .+$/,(_,a)=>`Delivered by SPX, based on the number of items in the order. ${phi(a)}. Each coaster, gift box or set of envelopes counts as one item.`],[/^(.+đ) một đơn, giao qua SPX\.$/,(_,a)=>tien(a)+' per order, delivered by SPX.'],
