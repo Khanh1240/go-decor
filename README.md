@@ -3,16 +3,18 @@
 | File | Dùng để |
 |---|---|
 | `index.html`, `shop.js` | Trang bán hàng khách nhìn thấy |
+| `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, cạnh và mặt sau là mô phỏng |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `chat.js` | Khung chat của khách trên trang bán hàng |
 | `tin.js`, `tin.css` | Icon, ảnh và ô nhập tin nhắn, dùng chung cho khách và trang quản trị |
 | `store.js` | Lớp dữ liệu chung của hai trang |
-| `data.js` | Sản phẩm ban đầu, dùng khi chưa nối Supabase |
+| `data.js` | Sản phẩm ban đầu, dùng khi chưa nối Supabase. Danh sách hình để khách chọn của từng mẫu (`GD_INFO`) cũng nằm ở đây |
 | `vendor/qrcode.js` | Tạo mã QR chuyển khoản |
 | `config.js` | Địa chỉ và khóa công khai của Supabase |
 | `supabase/schema.sql` | Tạo bảng, phân quyền, các hàm đặt hàng và chat |
 | `supabase/cap-nhat-1.sql` | Thêm phí giao theo số phần và khung chat cho database đã chạy từ trước. Database mới chỉ cần `schema.sql` |
 | `supabase/cap-nhat-2.sql` | Thêm trả lời tự động và ảnh trong tin nhắn, chạy sau `cap-nhat-1.sql` |
+| `supabase/cap-nhat-3.sql` | Đơn ghi hình khách chọn, báo khi giá đổi, chặn đơn trùng, chạy sau `cap-nhat-2.sql` |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.

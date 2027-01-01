@@ -11,12 +11,29 @@ window.GD_SEED = [
 window.GD_THEMES = {thu:'Thú cưng',an:'Bánh trái',hoa:'Họa tiết',qua:'Quà tặng'};
 
 // Hình dáng và các hình trong bộ, ghi theo ảnh sản phẩm. Mẫu mới chưa có ở đây thì web bỏ qua phần này.
-window.GD_INFO = {
-'meo-rung':['Tròn','mèo đen trắng trên nền vải chắp, sọc xanh lá, viền Happy day'],'meo-tho':['Tròn','mèo Good, mèo giơ tay, thỏ cài hoa, thỏ giơ tay'],'little-puppy':['Tròn','cún đốm, cún đeo tai nghe, nền xanh rêu Happy, cún dài'],
-'tao-meo':['Tròn','mèo đen trong quả táo, táo thắt nơ, chữ Apple, nền xanh lá'],'to-ma-to':['Tròn','cà chua lớn, chùm cà chua, nền kẻ ô, túi lưới Lucky'],'pastel':['Tròn','sao, trái tim, nơ, sọc lượn'],
-'gau-meo':['Tròn','gấu trúc, mèo đen, gấu đen, voi'],'donut':['Tròn','dâu tây, kem xanh, sô cô la, dâu hồng. Miếng lót có lỗ ở giữa'],'banh-ngot':['Tròn','pretzel, croissant, doughnut dâu, bánh mì sô cô la'],
-'cun-vang':['Vuông','bốn chú cún trên nền vàng, có cún nơ đỏ và cún đội mũ xanh'],'gach-hoa':['Vuông','hai mẫu hoa hồng, hai mẫu hoa xanh lá'],'starlight':['Tròn','sao đen nền ca rô, sao hồng nền sọc đen, sao xanh nền cam, sao đen nền trắng'],
-'khuy-ao':['Tròn','khuy vàng, khuy hồng chấm bi, khuy xanh ca rô, khuy chắp vải'],'tao-meo-do':['Tròn','mèo và táo đỏ, chữ Do you enjoy, nền nhiều táo, kem và táo'],'emoji':['Vuông','bốn khuôn mặt màu vàng, hồng, trắng tím, xanh dương'],
-'tao-apple':['Cắt theo hình','táo ca rô xanh, táo xanh lá, táo đỏ chấm bi, táo hồng'],'be-cuu':['Tròn','cừu ôm trăng, cừu gặm cỏ, cừu nền hồng, cừu nền xanh'],'bien-ca':['Lục giác','sao biển, ốc và sò, màu xanh hoặc màu cam đất'],
-'animal':['Cắt theo hình','hổ, cừu, gấu, chuột hamster'],'cherry':['Vuông','cherry nền ca rô, bánh kem hồng, bánh kem xanh, cherry nhỏ'],'meo-cung':['Lục giác','bốn chú mèo vẽ như thật: nâu trắng, trắng, cam, xám'],'bunny':['Tròn','hai thỏ Lucky Bunny, thỏ và sao, ba chú thỏ, thỏ Have a nice day']
-};
+// Mỗi hình: tên | tâm x, tâm y, bán kính trong ảnh bộ (tính trên cỡ 470 x 384) | ảnh cắt rời, có thì mới xoay 3D được.
+// Tên hình đi theo đơn hàng, đừng đổi khi đang có đơn chưa giao.
+window.GD_INFO = Object.fromEntries(Object.entries({
+'meo-rung':['Tròn',['Vải chắp xanh lá|295,10,90|c-rung', 'Mèo đen trắng|385,198,85', 'Happy day|195,282,88', 'Sọc vàng|97,105,90']],
+'meo-tho':['Tròn',['Mèo Good|157,90,92|c-meo-good', 'Thỏ cài hoa|346,75,93|c-tho-hoa', 'Thỏ giơ tay|122,272,97|c-tho-manh', 'Mèo giơ tay|315,253,95|c-meo-manh']],
+'little-puppy':['Tròn',['Cún đốm|335,92,90|c-puppy', 'Cún đeo tai nghe|139,272,97', 'Happy xanh rêu|148,85,90', 'Cún dài|337,275,97']],
+'tao-meo':['Tròn',['Táo thắt nơ|160,280,97|c-tao', 'Chữ Apple|380,205,92', 'Mèo trong quả táo|93,75,90', 'Nền xanh lá|305,0,90']],
+'to-ma-to':['Tròn',['Cà chua lớn|153,83,93|c-toma', 'Chùm cà chua|352,58,93', 'Nền kẻ ô|118,285,97', 'Túi lưới Lucky|315,253,95']],
+'pastel':['Tròn',['Trái tim|348,55,90|c-tim', 'Sao|155,90,90', 'Nơ|122,273,96', 'Sọc lượn|328,243,94']],
+'gau-meo':['Tròn',['Gấu trúc|167,95,88|c-panda', 'Mèo đen|348,83,88', 'Gấu đen|125,275,95', 'Voi|319,260,94']],
+'donut':['Tròn, có lỗ ở giữa',['Dâu tây|151,90,93', 'Kem xanh|353,60,93', 'Sô cô la|118,285,100', 'Dâu hồng|327,253,97']],
+'banh-ngot':['Tròn',['Croissant|333,66,87|c-banh', 'Pretzel|151,80,88', 'Doughnut dâu|127,272,95', 'Bánh mì sô cô la|319,248,94']],
+'cun-vang':['Vuông',['Cún nơ đỏ|150,102,86', 'Cún vòng cổ xanh|348,82,85', 'Cún đội mũ xanh|130,281,92', 'Cún lông xù|327,251,94']],
+'gach-hoa':['Vuông',['Hồng dây xoắn|143,88,90|c-gach', 'Hồng nhánh hoa|343,244,97|c-gach2', 'Xanh lá bông lớn|335,66,88', 'Xanh lá viền đậm|140,278,94']],
+'starlight':['Tròn',['Sao hồng nền sọc|332,65,94|c-sao', 'Sao đen nền ca rô|140,80,94', 'Sao xanh nền cam|128,282,100', 'Sao đen nền trắng|330,258,98']],
+'khuy-ao':['Tròn',['Khuy xanh ca rô|125,270,97|c-khuy', 'Khuy vàng|153,78,93', 'Khuy hồng chấm bi|355,65,95', 'Khuy chắp vải|320,257,99']],
+'tao-meo-do':['Tròn',['Mèo và táo đỏ|130,70,97', 'Do you enjoy|318,40,92', 'Nhiều táo|137,275,104', 'Kem và táo|340,235,103']],
+'emoji':['Vuông',['Mặt vàng|145,97,86', 'Mặt hồng|335,65,86', 'Mặt trắng tím|138,278,92', 'Mặt xanh dương|332,245,93']],
+'tao-apple':['Cắt theo hình',['Táo ca rô xanh|130,88,95', 'Táo xanh lá|328,80,97', 'Táo đỏ chấm bi|143,263,100', 'Táo hồng|348,268,103']],
+'be-cuu':['Tròn',['Cừu nền hồng|128,275,100|c-cuu', 'Cừu ôm trăng|133,83,95', 'Cừu gặm cỏ|323,43,92', 'Cừu nền xanh|343,228,98']],
+'bien-ca':['Lục giác',['Sao biển cam|100,43,82', 'Ốc cam|373,43,82', 'Ốc xanh|237,120,80', 'Sò xanh|88,200,85', 'Sao biển xanh|376,200,85', 'Sò cam|233,288,88']],
+'animal':['Cắt theo hình',['Hổ|143,73,90', 'Cừu|327,88,90', 'Gấu|136,248,97', 'Chuột hamster|325,278,97']],
+'cherry':['Vuông',['Cherry nền ca rô|152,86,93', 'Bánh kem hồng|342,68,93', 'Bánh kem xanh|135,276,108', 'Cherry nhỏ|350,238,100']],
+'meo-cung':['Lục giác',['Mèo nâu trắng|132,96,92', 'Mèo trắng|328,91,88', 'Mèo cam|150,256,95', 'Mèo xám|335,254,97']],
+'bunny':['Tròn',['Lucky Bunny|167,89,92|c-bunny', 'Thỏ và sao|352,78,90', 'Ba chú thỏ|128,274,97', 'Have a nice day|330,256,97']]
+}).map(([k,[dang,h]])=>[k,{dang,hinh:h.map(x=>{const [ten,o,cat]=x.split('|'),[cx,cy,r]=o.split(',').map(Number);return {ten,cx,cy,r,cat:cat||''}})}]));
