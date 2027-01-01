@@ -1,0 +1,67 @@
+# Cứ khoảng 15 phút xem tài khoản nhận tiền trên web có bị đổi không.
+# Đổi thì lần chạy này báo lỗi, GitHub gửi email cho chủ kho. Chạy ngoài trang quản trị nên người đang giữ trang quản trị không tắt được.
+# Thử email: vào Actions > Canh số tài khoản > Run workflow, đánh dấu ô thử.
+name: Canh số tài khoản
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      thu:
+        description: Gửi thử một email báo
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: canh-tai-khoan
+jobs:
+  xem:
+    name: Xem tài khoản nhận tiền
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      doi: ${{ steps.so.outputs.doi }}
+      moi: ${{ steps.so.outputs.moi }}
+    steps:
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: truoc.txt
+          key: tk-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tk-
+      - id: so
+        env:
+          TRANG: https://khanh1240.github.io/go-decor/config.js
+          THU: ${{ inputs.thu }}
+        run: |
+          set -euo pipefail
+          lay() { curl -fsS --retry 4 --retry-delay 10 --retry-all-errors -m 30 "$@"; }
+          cfg=$(lay "$TRANG")
+          url=$(printf '%s' "$cfg" | grep -oE "https://[a-z0-9]+\.supabase\.co" | head -1)
+          key=$(printf '%s' "$cfg" | grep -oE "sb_publishable_[A-Za-z0-9_-]+" | head -1)
+          pay=$(lay -X POST "$url/rest/v1/rpc/shop_data" -H "apikey: $key" -H 'Content-Type: application/json' -d '{}' | jq -ceS '{url:$u, pay:(.settings.pay // {})}' --arg u "$url")
+          nay=$(printf '%s' "$pay" | sha256sum | cut -d' ' -f1)
+          truoc=$(cat truoc.txt 2>/dev/null || true)
+          moi=$(printf '%s' "$pay" | jq -r '(.pay.acc // "") | if length > 4 then "số đuôi " + .[-4:] else "đang trống" end')
+          echo "Tài khoản nhận tiền: $moi"
+          doi=khong
+          if [ -n "$truoc" ] && [ "$truoc" != "$nay" ]; then doi=co; fi
+          if [ "$THU" = true ]; then doi=thu; fi
+          printf '%s' "$nay" > truoc.txt
+          { echo "doi=$doi"; echo "moi=$moi"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: truoc.txt
+          key: tk-${{ github.run_id }}-${{ github.run_attempt }}
+  bao:
+    name: TÀI KHOẢN NHẬN TIỀN VỪA ĐỔI, mở web kiểm tra ngay
+    needs: xem
+    if: needs.xem.outputs.doi != 'khong'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          DOI: ${{ needs.xem.outputs.doi }}
+          MOI: ${{ needs.xem.outputs.moi }}
+        run: |
+          if [ "$DOI" = thu ]; then echo "::error::Đây là email thử. Tài khoản nhận tiền không đổi, $MOI."; else echo "::error::Tài khoản nhận tiền trên web vừa đổi, giờ là $MOI. Không phải bạn đổi thì vào trang quản trị sửa lại và đổi mật khẩu ngay."; fi
+          exit 1
