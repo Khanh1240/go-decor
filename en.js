@@ -93,7 +93,7 @@ Shop giữ hàng cho bạn 30 phút.|The shop holds your items for 30 minutes.
 Bắt đầu khi bạn bấm "Tôi đã chuyển khoản". Đồng hồ 30 phút ngừng đếm, shop tự xem tài khoản rồi xác nhận.|Starts when you tap "I have transferred". The 30-minute timer stops and the shop checks its account by hand.
 Shop xác nhận xong thì bắt đầu chuẩn bị hàng.|Once confirmed, the shop starts preparing your items.
 Shop chuẩn bị đúng mẫu và hình bạn đã chọn.|The shop packs the exact designs you chose.
-Đơn thường đi qua SPX. Có mã vận đơn thì mã hiện ngay trong phần tra đơn.|Regular orders go by SPX. Once there is a tracking number, it appears on the tracking screen.
+Đơn thường đi qua SPX, 2 đến 3 ngày là bạn nhận được hàng. Có mã vận đơn thì mã hiện ngay trong phần tra đơn.|Regular orders go by SPX and reach you in 2 to 3 days. Once there is a tracking number, it appears on the tracking screen.
 Nhớ quay video lúc mở hàng, từ khi còn nguyên seal.|Remember to film the unboxing, starting with the seal intact.
 Lúc chuyển khoản hay gặp|Common payment questions
 Đang dùng điện thoại, không quét được mã|You are on a phone and can't scan
@@ -147,6 +147,8 @@ Có cần tạo tài khoản không?|Do I need an account?
 Không. Bạn chỉ điền tên, số điện thoại và địa chỉ giao.|No. Just enter a name, phone number and delivery address.
 Chọn mẫu rồi thoát web có mất không?|Do I lose my picks if I leave the site?
 Không mất, miễn là bạn mở lại bằng đúng máy và trình duyệt đó. Chọn mẫu chưa phải là giữ hàng, đặt đơn rồi shop mới giữ.|No, as long as you come back on the same device and browser. Picking does not reserve stock; placing the order does.
+Bao lâu thì nhận được hàng?|How long does delivery take?
+Đơn giao qua SPX thường 2 đến 3 ngày là tới tay bạn. Có mã vận đơn thì bạn xem đơn tới đâu ở phần "Tra đơn".|SPX orders usually reach you in 2 to 3 days. Once there is a tracking number, you can follow your order under "Track order".
 Muốn nhận trong ngày thì làm sao?|Can I get it the same day?
 Shop nhận đơn nội thành TP. Hồ Chí Minh trong ngày. Bạn nhắn shop để đặt, hai bên gọi xe qua app hoặc bạn qua lấy.|The shop takes same-day orders within Ho Chi Minh City. Message the shop, then either side books a driver, or you pick it up.
 Gửi thẳng cho người khác làm quà được không?|Can I send it directly as a gift?
@@ -341,7 +343,7 @@ Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.|Pay 100% 
 Hàng order,|Pre-orders,
 Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.|Pay a 50% deposit so the shop can place the order and hold your design. Pay the rest after the shop sends a tracking link or tracking number.
 Vận chuyển|Delivery
-Giao qua SPX, phí tính theo số phần.|Delivered by SPX. The fee depends on the number of items.
+Giao qua SPX, thường 2 đến 3 ngày là bạn nhận được hàng. Phí tính theo số phần.|Delivered by SPX. Orders usually reach you in 2 to 3 days. The fee depends on the number of items.
 . Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.|. Each coaster, gift box or set of envelopes counts as one item.
 Đơn nội thành trong ngày,|Same-day orders within the city,
 Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.|The shop or you can book a driver through an app, or you can pick it up yourself. The shop covers part of the fee depending on the quantity.

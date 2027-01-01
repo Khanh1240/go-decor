@@ -194,6 +194,7 @@ const FQ=[
 ]:[]],
 ['Giao hàng',[
 ...(phi?[['Phí giao hàng bao nhiêu?',muc.length>1?`Giao qua SPX, tính theo số phần trong đơn. ${mucT}. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.`:`${vnd(phi)} một đơn, giao qua SPX.`]]:[]),
+['Bao lâu thì nhận được hàng?','Đơn giao qua SPX thường 2 đến 3 ngày là tới tay bạn. Có mã vận đơn thì bạn xem đơn tới đâu ở phần "Tra đơn".'],
 ['Muốn nhận trong ngày thì làm sao?','Shop nhận đơn nội thành TP. Hồ Chí Minh trong ngày. Bạn nhắn shop để đặt, hai bên gọi xe qua app hoặc bạn qua lấy.'],
 ['Gửi thẳng cho người khác làm quà được không?','Được. Bạn điền tên, số điện thoại, địa chỉ của người nhận. Đơn đã trả trước nên người nhận không phải trả tiền.'],
 ['Điền sai địa chỉ thì sửa thế nào?','Nhắn shop ngay kèm mã đơn để shop xem đơn đã gửi đi chưa.'],

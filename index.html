@@ -9,7 +9,7 @@
 // Tiếng Anh: ?lang=en hoặc nút ở đầu trang, máy khách nhớ lựa chọn. Nội dung dịch nằm trong en.js
 (()=>{const h=document.documentElement,K='godecor-lang',F=['f-name','f-phone','f-addr','f-note'],$=i=>document.getElementById(i);let l=new URLSearchParams(location.search).get('lang');
 try{if(l==='en'||l==='vi')localStorage.setItem(K,l);else l=localStorage.getItem(K)}catch(e){}
-if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=9';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
+if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=10';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
 addEventListener('DOMContentLoaded',()=>{const b=$('tieng'),en=l==='en';b.textContent=en?'Tiếng Việt':'English';b.lang=en?'vi':'en';
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');sessionStorage.removeItem(K);for(const i in o)$(i).value=o[i]}catch(e){}
 b.onclick=()=>{const u=new URL(location);try{localStorage.setItem(K,en?'vi':'en');sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))));u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',en?'vi':'en')}u.href===location.href?location.reload():location.href=u}})})();
@@ -311,7 +311,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0}footer .i
 <li><b>Shop đang kiểm tra tiền</b><span>Bắt đầu khi bạn bấm "Tôi đã chuyển khoản". Đồng hồ 30 phút ngừng đếm, shop tự xem tài khoản rồi xác nhận.</span></li>
 <li><b>Shop đã nhận tiền</b><span>Shop xác nhận xong thì bắt đầu chuẩn bị hàng.</span></li>
 <li><b>Đang đóng gói</b><span>Shop chuẩn bị đúng mẫu và hình bạn đã chọn.</span></li>
-<li><b>Đang giao</b><span>Đơn thường đi qua SPX. Có mã vận đơn thì mã hiện ngay trong phần tra đơn.</span></li>
+<li><b>Đang giao</b><span>Đơn thường đi qua SPX, 2 đến 3 ngày là bạn nhận được hàng. Có mã vận đơn thì mã hiện ngay trong phần tra đơn.</span></li>
 <li><b>Đã giao</b><span>Nhớ quay video lúc mở hàng, từ khi còn nguyên seal.</span></li></ol></div></section>
 <section class="tt3 nen" data-p="dat-hang"><div class="in"><h2>Lúc chuyển khoản hay gặp</h2><table class="bang in2"><tbody><tr><th scope=row>Đang dùng điện thoại, không quét được mã</th><td>Bấm "Lưu ảnh QR" rồi chọn ảnh đó trong app ngân hàng, hoặc sao chép từng dòng bên cạnh mã.</td></tr><tr><th scope=row>Lỡ đóng trang</th><td>Mở lại web trên đúng máy đó, đơn đang chờ sẽ tự hiện lại.</td></tr><tr><th scope=row>Chuyển sai số tiền hoặc quên nội dung</th><td>Nhắn shop kèm mã đơn và ảnh chụp giao dịch.</td></tr><tr><th scope=row>Quá 30 phút mới chuyển</th><td>Trong vòng 24 giờ vẫn vào "Tra đơn" bấm "Tôi đã chuyển khoản" được. Sau đó thì nhắn shop.</td></tr></tbody></table></div></section>
 
@@ -326,7 +326,7 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0}footer .i
 <li><b>Đơn hỏa tốc trong ngày, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.</li>
 <li><b>Hàng order, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.</li></ul></dd></div>
 <div><dt>Vận chuyển</dt><dd><ul>
-<li><b>Đơn đặt trên web</b>Giao qua SPX, phí tính theo số phần. <span id="cs-ship">1 đến 10 phần: 14.000đ; 11 đến 19 phần: 20.000đ; từ 20 phần: 25.000đ</span>. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.</li>
+<li><b>Đơn đặt trên web</b>Giao qua SPX, thường 2 đến 3 ngày là bạn nhận được hàng. Phí tính theo số phần. <span id="cs-ship">1 đến 10 phần: 14.000đ; 11 đến 19 phần: 20.000đ; từ 20 phần: 25.000đ</span>. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.</li>
 <li><b>Đơn nội thành trong ngày, <button class="lc" data-chat>nhắn shop</button> để đặt</b>Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.</li></ul></dd></div>
 <div><dt>Hỗ trợ sau khi mua</dt><dd><ul>
 <li><b>Quay video khi nhận hàng</b>Quay từ lúc hàng còn nguyên seal tới khi mở xong, thấy rõ tình trạng hàng.</li>
@@ -395,6 +395,6 @@ footer{padding-bottom:96px}
 <dialog id="dlg" aria-labelledby="dten"></dialog>
 <footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Sản phẩm</b><a href="#mau">Lót ly</a><a href="#phan-qua">Phần quà</a><a href="#thu-ban">Thử lên bàn</a><a href="#thong-tin">Thông tin sản phẩm</a></div><div><b>Hỗ trợ</b><a href="#hoi-dap">Hỏi đáp</a><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="trang.js?v=2"></script><script src="config.js?v=2"></script><script src="data.js?v=6"></script><script src="store.js?v=6"></script><script src="mat.js?v=9"></script><script src="dia-chi.js?v=1" defer></script><script src="moi.js?v=1" defer></script><script src="shop.js?v=23" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
+<script src="trang.js?v=2"></script><script src="config.js?v=2"></script><script src="data.js?v=6"></script><script src="store.js?v=6"></script><script src="mat.js?v=9"></script><script src="dia-chi.js?v=1" defer></script><script src="moi.js?v=1" defer></script><script src="shop.js?v=24" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
 </body>
 </html>
