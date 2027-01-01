@@ -1,6 +1,7 @@
 // Dải chữ uốn lượn dưới đầu trang: lặp các câu trong data-chu cho kín dải rồi cho chữ trôi chậm.
 // Khách bật giảm chuyển động hoặc dải đang khuất thì chữ đứng yên.
 (() => {
+document.addEventListener('touchstart',()=>{},{passive:true}); // Safari trên iPhone cần dòng này thì :active mới chạy khi chạm
 const t=document.querySelector('.dai textPath');if(!t)return;
 const cau=document.querySelector('.dai').dataset.chu.split('|'),NS='http://www.w3.org/2000/svg';
 const mot=()=>{for(const c of cau){for(const s of [c,'\u00a0\u00a0•\u00a0\u00a0']){const x=document.createElementNS(NS,'tspan');x.textContent=s;t.append(x)}}};

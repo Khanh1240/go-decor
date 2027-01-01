@@ -3,17 +3,13 @@
 // Thêm câu mới: ghi "câu tiếng Việt|câu tiếng Anh" vào D. Câu có số hoặc tên thay đổi thì ghi vào R.
 (() => {
 const D=new Map(`
-một miếng|per piece
 một phần|each
 Nước lạnh đang đọng dưới đáy ly.|Cold water is collecting under the glass.
 Vệt nước ngấm vào đá rồi khô dần. Hình mô phỏng, đã tua nhanh.|The water mark soaks into the stone and dries. Simulated and sped up.
 Cách gói|Wrapping
 Gói thường|Standard wrap
-Không thêm tiền|No extra cost
 Gói quà|Gift wrap
 Hết hộp|Boxes sold out
-Chọn hộp quà|Choose a gift box
-Mỗi miếng một hộp. Mỗi hộp cũng tính là một phần khi tính phí giao.|One box per coaster. Each box also counts as one item for the delivery fee.
 đổi cách gói|change wrapping
 Bạn chọn một hộp quà ở trên trước nhé.|Please choose a gift box above first.
 Lời nhắn hơi dài, bạn viết ngắn lại giúp shop nhé.|Your note is a little long. Please shorten it.
@@ -64,8 +60,6 @@ Lời nhắn|Note
 Ghi ở ô "Lời nhắn cho shop", ví dụ miếng nào bỏ vào hộp nào.|Use the "Note to the shop" box, for example which coaster goes in which box.
 Theo dõi|Tracking
 Tra đơn bằng mã đơn và đúng số điện thoại đã điền, tức là số của người nhận.|Track it with the order code and the phone number you entered, which is the recipient's.
-Mỗi miếng lót, mỗi hộp, mỗi set bao lì xì tính là một phần.|Each coaster, box or set of envelopes counts as one item.
-Xem bảng phí giao|See delivery fees
 Đặt số lượng nhiều|Large orders
 Nhắn shop trước|Message the shop first
 để hỏi số hàng còn.|to ask about stock.
@@ -105,7 +99,7 @@ Nhắn shop kèm mã đơn và ảnh chụp giao dịch.|Message the shop with t
 Quá 30 phút mới chuyển|You paid after 30 minutes
 Trong vòng 24 giờ vẫn vào "Tra đơn" bấm "Tôi đã chuyển khoản" được. Sau đó thì nhắn shop.|Within 24 hours you can still open "Track order" and tap "I have transferred". After that, message the shop.
 Phí giao tính thế nào?|How delivery fees work
-Cộng số miếng lót, số hộp và số set bao lì xì trong đơn. Phí này áp dụng cho đơn giao qua SPX.|Add up the coasters, boxes and envelope sets in your order. These fees are for SPX delivery.
+Cộng số miếng lót và số hộp quà trong đơn. Phí này áp dụng cho đơn giao qua SPX.|Add up the coasters and gift boxes in your order. These fees are for SPX delivery.
 Đơn gồm|Order
 Số phần|Items
 Hàng lỗi hoặc vỡ thì làm theo thứ tự này|If something arrives faulty or broken
@@ -133,7 +127,6 @@ Các mẫu đang chọn, mã đơn gần nhất kèm số điện thoại và cu
 Ai xem được đơn|Who can see an order
 Phải có cả mã đơn và số điện thoại mới tra được. Đừng đăng mã đơn lên mạng.|Tracking needs both the order code and the phone number. Don't post your order code online.
 Lọc câu hỏi|Filter questions
-Sản phẩm|Product
 Đặt và trả tiền|Ordering and payment
 Giao hàng|Shipping
 Sau khi nhận|After delivery
@@ -142,7 +135,7 @@ Người nuôi chó|Dog owners
 Người mê đồ ngọt|Sweet tooths
 Người thích hoa văn|Pattern lovers
 Một miếng lót, một hộp quà|One coaster, one gift box
-Bốn miếng lót, một set bao lì xì|Four coasters, one set of envelopes
+Bốn miếng lót, một hộp quà|Four coasters, one gift box
 Mười miếng lót, một hộp quà|Ten coasters, one gift box
 Hai mươi miếng lót|Twenty coasters
 Đá diatomite có phải đá tảo bùn không?|Is diatomite the same as diatomaceous earth?
@@ -150,7 +143,6 @@ Phải, là một loại. Trên Shopee shop ghi là đá tảo bùn hoặc đấ
 Hình xoay trên web có giống hàng thật không?|Does the 3D view match the real thing?
 Mặt trước là ảnh thật của mẫu. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vị trí từng đường vân trên miếng bạn nhận sẽ khác. Vết nước là mô phỏng. Màu có thể lệch chút tùy màn hình.|The front is a real photo. The stone grain, edge and back are modelled on photos of a real coaster, and the exact lines on yours will differ. The water mark is simulated. Colours may vary slightly by screen.
 Mua một miếng được không?|Can I buy just one?
-Được. Shop bán từng miếng, phí giao vẫn tính như bảng phí ở trang Chính sách.|Yes. Coasters are sold one by one, with the delivery fees shown on the Policy page.
 Mẫu mình thích hết hàng thì sao?|What if the design I like is sold out?
 Nhắn shop hỏi đặt trước. Hàng order cọc 50%, phần còn lại trả sau khi shop gửi mã vận đơn.|Ask the shop about a pre-order. Pre-orders need a 50% deposit, and you pay the rest after the shop sends a tracking number.
 Có cần tạo tài khoản không?|Do I need an account?
@@ -178,20 +170,9 @@ Chọn hộp theo dịp tặng|Choose a box for the occasion
 Mỗi hộp đựng một miếng lót ly. Hộp bán riêng, tặng mấy miếng thì chọn bấy nhiêu hộp. Lúc chọn mẫu, bạn cũng có thể bấm "Gói quà" để thêm hộp luôn.|Each box holds one coaster. Boxes are sold separately, so choose one box per coaster. You can also tap "Gift wrap" while choosing a design to add a box.
 Bạn cần tìm gì?|What are you looking for?
 Đặt miếng lót cạnh laptop và ly để xem cỡ|See the size next to a laptop and a glass
-Phần ghép sẵn, hộp quà và bao lì xì|Ready-made sets, gift boxes and lucky money envelopes
+Phần ghép sẵn và hộp quà theo dịp|Ready-made sets and gift boxes for each occasion
 Rửa lần đầu, mài vết bẩn, phơi khô|First rinse, sanding off stains, drying
 Cách đặt hàng|How to order
-Bốn bước, chuyển khoản bằng mã QR|Four steps, pay by QR bank transfer
-Thanh toán, phí giao, đổi trả|Payment, delivery fees, returns
-Phí giao, hủy đơn, hàng bị vỡ|Delivery fees, cancelling, broken items
-Xem tiếp|See next
-Mẫu lót ly - Gỗ Decor 'n more|Coasters - Gỗ Decor 'n more
-Thử lên bàn - Gỗ Decor 'n more|Try on a desk - Gỗ Decor 'n more
-Phần quà - Gỗ Decor 'n more|Gift sets - Gỗ Decor 'n more
-Cách dùng - Gỗ Decor 'n more|How to use - Gỗ Decor 'n more
-Cách đặt hàng - Gỗ Decor 'n more|How to order - Gỗ Decor 'n more
-Chính sách mua hàng - Gỗ Decor 'n more|Purchase policy - Gỗ Decor 'n more
-Thắc mắc - Gỗ Decor 'n more|FAQ - Gỗ Decor 'n more
 Mẫu lót ly|Coasters
 Thử lên bàn|Try on a desk
 Phần quà|Gift sets
@@ -221,25 +202,15 @@ một miếng|per piece
 Chọn đúng mẫu bạn thích|Pick the exact design you like
 Ly đổ mồ hôi, bàn vẫn khô|The glass sweats, the table stays dry
 Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Hút nước đọng dưới đáy ly, gửi từ TP. Hồ Chí Minh.|Diatomite stone coasters printed with cats, rabbits, cakes and fruit. They absorb the water under your glass. Shipped from Ho Chi Minh City.
-Chọn mẫu|Choose a coaster
 Đặt thử lên bàn|Try it on a desk
-Xem từng mặt|View each side
 Mặt trước|Front
-Cạnh|Edge
-Mặt sau|Back
-Làm ướt thử|Wet it
-Đổi miếng khác|Switch to another coaster
-Kéo ngang để xoay. Mặt trước là ảnh thật. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vết nước là mô phỏng.|Drag sideways to turn. The front is a real photo. The grain, edge and back are modelled on photos of a real coaster; the water mark is simulated.
-Kéo ngang để xoay. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật.|Drag sideways to turn. The grain, edge and back are modelled on photos of a real coaster.
 Trang chủ|Home
 Sản phẩm|Products
 Hỗ trợ|Help
 Hỏi đáp|FAQ
-Đặt hàng|Ordering
 Lót ly|Coasters
 Thông tin sản phẩm|Product details
 Cách đặt hàng, phí giao, đổi trả|Ordering, delivery fees, returns
-Miếng lót ly 3D, kéo ngang để xoay|3D coaster, drag sideways to turn
 Mặt trước miếng lót ly|Front of the coaster
 Đá diatomite, dày 0,9 cm|Diatomite stone, 0.9 cm thick
 Giá một miếng|Price per piece
@@ -286,8 +257,6 @@ Chọn mẫu này|Choose this design
 Đã thêm|Added
 Ghép sẵn vài phần quà|A few ready-made gift sets
 Bấm một nút là cả phần vào đơn. Bạn vẫn đổi mẫu, bớt hoặc thêm từng món được.|One tap puts the whole set in your order. You can still change designs, remove or add single items.
-Tết cho nhóm bạn|Tết gifts for a group of friends
-Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.|Four Cat and Rabbit coasters in four different designs and a set of 10 lucky money envelopes. One coaster each, and envelopes for giving lucky money.
 Cho người nuôi mèo|For cat owners
 Một miếng mèo đen trắng, một miếng mèo trong quả táo, mỗi miếng một hộp buộc nơ.|One black and white cat coaster and one cat-in-an-apple coaster, each in its own box tied with a bow.
 Cho người hảo ngọt|For those with a sweet tooth
@@ -296,18 +265,7 @@ Cả phần|Whole set
 Chọn cả phần|Choose the whole set
 Đang thiếu món|An item is out of stock
 Không đủ hàng|Not enough stock
-Tết này lì xì kiểu Mèo Thỏ|Cat and Rabbit lucky money this Tết
-Bao lì xì 2027 và hộp quà buộc nơ, đi chung với lót ly thành một phần quà nhỏ.|2027 lucky money envelopes and gift boxes tied with a bow. Add a coaster and it becomes a small gift.
-Bao lì xì cam hình mèo, chữ Mọi sự đều khởi|Orange lucky money envelope with a cat and the words Mọi sự đều khởi
-Khởi sắc, khởi tâm, khởi vận|"Everything takes off": in looks, in spirit and in luck
-Bao lì xì hồng hình thỏ, chữ Ngoan xinh yêu|Pink lucky money envelope with a rabbit and the words Ngoan xinh yêu
-Set 10 bao|"Good, pretty, lovable". Set of 10
-Hộp quà giấy kraft buộc nơ cam, gắn thiệp mèo tốt nghiệp|Kraft paper gift box with an orange bow and a graduation cat card
 Hộp quà buộc nơ|Gift box with a bow
-Tốt nghiệp, sinh nhật, đáp lễ|Graduations, birthdays, thank-you gifts
-Chọn bao lì xì|Choose envelopes
-Chọn hộp quà|Choose a gift box
-Trên Shopee, đơn từ 300.000đ đang được tặng một set bao lì xì.|On Shopee, orders from 300,000đ currently come with a free set of lucky money envelopes.
 Một miếng đá mỏng, hút nước dưới đáy ly|A thin piece of stone that absorbs the water under your glass
 Lót ly rộng 10 cm, dày 0,9 cm|Coaster, 10 cm wide and 0.9 cm thick
 0,9 cm|0.9 cm
@@ -339,6 +297,8 @@ Mua trên Shopee thì bấm vào từng sản phẩm. Cần hỏi thêm thì|To 
 nhắn shop|message the shop
 Nhắn shop|Message us
 Mua trên Shopee|Buy on Shopee
+Theo dõi shop|Follow us
+Xem trang của shop|Visit our page
 Xem cả gian hàng|See the whole store
 Chính sách mua hàng|Purchase policy
 chính sách mua hàng|purchase policy
@@ -353,8 +313,6 @@ Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.|Pay 100% 
 Hàng order,|Pre-orders,
 Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.|Pay a 50% deposit so the shop can place the order and hold your design. Pay the rest after the shop sends a tracking link or tracking number.
 Vận chuyển|Delivery
-Giao qua SPX, thường 2 đến 3 ngày là bạn nhận được hàng. Phí tính theo số phần.|Delivered by SPX. Orders usually reach you in 2 to 3 days. The fee depends on the number of items.
-. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.|. Each coaster, gift box or set of envelopes counts as one item.
 Đơn nội thành trong ngày,|Same-day orders within the city,
 Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.|The shop or you can book a driver through an app, or you can pick it up yourself. The shop covers part of the fee depending on the quantity.
 Hỗ trợ sau khi mua|After-sales support
@@ -426,7 +384,6 @@ Giao tới đâu?|Where should we deliver?
 Sửa|Edit
 Tên người nhận|Recipient's name
 Số điện thoại|Phone number
-Địa chỉ giao|Delivery address
 Tỉnh, thành phố|Province or city
 Phường, xã|Ward or commune
 Địa chỉ chi tiết|Street address
@@ -441,7 +398,6 @@ Bạn chọn phường, xã nhé.|Please choose a ward or commune.
 Bạn chọn một tên trong danh sách phường, xã nhé.|Please choose a ward or commune from the list.
 Bạn điền số nhà, tên đường nhé.|Please enter the house number and street.
 Địa chỉ còn thiếu, bạn ghi rõ số nhà, tên đường.|The address is incomplete. Please include the house number and street.
-Số nhà, đường, phường, tỉnh thành|House number, street, ward, city or province
 Lời nhắn cho shop, không bắt buộc|Note to the shop, optional
 Ví dụ: gọi trước khi giao|For example: call before delivery
 Có mã giảm giá|I have a discount code
@@ -464,8 +420,6 @@ Bạn điền tên người nhận nhé.|Please enter the recipient's name.
 Bạn điền số điện thoại để shop và người giao gọi được.|Please enter a phone number so the shop and the courier can call you.
 Số điện thoại cần đủ 10 số, ví dụ 0901234567.|The phone number needs 10 digits, for example 0901234567.
 Số điện thoại cần đủ 10 số.|The phone number needs 10 digits.
-Bạn điền địa chỉ giao nhé.|Please enter the delivery address.
-Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường, tỉnh thành.|The address is incomplete. Please include the house number, street, ward, and city or province.
 Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường.|The address is incomplete. Please include the house number, street and ward.
 Bạn chưa nhập tên.|Please enter your name.
 Bạn chưa chọn mẫu nào.|You haven't chosen a coaster yet.
@@ -484,7 +438,6 @@ Web đang không kết nối được để nhận đơn, bạn thử tải lạ
 Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.|Can't connect to the server. Check your connection and try again.
 Máy chủ đang bận, bạn thử lại sau.|The server is busy. Please try again later.
 Trình duyệt đã đầy bộ nhớ, thử ảnh nhỏ hơn.|The browser's storage is full. Try a smaller photo.
-Ảnh chụp|Photo
 Xem ảnh cả bộ|See the whole set
 Xem riêng mẫu đang chọn|See the chosen design
 Miếng lót ly 3D, kéo để xoay mọi hướng|3D coaster, drag to turn it any way
@@ -540,8 +493,6 @@ Không tạo được mã QR, bạn chuyển theo thông tin bên cạnh nhé.|T
 Lót ly đá diatomite, bán từ 2026.|Diatomite coasters, on sale since 2026.
 Phường Phước Long, TP. Hồ Chí Minh|Phước Long Ward, Ho Chi Minh City
 Xem hàng|Browse
-Bao lì xì Tết|Tết envelopes
-Mua hàng|Shopping
 Đặt hàng|Place an order
 Mèo rừng|Wildcat
 Mèo Thỏ bá đạo|Cheeky Cat and Rabbit
@@ -655,6 +606,12 @@ Mèo cam|Orange cat
 Mèo xám|Grey cat
 Thỏ và sao|Rabbit and stars
 Ba chú thỏ|Three rabbits
+Mỗi miếng một hộp.|One box per coaster.
+Giao qua SPX, thường 2 đến 3 ngày là bạn nhận được hàng.|Delivered by SPX. Orders usually reach you in 2 to 3 days.
+Phí giao tính theo số phần trong đơn.|The delivery fee depends on the number of items in the order.
+Mỗi miếng lót ly hay hộp quà là một phần.|Each coaster or gift box counts as one item.
+Shop báo phí giao khi bạn nhắn.|Message the shop for the delivery fee.
+Được. Shop bán từng miếng, mỗi mẫu lấy một miếng cũng được.|Yes. Coasters are sold one by one, and you can take one of each design.
 `.trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]}));
 const nh=(n,a,b=a+'s')=>n+' '+(+n===1?a:b),tien=s=>s.replace(/\d{1,3}(?:\.\d{3})+(?=đ|$)/g,x=>x.replace(/\./g,','));
 // Bảng phí: "1 đến 10 phần: 14.000đ; từ 20 phần: 25.000đ"
@@ -677,7 +634,7 @@ const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) mẫu còn h�
 [/^Tìm thấy (\d+) kết quả$/,(_,n)=>nh(n,'result')],[/^Cả bộ, (\d+) mẫu$/,(_,n)=>'Whole collection, '+nh(n,'design')],[/^Mẫu này còn (\d+) miếng\.$/,(_,n)=>`Only ${n} left in this design.`],[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
 [/^(.+) vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé\.$/,(_,a)=>d(a)+' has just sold out. Remove it, then continue.'],[/^(.+) vừa ngừng bán nên đã bỏ khỏi đơn\.$/,(_,a)=>d(a)+' is no longer on sale, so it was removed from your order.'],
 [/^Giá hoặc phí giao vừa đổi, tổng mới là (.+?đ)\. .+$/,(_,a)=>`The price or delivery fee has just changed. The new total is ${tien(a)}. Check it, then place the order again.`],
-[/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Giao qua SPX, tính theo số phần trong đơn\. (.+)\. Mỗi miếng .+$/,(_,a)=>`Delivered by SPX, based on the number of items in the order. ${phi(a)}. Each coaster, gift box or set of envelopes counts as one item.`],[/^(.+đ) một đơn, giao qua SPX\.$/,(_,a)=>tien(a)+' per order, delivered by SPX.'],
+[/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Phí giao (.+đ) một đơn, không tính theo số lượng\.$/,(_,a)=>`Delivery is ${tien(a)} per order, whatever the quantity.`],[/^Miễn phí giao cho đơn từ (.+đ)(\.?)$/,(_,a,c)=>'Free delivery on orders from '+tien(a)+c],[/^(.+) - Gỗ Decor 'n more$/,(_,a)=>d(a)+" - Gỗ Decor 'n more"],
 [/^(?:\d+ đến \d+ phần|Mỗi đơn): .+$/,s=>phi(s)],[/^(GO\w+): (.+)$/,(_,a,b)=>a+': '+d(b)],[/^(.+ x \d+)\. Tổng (.+)\.$/,(_,a,b)=>`${mon(a)}. Total ${tien(b)}.`],[/^.+ x \d+$/,s=>mon(s)],
 [/^(.+), mã vận đơn$/,(_,a)=>a+', tracking number'],[/^Nhắn shop, có (\d+) tin mới$/,(_,n)=>`Message us, ${nh(n,'new message')}`],[/^Trả lời tự động, (.+)$/,(_,a)=>'Automatic reply, '+a],
 [/^, ([\d.]+đ)$/,(_,a)=>', '+tien(a)],[/^(.+), ([^,]+)$/,(s,a,b)=>D.has(a)||D.has(b)?d(a)+', '+d(b):s],[/^(.+),$/,(s,a)=>D.has(a)?D.get(a)+',':s],[/^-?[\d.]+đ$/,s=>tien(s)],[/^([\d.]+đ|[A-Z0-9]+)$/,s=>tien(s)]];

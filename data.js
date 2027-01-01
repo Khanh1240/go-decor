@@ -48,9 +48,8 @@ window.GD_DANGSP = (S,id,sku) => {const L=window.GD_DANG(S),c=window.GD_INFO[id]
 
 // Phần quà ghép sẵn ban đầu. Khi shop đã sửa ở trang quản trị thì web dùng bản đã lưu. Mỗi món: [mã sản phẩm, tên mẫu]
 window.GD_QUA = [
-{t:'Tết cho nhóm bạn',m:'Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.',k:[['meo-tho','Mèo Good'],['meo-tho','Thỏ cài hoa'],['meo-tho','Mèo giơ tay'],['meo-tho','Thỏ giơ tay'],['li-xi','']]},
 {t:'Cho người nuôi mèo',m:'Một miếng mèo đen trắng, một miếng mèo trong quả táo, mỗi miếng một hộp buộc nơ.',k:[['meo-rung','Mèo đen trắng'],['tao-meo','Táo thắt nơ'],['hop-qua',''],['hop-qua','']]},
 {t:'Cho người hảo ngọt',m:'Một miếng bánh, một miếng cà chua, mỗi miếng một hộp buộc nơ.',k:[['banh-ngot','Croissant'],['to-ma-to','Chùm cà chua'],['hop-qua',''],['hop-qua','']]}
 ];
 // Lựa chọn gói hàng khi khách chọn mẫu, chủ shop sửa trong trang quản trị, nút Gói quà
-window.GD_GOI = S => ({bat:true,thuong:'Gói thường',thuongE:'',qua:'Gói quà',quaE:'',ghi:'Mỗi miếng một hộp. Mỗi hộp cũng tính là một phần khi tính phí giao.',ghiE:'',...S?.goiq});
+window.GD_GOI = S => ({bat:true,thuong:'Gói thường',thuongE:'',qua:'Gói quà',quaE:'',ghi:'Mỗi miếng một hộp.',ghiE:'',...S?.goiq});

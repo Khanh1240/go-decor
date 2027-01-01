@@ -1,4 +1,4 @@
-/* Lớp giao diện mới, nằm trên kiểu có sẵn trong index.html. Bỏ file này, moi.js và các chỗ ghi "moi" trong index.html là về giao diện cũ. */
+/* Lớp giao diện mới, đè lên kiểu gốc trong trang.css. */
 /* Menu: các tab nằm chung một viên bo tròn */
 .tr header nav{gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.5)}
 .tr header nav a{display:flex;align-items:center;min-height:42px;padding:6px 18px;border-radius:99px;transition:background-color 160ms ease}
@@ -24,7 +24,7 @@ html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
 @keyframes troi{from{translate:0 -5px;rotate:-3deg}to{translate:0 7px;rotate:4deg}}
 #quanh .q1{--x:9%;--y:16%;--w:21%;--r:-12deg;--t:4.6s}#quanh .q2{--x:92%;--y:15%;--w:23%;--r:10deg;--t:5.4s}#quanh .q3{--x:8%;--y:80%;--w:22%;--r:9deg;--t:3.9s}#quanh .q4{--x:92%;--y:79%;--w:20%;--r:-9deg;--t:5s}
 #quanh button{translate:-50% -50%}
-@media(hover:hover){#quanh button{transition:scale 200ms var(--out)}#quanh button:hover{scale:1.08}}#quanh button:active{scale:.96}
+#quanh button{transition:scale 200ms var(--out)}@media(hover:hover){#quanh button:hover{scale:1.08}}#quanh button:active{scale:.96}
 .an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.tr .hero .in{grid-template-columns:minmax(0,1fr);gap:18px}.tr .san{width:100%;max-width:440px}}
 
@@ -48,11 +48,11 @@ html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
 .tr .card{display:flex;flex-direction:column;padding:10px 10px 14px;border-radius:26px;background:var(--blush);transition:background-color 200ms ease}
 .tr .card .pic,.tr .card .see{border-radius:18px}.tr .card img{border-radius:0}
 .tr .card h3{margin:14px 8px 0;font-size:20px}.tr .card .ds{margin:8px 8px 6px}.tr .card .ds .hh{box-shadow:0 0 0 2px #fff;margin-right:-7px}.tr .card .ds .hh:last-child{margin-right:0}
-.tr .card .pr{margin:auto 8px 0;font-size:18px}.tr .card .kd{margin-inline:8px}
+.tr .card .pr{margin:auto 8px 0;font-size:18px}
 .tr .card .row{margin:10px 4px 0;flex-wrap:nowrap;gap:12px}.tr .card .row .btn{flex:1;white-space:nowrap;background:var(--main);color:var(--ink)}.tr .card .row .btn.on{background:var(--ink);color:#fff}.tr .card .row .btn:disabled{background:var(--track);color:var(--ink);opacity:.75}
 .tr .card .row a{padding:10px 6px}
 @media(hover:hover){.tr .card:hover{background:#ffeab0}.tr .card .row .btn:not(:disabled):hover{background:var(--ink);color:#fff}}
-@media(max-width:680px){.tr .grid{gap:12px 10px}.tr .card{padding:7px 7px 10px;border-radius:20px}.tr .card .pic,.tr .card .see{border-radius:14px}.tr .card h3{margin:10px 5px 0;font-size:17px}.tr .card .ds{margin:7px 5px 4px}.tr .card .ds .hh{width:28px}.tr .card .pr{margin:auto 5px 0;font-size:16px}.tr .card .row{margin:8px 0 0;gap:4px}.tr .card .row .btn{padding:8px 6px;font-size:14.5px}.tr .card .row a{font-size:14px;padding:10px 5px}}
+@media(max-width:680px){.tr .grid{gap:12px 10px}.tr .card{padding:7px 7px 10px;border-radius:20px}.tr .card .pic,.tr .card .see{border-radius:14px}.tr .card h3{margin:10px 5px 0;font-size:17px}.tr .card .ds{margin:7px 5px 4px}.tr .card .ds .hh{width:28px}.tr .card .pr{margin:auto 5px 0;font-size:16px}.tr .card .row{margin:8px 0 0;gap:4px;flex-wrap:wrap}.tr .card .row .btn{flex:1 0 auto;padding:8px 6px;font-size:14.5px}.tr .card .row a{font-size:14px;padding:10px 5px}}
 
 /* Lối đi tới các mục khác */
 .tr .ml{gap:14px;margin-top:22px}
@@ -61,6 +61,7 @@ html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
 .tr .ml a::after{content:"";position:absolute;right:-14px;bottom:-30px;width:128px;aspect-ratio:1;background:var(--h) center/contain no-repeat;transform:rotate(-10deg);transition:transform 320ms var(--out)}
 .tr .ml a:nth-child(1){--h:url(img/c-banh.webp?v=2);background:var(--main)}.tr .ml a:nth-child(2){--h:url(img/c-meo-good.webp?v=2)}.tr .ml a:nth-child(3){--h:url(img/c-puppy.webp?v=2)}.tr .ml a:nth-child(4){--h:url(img/c-panda.webp?v=2)}
 @media(hover:hover){.tr .ml a:hover b{text-decoration:none}.tr .ml a:hover::after{transform:rotate(4deg) translateY(-10px)}.tr .ml a:not(:first-child):hover{background:#ffeab0}}
+.tr .ml a:active::after{transform:rotate(4deg) translateY(-10px)}
 @media(max-width:600px){.tr .ml{gap:10px}.tr .ml a{min-height:92px;padding:16px 108px 16px 18px;border-radius:20px}.tr .ml a::after{width:100px;bottom:-22px}}
 
 /* Khung sản phẩm: bên trái chỉ hiện miếng đang chọn, cỡ khung giữ nguyên khi đổi mẫu */

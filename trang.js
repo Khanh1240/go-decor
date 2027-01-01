@@ -1,5 +1,5 @@
 // Menu có 4 tab. Tab nào gồm những mục nào ghi ở TAB, mỗi mục là một trang riêng có link: #mau, #phan-qua, #chinh-sach...
-// Phần nào thuộc mục nào ghi ở data-p trong index.html. Link cũ kiểu #qua-tet vẫn mở đúng trang rồi cuộn tới phần đó.
+// Phần nào thuộc mục nào ghi ở data-p trong index.html. Link cũ kiểu #qua-tet vẫn mở đúng trang, phần đó còn thì cuộn tới.
 (() => {
 const SHOP="Gỗ Decor 'n more",TAB=[[['dau-trang','']],[['mau','Lót ly'],['phan-qua','Phần quà'],['thu-ban','Thử lên bàn']],[['cach-dung','Cách dùng'],['thong-tin','Thông tin sản phẩm']],[['hoi-dap','Hỏi đáp'],['dat-hang','Đặt hàng'],['chinh-sach','Chính sách']]],TEN=Object.fromEntries(TAB.flat()),CON={'qua-tet':'phan-qua','bang-phi':'chinh-sach'};
 const H=document.documentElement,dau=document.querySelector('header'),nav=dau.querySelector('nav'),mn=document.getElementById('muc-nho');
@@ -10,7 +10,7 @@ function ve(y){const {trang,con}=doc();H.dataset.trang=trang;document.title=TEN[
   nav.querySelectorAll('a').forEach(a=>on(a,a.hash==='#'+tab[0][0]));
   mn.hidden=tab.length<2;const key=tab[0][0];if(mn.dataset.tab!==key){mn.dataset.tab=key;mn.firstElementChild.innerHTML=tab.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}
   mn.querySelectorAll('a').forEach(a=>on(a,a.hash==='#'+trang));cao();
-  cuon(y||0);if(con&&!y)document.getElementById(con).scrollIntoView({behavior:'instant'})}
+  cuon(y||0);if(con&&!y)document.getElementById(con)?.scrollIntoView({behavior:'instant'})}
 const dong=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 function di(h){dong();const nha=!h||h==='dau-trang',u=nha?location.pathname+location.search:'#'+h;
   if((nha?'':'#'+h)!==location.hash){history.replaceState({y:scrollY},'');history.pushState(null,'',u)}

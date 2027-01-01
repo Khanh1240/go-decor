@@ -5,7 +5,8 @@ window.GD = (() => {
   const mode = C.url && C.key ? 'supabase' : isAdmin || /[?&]demo/.test(location.search) ? 'demo' : 'static';
   const STATUS = {moi:'Chờ thanh toán',chokiem:'Chờ kiểm tra tiền',xacnhan:'Đã xác nhận',donggoi:'Đang đóng gói',danggiao:'Đang giao',hoanthanh:'Đã giao',huy:'Đã đóng',hoan:'Hoàn hàng'};
   const CHANNEL = {web:'Web',shopee:'Shopee',zalo:'Zalo',instagram:'Instagram',threads:'Threads',khac:'Khác'};
-  const DEF = {public:{links:{shopee:'https://shopee.vn/tiemgodecor.since2026',zalo:'',instagram:'',threads:''},ship_fee:14000,ship_tiers:[{from:11,fee:20000},{from:20,fee:25000}],free_ship_min:null,pay:{bin:'',acc:'',name:''},banner:''},private:{low_stock:5,last_backup:'',fees:{web:0,shopee:0,zalo:0,instagram:0,threads:0,khac:0}}};
+  const LINK = {shopee:'Shopee',zalo:'Zalo',tiktok:'TikTok',instagram:'Instagram',threads:'Threads'}; // link của shop, hiện ở chân trang và trang Đặt hàng
+  const DEF = {public:{links:{shopee:'https://shopee.vn/tiemgodecor.since2026',zalo:'',tiktok:'',instagram:'',threads:''},ship_fee:14000,ship_tiers:[{from:11,fee:20000},{from:20,fee:25000}],free_ship_min:null,pay:{bin:'',acc:'',name:''},banner:''},private:{low_stock:5,last_backup:'',fees:{web:0,shopee:0,zalo:0,instagram:0,threads:0,khac:0}}};
   const clone = o => JSON.parse(JSON.stringify(o)), now = () => new Date().toISOString();
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2);
   const settings = rows => ({chat:rows.chat,public:{...clone(DEF.public),...(rows.public||{}),ship_tiers:rows.public?.ship_tiers||[],links:{...DEF.public.links,...(rows.public?.links||{})},pay:{...DEF.public.pay,...(rows.public?.pay||{})}},private:{...clone(DEF.private),...(rows.private||{}),fees:{...DEF.private.fees,...(rows.private?.fees||{})}}});
@@ -105,8 +106,8 @@ window.GD = (() => {
     async delChat(cid){ const d=clone(read()); d.chats=d.chats.filter(c=>c.id!==cid); d.chat_msgs=d.chat_msgs.filter(m=>m.chat_id!==cid); d.chat_imgs=(d.chat_imgs||[]).filter(m=>m.chat_id!==cid); write(d) },
     async session(){ return {email:'Dữ liệu mẫu'} }, async login(){}, async logout(){},
     async load(){ const d=fresh(); return {...d,settings:settings(d.settings)} },
-    async saveProduct(p,cost){ const d=clone(read()), i=d.products.findIndex(x=>x.id===p.id), old=d.products[i]; if(old&&old.stock!=null&&p.stock!=null&&old.stock!==p.stock) d.moves.unshift({id:uid(),product_id:p.id,delta:p.stock-old.stock,reason:'Sửa số tồn',at:now()}); i<0?d.products.push(p):d.products[i]=p; if(cost==null) delete d.costs[p.id]; else d.costs[p.id]=cost; write(d) },
-    async saveProducts(ps){ const d=clone(read()); ps.forEach(p=>{ const i=d.products.findIndex(x=>x.id===p.id); if(i>=0) d.products[i]=p }); write(d) },
+    async saveProduct(p,cost){ const d=clone(read()), i=d.products.findIndex(x=>x.id===p.id), old=d.products[i]; if(old&&old.stock!=null&&p.stock!=null&&old.stock!==p.stock) d.moves.unshift({id:uid(),product_id:p.id,delta:p.stock-old.stock,reason:'Sửa số tồn',at:now()}); i<0?d.products.push({stock:null,...p}):d.products[i]={...old,...p}; if(cost==null) delete d.costs[p.id]; else d.costs[p.id]=cost; write(d) },
+    async saveProducts(ps){ const d=clone(read()); ps.forEach(p=>{ const i=d.products.findIndex(x=>x.id===p.id); if(i>=0) d.products[i]={...p,stock:d.products[i].stock} }); write(d) },
     async delProduct(id){ const d=clone(read()); d.products=d.products.filter(p=>p.id!==id); d.skus=(d.skus||[]).filter(k=>k.product_id!==id); delete d.costs[id]; write(d) },
     async saveSku(k){ const d=clone(read()); d.skus=d.skus||[]; if(d.skus.some(x=>x.product_id===k.product_id&&x.name===k.name&&x.id!==k.id)) err('Sản phẩm này đã có SKU tên '+k.name+'.'); const i=d.skus.findIndex(x=>x.id===k.id); i<0?d.skus.push({stock:null,...k,id:uid()}):d.skus[i]={...d.skus[i],...k}; write(d) },
     async delSku(id){ const d=clone(read()); d.skus=d.skus.filter(k=>k.id!==id); write(d) },
@@ -162,8 +163,9 @@ window.GD = (() => {
     moves:()=>q(cl().from('stock_moves').select('*').order('at',{ascending:false}).limit(150)),
     async backup(){ const [s,orders]=await Promise.all([supa.small(),pages(()=>cl().from('orders').select(OSEL).order('created_at',{ascending:false}).order('id'))]); return {...s,orders:evs(orders)} },
     async restore(f){ const {orders=[],moves,...r}=f; let n=await q(cl().rpc('restore_data',{d:r})); for(let i=0;i<orders.length;i+=300) n+=await q(cl().rpc('restore_data',{d:{orders:orders.slice(i,i+300)}})); return n },
+    // Tồn kho không sửa thì không gửi, để khỏi đè lên số vừa bị đơn mới trừ. Đổi giá thì không bao giờ gửi tồn kho.
     async saveProduct(p,cost){ await q(cl().from('products').upsert(p)); await q(cost==null?cl().from('product_costs').delete().eq('product_id',p.id):cl().from('product_costs').upsert({product_id:p.id,cost})) },
-    saveProducts:ps=>q(cl().from('products').upsert(ps)), delProduct:id=>q(cl().from('products').delete().eq('id',id)),
+    saveProducts:ps=>q(cl().from('products').upsert(ps.map(({stock,...p})=>p))), delProduct:id=>q(cl().from('products').delete().eq('id',id)),
     // Chỉ gửi những ô có trong k. Tồn kho không sửa thì không gửi, để khỏi đè lên số vừa bị đơn mới trừ.
     async saveSku(k){ const {id,...r}=k; try{ await q(id?cl().from('skus').update(r).eq('id',id):cl().from('skus').insert(r)) }catch(e){ err(/duplicate key/.test(e.message)?'Sản phẩm này đã có SKU tên '+k.name+'.':e.message) } },
     delSku:id=>q(cl().from('skus').delete().eq('id',id)),
@@ -176,5 +178,5 @@ window.GD = (() => {
     saveSettings:s=>q(cl().from('settings').upsert([{key:'public',value:s.public},{key:'private',value:s.private}]))
   };
   const stat = {async shop(){ return {products:clone(window.GD_SEED),promos:[],settings:clone(DEF.public)} }};
-  return {mode,AUTO,STATUS,CHANNEL,BANKS,vietqr,price,priceSku,boDau,ship,shipRows,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
+  return {mode,AUTO,STATUS,CHANNEL,LINK,BANKS,vietqr,price,priceSku,boDau,ship,shipRows,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
 })();

@@ -25,10 +25,13 @@ const hh=(id,h)=>{if(h.src)return `<span class="hh${h.v||h.phang?' v':''}" style
 const CAT=Object.entries(I).flatMap(([id,i])=>by[id]&&by[id].theme!=='qua'?i.hinh.filter(h=>h.cat||h.src&&!h.phang).map(h=>({id,ten:h.ten,src:h.src||`img/${h.cat}.webp?v=3`,v:h.src?h.v:i.dd==='vuong'})):[]);
 
 const gias=p=>{const L=hinh(p.id).map(h=>h.gia??p.gia);return L.length?[Math.min(...L),Math.max(...L)]:[p.gia,p.gia]};
-const LY=P.filter(p=>p.theme!=='qua'),gia=LY.flatMap(gias),phi=S.ship_fee,muc=GD.shipRows(S),mucT=muc.map(([t,f],i)=>(i?t.toLowerCase():t)+': '+vnd(f)).join('; ');
+const LY=P.filter(p=>p.theme!=='qua'),gia=LY.flatMap(gias),phi=S.ship_fee,muc=GD.shipRows(S),nhieu=muc.length>1,mien=S.free_ship_min?vnd(S.free_ship_min):'';
+// Câu về phí giao, dùng chung cho các trang và phần hỏi đáp. Mỗi câu một thẻ để bản tiếng Anh dịch từng câu.
+const cauPhi=!phi?'':[...(nhieu?['Phí giao tính theo số phần trong đơn.',muc.map(([t,f],i)=>(i?t.toLowerCase():t)+': '+vnd(f)).join('; '),'Mỗi miếng lót ly hay hộp quà là một phần.']:[`Phí giao ${vnd(phi)} một đơn, không tính theo số lượng.`]),...(mien?[`Miễn phí giao cho đơn từ ${mien}.`]:[])].map(c=>`<span>${c}</span>${/\.$/.test(c)?'':'.'}`).join(' ');
 $('fgia').textContent='Từ '+vnd(Math.min(...gia));
-if(canTrack){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);if(phi)$('fship').innerHTML=`<b>Giao ${muc.length>1?'từ ':''}${vnd(phi)}</b>${muc.length>1?'Tính theo số phần, gửi':'Gửi'} từ TP. Hồ Chí Minh`}
-if(web(S.links.shopee)){$('fsp').href=S.links.shopee;$('fsp').hidden=false}
+if(canTrack){document.querySelectorAll('[data-web]').forEach(e=>e.hidden=false);if(phi)$('fship').innerHTML=`<b>Giao ${nhieu?'từ ':''}${vnd(phi)}</b>${mien?`Miễn phí giao cho đơn từ ${mien}`:'Gửi từ TP. Hồ Chí Minh'}`}
+const LK=Object.entries(GD.LINK).filter(([k])=>web(S.links[k]));
+$('fl').hidden=!LK.length;$('fl').insertAdjacentHTML('beforeend',LK.map(([k,t])=>`<a href="${esc(S.links[k])}">${t}</a>`).join(''));
 if(GD.mode==='demo')$('demo').hidden=false;
 if(S.banner||shop.promos.length){$('bar').hidden=false;$('bar').textContent=S.banner||shop.promos.map(m=>`${m.name}: giảm ${m.value}%`+(m.scope==='all'?'':' '+(window.GD_THEMES[m.scope]||by[m.scope]?.name||'').toLowerCase())).join(' · ')}
 if(!orderable){$('off').hidden=false;$('off').textContent=(canTrack?'Web tạm chưa nhận đơn vì shop đang cài đặt tài khoản nhận tiền hoặc phí giao.':'Web đang không kết nối được để nhận đơn, bạn thử tải lại trang.')+' Các mẫu bạn chọn vẫn được giữ trên máy này.'}
@@ -127,8 +130,6 @@ if(DAU.length){const M=MAT($('xoay'),{tu:true}),Q=$('quanh'),ten=d=>by[d.id].nam
     c.style.visibility='';g.getAnimations?.().forEach(a=>a.currentTime=0);L[0].cancel();m.remove();x.style.pointerEvents=''};
   // Bấm tiếp lúc đang chuyển thì nhớ mẫu bấm sau cùng rồi chuyển luôn
   Q.onclick=async e=>{const b=e.target.closest('button');if(!b)return;sau=+b.dataset.i;if(ban)return;ban=true;try{while(sau!==null){const i=sau;sau=null;await doi(i)}}finally{ban=false}}}else document.querySelector('.san').hidden=true;
-document.querySelectorAll('[data-gia]').forEach(e=>{const p=by[e.dataset.gia];if(p)e.textContent=', '+vnd(p.gia)});
-document.querySelectorAll('.tet [data-add]').forEach(b=>{const p=by[b.dataset.add];if(!p)b.remove();else if(het(p)){b.disabled=true;b.textContent='Hết hàng'}});
 // Xem chi tiết một mẫu
 const dlg=$('dlg'),RIENG=(id,h)=>!h?null:h.src?{src:h.src,ba:!h.phang,v:h.v}:h.cat?{src:`img/${h.cat}.webp?v=3`,ba:true,v:I[id].dd==='vuong'}:h.rieng?{src:`img/${h.rieng}.webp?v=2`,ba:h.xoay,v:I[id].dd==='vuong'}:null;let M2,K2;
 // ten: hình chọn sẵn. cu: dòng trong đơn đang đổi hình, khi đó nút bấm sẽ thay hình cho dòng ấy.
@@ -163,9 +164,10 @@ for(const g of ['grid','nb'])$(g).addEventListener('click',e=>{const b=e.target.
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 
 // Phần quà ghép sẵn, giá cộng từ giá đang bán
-const QUA=(S.qua||window.GD_QUA).filter(q=>q.k.length&&q.k.every(([i,t])=>by[i]&&(!t||hinh(i).some(x=>x.ten===t)))).map(({t,m,k})=>{const o={};k.forEach(([i])=>o[i]=(o[i]||0)+1);return {t,m,k,o}});
+const QUA=(S.qua||window.GD_QUA).filter(q=>q.k.length&&q.k.every(([i,t])=>by[i]&&(!t||hinh(i).some(x=>x.ten===t)))).map(({t,m,k})=>{const o={};k.forEach(([i])=>o[i]=(o[i]||0)+1);
+  return {t,m,k,o,off:k.some(([i,h])=>con(khoa(i,h))===0)||Object.keys(o).some(i=>by[i].stock!=null&&by[i].stock<o[i]&&!hinh(i).some(h=>h.stock!=null))}}).sort((a,b)=>a.off-b.off); // phần đang thiếu món xuống cuối
 if(!QUA.length)$('phan-qua').hidden=true;
-$('gift').innerHTML=QUA.map(({t,m,k,o},n)=>{const off=k.some(([i,h])=>con(khoa(i,h))===0)||Object.keys(o).some(i=>by[i].stock!=null&&by[i].stock<o[i]&&!hinh(i).some(h=>h.stock!=null));return `<article><div class="gp">${k.filter(([i,h])=>h||i!=='li-xi').slice(0,6).map(([i,h])=>h?hh(i,hinh(i).find(x=>x.ten===h)):`<img src="${esc(by[i].image)}" alt="" loading="lazy" class="v">`).join('')}</div><div><h3>${esc(t)}</h3><p>${esc(m)}</p><ul>${Object.keys(o).map(i=>`<li><span>${esc(by[i].name)} x ${o[i]}</span><span>${vnd(k.reduce((a,[j,x])=>a+(j===i?giaK(khoa(j,x)):0),0))}</span></li>`).join('')}<li><span>Cả phần</span><span>${vnd(k.reduce((a,[i,h])=>a+giaK(khoa(i,h)),0))}</span></li></ul><button class="btn" data-q="${n}" ${off?'disabled':''}>${off?'Đang thiếu món':'Chọn cả phần'}</button></div></article>`}).join('');
+$('gift').innerHTML=QUA.map(({t,m,k,o,off},n)=>`<article><div class="gp">${k.filter(([i,h])=>h||i!=='li-xi').slice(0,6).map(([i,h])=>h?hh(i,hinh(i).find(x=>x.ten===h)):`<img src="${esc(by[i].image)}" alt="" loading="lazy" class="v">`).join('')}</div><div><h3>${esc(t)}</h3><p>${esc(m)}</p><ul>${Object.keys(o).map(i=>`<li><span>${esc(by[i].name)} x ${o[i]}</span><span>${vnd(k.reduce((a,[j,x])=>a+(j===i?giaK(khoa(j,x)):0),0))}</span></li>`).join('')}<li><span>Cả phần</span><span>${vnd(k.reduce((a,[i,h])=>a+giaK(khoa(i,h)),0))}</span></li></ul><button class="btn" data-q="${n}" ${off?'disabled':''}>${off?'Đang thiếu món':'Chọn cả phần'}</button></div></article>`).join('');
 $('gift').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUA[b.dataset.q],can={},du=q.k.every(([i,h])=>{const k=khoa(i,h),g=rieng(k)?k:i;can[g]=(can[g]||0)+1;return con(k)==null||dung(k)+can[g]<=con(k)});if(du)q.k.forEach(([i,h])=>set(khoa(i,h||(hinh(i).length?GIUP:'')),1));b.textContent=du?'Đã thêm':'Không đủ hàng';setTimeout(()=>b.textContent='Chọn cả phần',1400)};
 
 // Các loại hộp quà, lấy theo SKU đang bán
@@ -178,7 +180,7 @@ const FQ=[
 ['Một sản phẩm có nhiều mẫu, chọn thế nào?',canTrack?'Bấm "Chọn mẫu" ở sản phẩm bạn thích rồi bấm vào mẫu muốn lấy. Mẫu nào cũng được thì để shop chọn giúp. Trong đơn vẫn đổi mẫu được, trước khi bấm đặt.':'Bấm vào sản phẩm để xem các mẫu, rồi nhắn shop mẫu bạn muốn lấy.'],
 ['Đá diatomite có phải đá tảo bùn không?','Phải, là một loại. Trên Shopee shop ghi là đá tảo bùn hoặc đất tảo bùn.'],
 ['Hình xoay trên web có giống hàng thật không?','Mặt trước là ảnh thật của mẫu. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vị trí từng đường vân trên miếng bạn nhận sẽ khác. Vết nước là mô phỏng. Màu có thể lệch chút tùy màn hình.'],
-['Mua một miếng được không?','Được. Shop bán từng miếng, phí giao vẫn tính như bảng phí ở trang Chính sách.'],
+['Mua một miếng được không?','Được. Shop bán từng miếng, mỗi mẫu lấy một miếng cũng được.'],
 ...(P.some(p=>HOPSP(p.id).length)?[['Shop có gói quà không?',`Có. Lúc chọn mẫu, bạn bấm "${esc(GQ.qua)}" rồi chọn loại hộp. Mỗi miếng một hộp, tiền hộp cộng vào đơn. Không chọn thì shop gói thường, không thêm tiền.`]]:[]),
 ['Một hộp quà đựng được mấy miếng?','Một miếng. Tặng hai miếng thì bạn chọn hai hộp.'],
 ['Mẫu mình thích hết hàng thì sao?','Nhắn shop hỏi đặt trước. Hàng order cọc 50%, phần còn lại trả sau khi shop gửi mã vận đơn.'],
@@ -193,7 +195,7 @@ const FQ=[
 ['Tôi không nhớ mã đơn thì tra bằng cách nào?','Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.']
 ]:[]],
 ['Giao hàng',[
-...(phi?[['Phí giao hàng bao nhiêu?',muc.length>1?`Giao qua SPX, tính theo số phần trong đơn. ${mucT}. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.`:`${vnd(phi)} một đơn, giao qua SPX.`]]:[]),
+...(phi?[['Phí giao hàng bao nhiêu?',cauPhi]]:[]),
 ['Bao lâu thì nhận được hàng?','Đơn giao qua SPX thường 2 đến 3 ngày là tới tay bạn. Có mã vận đơn thì bạn xem đơn tới đâu ở phần "Tra đơn".'],
 ['Muốn nhận trong ngày thì làm sao?','Shop nhận đơn nội thành TP. Hồ Chí Minh trong ngày. Bạn nhắn shop để đặt, hai bên gọi xe qua app hoặc bạn qua lấy.'],
 ['Gửi thẳng cho người khác làm quà được không?','Được. Bạn điền tên, số điện thoại, địa chỉ của người nhận. Đơn đã trả trước nên người nhận không phải trả tiền.'],
@@ -205,7 +207,7 @@ const FQ=[
 ]]].filter(x=>x[1].length);
 $('faq').innerHTML=FQ.flatMap(([n,L])=>L.map(x=>[...x,n])).map(([a,b,n])=>`<details data-n="${n}"><summary>${a}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>${b}</p></details>`).join('');
 $('faq').firstElementChild.open=true;
-if(phi)$('cs-ship').textContent=mucT;
+for(const e of document.querySelectorAll('[data-ship]'))e.innerHTML=cauPhi||'Shop báo phí giao khi bạn nhắn.';
 const bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 let fn='';const locHoi=$('tim').oninput=()=>{const q=bo($('tim').value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=(!fn||d.dataset.n===fn)&&q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.'};
 $('fnhom').innerHTML=['Tất cả',...FQ.map(x=>x[0])].map((n,i)=>`<button class="chip" data-fn="${i?n:''}" aria-pressed="${!i}">${n}</button>`).join('');
@@ -217,12 +219,12 @@ $('dgs').innerHTML=DS.map(({k:d,t})=>{const L=LY.filter(p=>I[p.id]?.dk===d&&p.id
 $('dgs').onclick=e=>{const b=e.target.closest('[data-dg]');if(!b)return;loai='';[...$('chips').children].forEach((c,i)=>c.setAttribute('aria-pressed',!i));$('dang').value=dang=b.dataset.dg;$('dang').ve();grid();TRANG.di('mau')};
 $('ngl').innerHTML=[['Người nuôi mèo',['meo-cung','meo-rung','tao-meo','meo-tho']],['Người nuôi chó',['little-puppy','cun-vang','cun-iu']],['Người mê đồ ngọt',['banh-ngot','donut','cherry']],['Người thích hoa văn',['gach-hoa','khuy-ao','pastel','starlight']]].map(([t,L])=>[t,L.filter(i=>by[i]&&!het(by[i]))]).filter(x=>x[1].length).map(([t,L])=>`<div><h3>${t}</h3><div class="chips">${L.map(i=>`<button class="chip" data-mo="${i}">${esc(by[i].name)}</button>`).join('')}</div></div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b&&by[b.dataset.mo])see(b.dataset.mo)});
-if(phi){$('bang-phi').hidden=false;$('bphi').innerHTML=[['Một miếng lót, một hộp quà',2],['Bốn miếng lót, một set bao lì xì',5],['Mười miếng lót, một hộp quà',11],['Hai mươi miếng lót',20]].map(([t,n])=>`<tr><th scope="row">${t}</th><td>${n}</td><td>${vnd(GD.ship(S,n))}</td></tr>`).join('')}
+if(nhieu){$('bang-phi').hidden=false;$('bphi').innerHTML=[['Một miếng lót, một hộp quà',2],['Bốn miếng lót, một hộp quà',5],['Mười miếng lót, một hộp quà',11],['Hai mươi miếng lót',20]].map(([t,n])=>`<tr><th scope="row">${t}</th><td>${n}</td><td>${vnd(GD.ship(S,n))}</td></tr>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;const d=b.dataset;
-  if(d.add){if(hinh(d.add).length)return see(d.add);const t=set(khoa(d.add),1);if(b.closest('.tet')){const c=d.t||(d.t=b.textContent);b.textContent=t?'Không đủ hàng':'Đã thêm';setTimeout(()=>b.textContent=c,1400)}else if(t)b.textContent='Chỉ còn '+by[d.add].stock;return}
+  if(d.add){if(hinh(d.add).length)return see(d.add);const t=set(khoa(d.add),1);if(t)b.textContent='Chỉ còn '+by[d.add].stock;return}
   const k=d.inc||d.dec;set(k,d.dec?-1:1);([...document.querySelectorAll(d.dec?'[data-dec]':'[data-inc]')].find(x=>(x.dataset.dec||x.dataset.inc)===k)||$('gt')).focus()});
 $('cach').innerHTML='Mua trên Shopee thì bấm vào từng sản phẩm. Cần hỏi thêm thì <button class="lc" data-chat>nhắn shop</button>.';
-$('way').innerHTML=[['shopee','Mua trên Shopee','Xem cả gian hàng'],['zalo','Zalo','Nhắn shop'],['instagram','Instagram','Nhắn shop'],['threads','Threads','Nhắn shop']].map(([k,t,s])=>web(S.links[k])?`<a class="${k==='shopee'?'main':''}" href="${esc(S.links[k])}">${t}<small>${s}</small></a>`:'').join('');
+$('way').innerHTML=LK.map(([k,t])=>`<a class="${k==='shopee'?'main':''}" href="${esc(S.links[k])}">${k==='shopee'?'Mua trên Shopee':t}<small>${{shopee:'Xem cả gian hàng',zalo:'Nhắn shop'}[k]||'Xem trang của shop'}</small></a>`).join('');
 
 if(orderable){
   const E={name:'f-name',phone:'f-phone',tinh:'f-tinh',phuong:'f-phuong',addr:'f-addr',code:'f-code',dy:'f-dy'},loi=(k,t)=>{$('e-'+k).textContent=t;$(E[k]).setAttribute('aria-invalid',!!t);if(t&&k==='code')$('f-code').closest('details').open=true};
