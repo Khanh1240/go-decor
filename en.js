@@ -525,6 +525,8 @@ Tôi đã chuyển khoản|I have transferred
 Còn|You have
 để chuyển khoản.|left to transfer.
 Quét mã bằng app ngân hàng, số tiền và nội dung đã điền sẵn. Đang mở web trên điện thoại thì lưu ảnh QR rồi chọn ảnh trong app ngân hàng.|Scan the code with a Vietnamese banking app. The amount and message are already filled in. If you're on your phone, save the QR image and open it in your banking app.
+Trước khi chuyển, bạn xem tên người nhận trong app ngân hàng có đúng tên chủ tài khoản ở trên không. Khác tên thì dừng lại và|Before you pay, check that the recipient name in your banking app matches the account holder above. If it is different, stop and
+Chưa lấy được số tài khoản của shop. Bạn bấm tra đơn lại nhé.|Could not load the shop's bank account. Please track your order again.
 Bản xem thử, đừng chuyển tiền thật.|This is a demo. Do not send real money.
 Ngân hàng|Bank
 Số tài khoản|Account number
