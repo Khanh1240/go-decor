@@ -38,5 +38,17 @@ function khung(el,doi){
     dang(v){const f=px&&chieu(moc(d),p);if(f&&moc(v)!==moc(d)){const q=moc(v).map(([a,b])=>f(a,b).slice(0,2));d=v;if(q.every(([a,b])=>a>=0&&b>=0&&a<=cv.width&&b<=cv.height)&&loi(q))p=q;else goc()}d=v;ve();if(px)doi()},
     xoay(){if(px){p=[p[3],p[0],p[1],p[2]];ve();doi()}},lai(){if(px){goc();ve();doi()}},
     lay:n=>px?nan(px,p,d,n):null,co:()=>!!px}}
-return {khung,nan,chieu};
+// Ảnh chụp hơi nghiêng thì cạnh đá lộ ra thành vệt hình lưỡi liềm ở một phía, làm hình in trông lệch khỏi miếng tròn.
+// mep tìm vòng tròn của mặt in nằm gọn trong khung, bỏ phần cạnh đá. Trả về tâm lệch và bán kính theo cỡ 256, null là không thấy vệt nào.
+function mep(c){const N=256,C=127.5,R=126.5,A=180,g=document.createElement('canvas'),x=g.getContext('2d',{willReadFrequently:true});g.width=g.height=N;x.drawImage(c,0,0,N,N);const D=x.getImageData(0,0,N,N).data;
+  const px=(X,Y)=>((Y+.5|0)*N+(X+.5|0))*4,V=[...Array(A)].map((_,i)=>[Math.cos(i*Math.PI*2/A),Math.sin(i*Math.PI*2/A)]);
+  // Điểm của một vòng thử: chênh màu hai bên mép càng rõ và phần ngoài càng đều màu thì điểm càng cao
+  const diem=(dx,dy,r)=>{let n=0,q=0;const m=[0,0,0],L=[];
+    for(const [a,b] of V){const X=C+dx+a*r,Y=C+dy+b*r,h=R-Math.hypot(X-C,Y-C);if(h<-1.2)return 0;if(h<2.5)continue;const w=Math.min(3.5,h*.6),u=Math.min(1.6,w),i=px(X-a*2,Y-b*2),j=px(X-a*3.5,Y-b*3.5),o=px(X+a*u,Y+b*u),p=px(X+a*w,Y+b*w);let d=0;for(let k=0;k<3;k++){const v=(D[o+k]+D[p+k])/2;d+=Math.abs((D[i+k]+D[j+k])/2-v);m[k]+=v;q+=v*v}L.push(d/3);n++}
+    if(n<25)return 0;L.sort((a,b)=>a-b);return (L[n>>1]*.5+L[n>>2])*Math.min(1,n/70)-Math.sqrt(Math.max(0,(q-(m[0]**2+m[1]**2+m[2]**2)/n)/n/3))*.35};
+  let t=null,cao=15;for(let k=1;k<=6;k+=.25)for(let i=0;i<48;i++)for(let e=0;e<=1;e+=.5){const dx=Math.cos(i*Math.PI/24)*k,dy=Math.sin(i*Math.PI/24)*k,r=R-k-e,s=diem(dx,dy,r);if(s>cao){cao=s;t=[dx,dy,r]}}
+  return t}
+// Cắt lại theo vòng tròn của mặt in, phóng cho đầy khung
+function got(c,t,n=c.width){const o=document.createElement('canvas'),x=o.getContext('2d'),r=t[2]-1,f=c.width/256;o.width=o.height=n;x.imageSmoothingQuality='high';x.drawImage(c,(128+t[0]-r)*f,(128+t[1]-r)*f,2*r*f,2*r*f,0,0,n,n);x.globalCompositeOperation='destination-in';khuon(x,'tron',n);x.fill();return o}
+return {khung,nan,chieu,mep,got};
 })();

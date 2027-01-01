@@ -36,11 +36,11 @@ html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
 /* Bốn ô thông tin */
 .tr .fact{background:none;color:var(--ink)}
 .tr .fact ul{grid-template-columns:1.35fr 1fr 1.15fr 1.15fr;gap:14px;justify-content:stretch;padding-top:6px;padding-bottom:0}
-.tr .fact li{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:124px;padding:16px 20px;border-radius:24px;background:var(--blush);line-height:1.4}
+.tr .fact li{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:124px;padding:16px 20px;border-radius:24px;background:var(--blush);line-height:1.4}
 .tr .fact b{font-size:25px;line-height:1.15;margin-bottom:3px}
 .tr .fact li:nth-child(1){padding-right:136px}.tr .fact li:nth-child(1)::after{content:"";position:absolute;right:-26px;top:50%;width:148px;aspect-ratio:1;margin-top:-74px;background:url(img/c-tho-manh.webp?v=2) center/contain no-repeat;transform:rotate(12deg)}
 .tr .fact li:nth-child(2){background:var(--main)}.tr .fact li:nth-child(3){background:var(--ink);color:#fff}
-@media(max-width:900px){.tr .fact ul{grid-template-columns:1fr 1fr;gap:10px}.tr .fact li{min-height:122px;padding:14px 16px;border-radius:20px;font-size:14px}.tr .fact b{font-size:21px}}@media(max-width:600px){.tr .fact li:nth-child(1){padding-right:16px}.tr .fact li:nth-child(1)::after{width:64px;right:-16px;top:-20px;margin:0}}
+@media(max-width:900px){.tr .fact ul{grid-template-columns:1fr 1fr;gap:10px}.tr .fact li{min-height:122px;padding:14px 16px;border-radius:20px;font-size:14px}.tr .fact b{font-size:21px}}@media(max-width:600px){.tr .fact li:nth-child(1){padding-right:16px}.tr .fact li:nth-child(1)::after{display:none}}
 
 /* Thẻ sản phẩm */
 .tr #vai-mau{padding:clamp(48px,6vw,80px) 0 clamp(36px,4vw,56px)}
