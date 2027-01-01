@@ -9,7 +9,7 @@
 // Tiếng Anh: ?lang=en hoặc nút ở đầu trang, máy khách nhớ lựa chọn. Nội dung dịch nằm trong en.js
 (()=>{const h=document.documentElement,K='godecor-lang',F=['f-name','f-phone','f-addr','f-note'],$=i=>document.getElementById(i);let l=new URLSearchParams(location.search).get('lang');
 try{if(l==='en'||l==='vi')localStorage.setItem(K,l);else l=localStorage.getItem(K)}catch(e){}
-if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=2';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
+if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=3';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
 addEventListener('DOMContentLoaded',()=>{const b=$('tieng'),en=l==='en';b.textContent=en?'Tiếng Việt':'English';b.lang=en?'vi':'en';
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');sessionStorage.removeItem(K);for(const i in o)$(i).value=o[i]}catch(e){}
 b.onclick=()=>{const u=new URL(location);try{localStorage.setItem(K,en?'vi':'en');sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))));u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',en?'vi':'en')}u.href===location.href?location.reload():location.href=u}})})();
@@ -136,7 +136,7 @@ dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddin
 </style>
 <dialog id="tim-hang" aria-labelledby="th-t"><div class="thd"><h2 id="th-t">Tìm mẫu lót ly</h2><button class="x" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><form id="th-f" role="search"><input id="th-o" type="search" autocomplete="off" enterkeyhint="search" aria-label="Tên mẫu hoặc hình" placeholder="Gõ tên mẫu, ví dụ mèo cam"></form><div id="th-goi"><button class="chip" data-goi>Mèo</button><button class="chip" data-goi>Thỏ</button><button class="chip" data-goi>Cún</button><button class="chip" data-goi>Bánh</button><button class="chip" data-goi>Vuông</button></div><p id="th-n" role="status"></p></div><div id="th-kq"></div></dialog>
 <section id="mau"><div class="in">
-<div class="top"><h2>Bàn bạn hợp với ai?</h2><div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div></div>
+<div class="top"><h2>Chọn mẫu lót ly bạn thích</h2><div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div></div>
 <div class="flt"><p id="dem" role="status"></p><label>Hình dáng<select id="dang"><option value="">Tất cả</option><option value="Tròn">Tròn</option><option value="Vuông">Vuông</option><option value="Lục giác">Lục giác</option><option value="Cắt theo hình">Cắt theo hình</option></select></label><label>Sắp xếp<select id="xep"><option value="">Theo shop</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></label></div>
 <div class="grid" id="grid"></div>
 <div class="more"><button class="btn" id="all">Xem hết các mẫu</button></div>

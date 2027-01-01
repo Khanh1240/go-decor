@@ -48,7 +48,7 @@ TP. Hồ Chí Minh|Ho Chi Minh City
 Nơi shop gửi hàng|Where the shop ships from
 Tính theo số phần, gửi từ TP. Hồ Chí Minh|Based on the number of items, sent from Ho Chi Minh City
 Gửi từ TP. Hồ Chí Minh|Sent from Ho Chi Minh City
-Bàn bạn hợp với ai?|Who belongs on your desk?
+Chọn mẫu lót ly bạn thích|Choose the coasters you like
 Lọc theo chủ đề|Filter by theme
 Tất cả|All
 Thú cưng|Pets
