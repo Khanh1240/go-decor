@@ -26,8 +26,8 @@ create table admins(user_id uuid primary key references auth.users on delete cas
 create function co_ma2() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from auth.mfa_factors where user_id=auth.uid() and status='verified') $$;
 -- Đã bật mã 2 bước thì phiên đăng nhập phải qua bước nhập mã mới được tính là quản trị. Mọi bảng và hàm quản trị đều hỏi qua hàm này.
 create function is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) and (coalesce(auth.jwt()->>'aal','')='aal2' or not public.co_ma2()) $$;
--- Vừa nhập mã trong 10 phút qua
-create function ma_moi() returns boolean language sql stable set search_path='' as $$ select exists(select 1 from jsonb_array_elements(case when jsonb_typeof(auth.jwt()->'amr')='array' then auth.jwt()->'amr' else '[]' end) a where a->>'method' like '%totp%' and to_timestamp((a->>'timestamp')::numeric)>now()-interval '10 minutes') $$;
+-- Vừa nhập mã trong 2 phút qua
+create function ma_moi() returns boolean language sql stable set search_path='' as $$ select exists(select 1 from jsonb_array_elements(case when jsonb_typeof(auth.jwt()->'amr')='array' then auth.jwt()->'amr' else '[]' end) a where a->>'method' like '%totp%' and to_timestamp((a->>'timestamp')::numeric)>now()-interval '2 minutes') $$;
 
 -- Phân quyền: mọi bảng đều cần quyền quản trị.
 do $$ declare t text; begin
@@ -322,11 +322,19 @@ create function chat_read(cid uuid,upto bigint) returns void language plpgsql se
 create table doi_tk(id bigint generated always as identity primary key, at timestamptz not null default clock_timestamp(), cu jsonb, moi jsonb, ai text not null default '');
 alter table doi_tk enable row level security; revoke all on doi_tk from anon,authenticated; grant select on doi_tk to authenticated;
 create policy quan_tri on doi_tk for select to authenticated using ((select public.is_admin()));
+-- Có máy lấy mã nào mới thêm trong 24 giờ qua không
+create function may_moi() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from auth.mfa_factors where user_id=auth.uid() and status='verified' and created_at>now()-interval '24 hours') $$;
 create function giu_tk() returns trigger language plpgsql security definer set search_path='' as $$ declare cu jsonb; moi jsonb; begin
   if tg_op<>'INSERT' and old.key='public' then cu:=old.value->'pay'; end if;
   if tg_op<>'DELETE' and new.key='public' then moi:=new.value->'pay'; end if;
   if cu is not distinct from moi then return null; end if;
-  if auth.uid() is not null and public.co_ma2() and not public.ma_moi() then raise exception 'Đổi tài khoản nhận tiền phải nhập mã 2 bước mới. Bạn bấm lưu lại rồi nhập mã.'; end if;
+  if auth.uid() is not null then
+    if coalesce(cu->>'acc','')<>'' then
+      if not public.co_ma2() then raise exception 'Muốn đổi tài khoản nhận tiền thì phải bật mã 2 bước trước, ở mục Bảo vệ tài khoản.'; end if;
+      if public.may_moi() then raise exception 'Mã 2 bước vừa thêm máy mới nên chưa đổi được tài khoản nhận tiền. Bạn chờ đủ 24 giờ từ lúc thêm máy.'; end if;
+    end if;
+    if public.co_ma2() and not public.ma_moi() then raise exception 'Đổi tài khoản nhận tiền phải nhập mã 2 bước mới. Bạn bấm lưu lại rồi nhập mã.'; end if;
+  end if;
   insert into public.doi_tk(cu,moi,ai) values(cu,moi,coalesce(auth.jwt()->>'email','Sửa thẳng trong Supabase')); return null; end $$;
 create trigger giu_tk after insert or update or delete on settings for each row execute function giu_tk();
 
