@@ -3,6 +3,8 @@
 do $$ begin if (select count(*) from auth.users)<>1 then raise exception 'Cần đúng 1 tài khoản trong Authentication > Users trước khi chạy file này. Hiện có % tài khoản.',(select count(*) from auth.users); end if; end $$;
 
 create table products(id text primary key check(id ~ '^[a-z0-9-]{1,60}$'), name text not null, price int not null check(price>=0), theme text not null default 'thu', shopee_id text default '', image text default '', stock int check(stock>=0), active boolean not null default true, sort int not null default 0);
+-- SKU: từng hình của một sản phẩm. image là ảnh mặt trước đã nắn thẳng. price, stock để trống thì theo giá và kho chung của sản phẩm.
+create table skus(id uuid primary key default gen_random_uuid(), product_id text not null references products on delete cascade, name text not null check(length(trim(name)) between 1 and 60), name_en text not null default '', code text not null default '', shape text not null default 'tron' check(shape in('tron','vuong','khac')), image text not null, price int check(price>0), stock int check(stock>=0), active boolean not null default true, sort int not null default 0, unique(product_id,name));
 create table product_costs(product_id text primary key references products on delete cascade, cost int not null check(cost>=0));
 create table promos(id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(), name text not null, kind text not null check(kind in('sale','code')), scope text not null default 'all', unit text not null default 'percent' check(unit in('percent','amount')), value int not null check(value>0), min_total int not null default 0, code text not null default '', starts_at timestamptz, ends_at timestamptz, active boolean not null default true, used int not null default 0, check(unit='amount' or value<=100), check(kind='code' or unit='percent'));
 create unique index promos_code on promos(code) where code<>'';
@@ -10,12 +12,13 @@ create table orders(id uuid primary key default gen_random_uuid(), code text not
 -- khoa: mã của một lần bấm đặt, gửi lại vì rớt mạng thì không tạo đơn thứ hai.
 alter table orders add column khoa uuid unique;
 create index orders_created on orders(created_at desc); create index orders_phone on orders(phone,created_at); create index orders_updated on orders(updated_at); create index orders_expire on orders(expires_at) where status='moi';
-create table order_items(id bigint generated always as identity primary key, order_id uuid not null references orders on delete cascade, product_id text not null, name text not null, price int not null, cost int, qty int not null check(qty between 1 and 999), variant text not null default '');
+create table order_items(id bigint generated always as identity primary key, order_id uuid not null references orders on delete cascade, product_id text not null, name text not null, price int not null, cost int, qty int not null check(qty between 1 and 999), variant text not null default '', sku_id uuid, kho_sku boolean not null default false);
+-- kho_sku: dòng này đã trừ kho riêng của SKU, lúc trả hàng thì trả về đúng chỗ đó.
 create index items_order on order_items(order_id);
 create table order_events(id bigint generated always as identity primary key, order_id uuid not null references orders on delete cascade, status text not null, at timestamptz not null default clock_timestamp(), note text not null default '');
 create index events_order on order_events(order_id);
 create table expenses(id uuid primary key default gen_random_uuid(), date date not null, category text not null, amount int not null check(amount>0), note text not null default '');
-create table stock_moves(id bigint generated always as identity primary key, product_id text not null, delta int not null, reason text not null default '', at timestamptz not null default now());
+create table stock_moves(id bigint generated always as identity primary key, product_id text not null, delta int not null, reason text not null default '', at timestamptz not null default now(), sku_id uuid, variant text not null default '');
 create table settings(key text primary key check(key in('public','private','chat')), value jsonb not null);
 create table admins(user_id uuid primary key references auth.users on delete cascade);
 
@@ -23,7 +26,7 @@ create function is_admin() returns boolean language sql stable security definer 
 
 -- Phân quyền: mọi bảng đều cần quyền quản trị.
 do $$ declare t text; begin
-  foreach t in array array['products','product_costs','promos','orders','order_items','order_events','expenses','stock_moves','settings','admins'] loop
+  foreach t in array array['products','skus','product_costs','promos','orders','order_items','order_events','expenses','stock_moves','settings','admins'] loop
     execute format('alter table public.%I enable row level security',t);
     execute format('revoke all on public.%I from anon',t);
     if t<>'admins' then execute format('grant select,insert,update,delete on public.%I to authenticated',t);
@@ -33,12 +36,19 @@ do $$ declare t text; begin
 
 create function price_of(p products) returns int language sql stable security definer set search_path='' as $$
   select case when m.v is null then p.price else (round(p.price*(100-m.v)/100.0/100)*100)::int end from (select max(value) v from public.promos where kind='sale' and active and (starts_at is null or starts_at<=now()) and (ends_at is null or ends_at>now()) and scope in('all',p.theme,p.id)) m $$;
+create function price_sku(p products,k skus) returns int language sql stable security definer set search_path='' as $$ select public.price_of(jsonb_populate_record(p,case when k.price is null then '{}' else jsonb_build_object('price',k.price) end)) $$;
 create function new_code() returns text language sql volatile set search_path='' as $$ select 'GO'||string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789',1+floor(random()*31)::int,1),'') from generate_series(1,6) $$;
 create function clean_phone(s text) returns text language sql immutable set search_path='' as $$ select regexp_replace(regexp_replace(coalesce(s,''),'[^0-9+]','','g'),'^\+?84','0') $$;
 create function move_stock(pid text,d int,r text) returns void language plpgsql security definer set search_path='' as $$ begin
   if exists(select 1 from public.products where id=pid and stock+d<0) then raise exception '% chỉ còn % cái.',(select name from public.products where id=pid),(select stock from public.products where id=pid); end if;
   update public.products set stock=stock+d where id=pid and stock is not null;
   if found then insert into public.stock_moves(product_id,delta,reason) values(pid,d,r); end if; end $$;
+
+create function move_sku(sid uuid,d int,r text) returns void language plpgsql security definer set search_path='' as $$ declare k public.skus; begin
+  select * into k from public.skus where id=sid for update; if not found or k.stock is null then return; end if;
+  if k.stock+d<0 then raise exception '% chỉ còn % cái.',(select name from public.products where id=k.product_id)||', '||k.name,k.stock; end if;
+  update public.skus set stock=stock+d where id=sid;
+  insert into public.stock_moves(product_id,sku_id,variant,delta,reason) values(k.product_id,sid,k.name,d,r); end $$;
 
 create function touch() returns trigger language plpgsql set search_path='' as $$ begin new.updated_at:=clock_timestamp(); return new; end $$;
 create trigger orders_touch before update on public.orders for each row execute function public.touch();
@@ -47,11 +57,15 @@ create trigger orders_touch before update on public.orders for each row execute 
 create function hold(oid uuid,r text) returns void language plpgsql security definer set search_path='' as $$ declare i record; begin
   if (select held from public.orders where id=oid) then return; end if;
   perform 1 from public.products where id in(select product_id from public.order_items where order_id=oid) order by id for update;
-  for i in select product_id,sum(qty)::int n from public.order_items where order_id=oid group by 1 order by 1 loop perform public.move_stock(i.product_id,-i.n,r); end loop;
+  perform 1 from public.skus where id in(select sku_id from public.order_items where order_id=oid) order by id for update;
+  update public.order_items x set kho_sku=exists(select 1 from public.skus k where k.id=x.sku_id and k.stock is not null) where order_id=oid;
+  for i in select product_id,case when kho_sku then sku_id end sid,sum(qty)::int n from public.order_items where order_id=oid group by 1,2 order by 1,2 loop
+    if i.sid is null then perform public.move_stock(i.product_id,-i.n,r); else perform public.move_sku(i.sid,-i.n,r); end if; end loop;
   update public.orders set held=true where id=oid; end $$;
 create function release(oid uuid,r text) returns void language plpgsql security definer set search_path='' as $$ declare i record; begin
   if not (select held from public.orders where id=oid) then return; end if;
-  for i in select product_id,sum(qty)::int n from public.order_items where order_id=oid group by 1 order by 1 loop perform public.move_stock(i.product_id,i.n,r); end loop;
+  for i in select product_id,case when kho_sku then sku_id end sid,sum(qty)::int n from public.order_items where order_id=oid group by 1,2 order by 1,2 loop
+    if i.sid is null then perform public.move_stock(i.product_id,i.n,r); else perform public.move_sku(i.sid,i.n,r); end if; end loop;
   update public.orders set held=false where id=oid; end $$;
 
 -- Đóng đơn quá 30 phút chưa báo chuyển khoản. Tự chạy mỗi khi có người mở web, đặt, tra đơn hoặc mở trang quản trị, nên không cần dịch vụ hẹn giờ.
@@ -65,7 +79,7 @@ create function expire_orders() returns void language plpgsql security definer s
 -- Mọi thứ trang bán hàng cần, gói trong một lần gọi.
 create function shop_data() returns jsonb language plpgsql security definer set search_path='' as $$ begin perform public.expire_orders();
   return jsonb_build_object(
-    'products',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',name,'price',price,'theme',theme,'shopee_id',shopee_id,'image',image,'stock',stock) order by sort),'[]') from public.products where active),
+    'products',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',name,'price',price,'theme',theme,'shopee_id',shopee_id,'image',image,'stock',stock,'skus',(select coalesce(jsonb_agg(jsonb_build_object('id',k.id,'name',k.name,'name_en',k.name_en,'code',k.code,'shape',k.shape,'image',k.image,'price',k.price,'stock',k.stock,'active',k.active) order by k.sort,k.name),'[]') from public.skus k where k.product_id=p.id)) order by sort),'[]') from public.products p where active),
     'promos',(select coalesce(jsonb_agg(jsonb_build_object('name',name,'kind',kind,'scope',scope,'value',value,'active',active,'starts_at',starts_at,'ends_at',ends_at)),'[]') from public.promos where kind='sale' and active and (starts_at is null or starts_at<=now()) and (ends_at is null or ends_at>now())),
     'settings',(select value from public.settings where key='public')); end $$;
 
@@ -81,7 +95,7 @@ create function ship_of(s jsonb,n int) returns int language sql immutable set se
 
 -- Khách đặt hàng: giá, giảm giá và phí giao đều tính lại ở máy chủ, không tin số từ trình duyệt.
 create function place_order(o jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
-declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; s jsonb; sub int:=0; dis int:=0; sh int; oid uuid; ex timestamptz:=now()+interval '30 minutes'; cd text; pc text:=upper(trim(coalesce(o->>'code',''))); begin
+declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; k public.skus; s jsonb; gia int; sub int:=0; dis int:=0; sh int; oid uuid; ex timestamptz:=now()+interval '30 minutes'; cd text; pc text:=upper(trim(coalesce(o->>'code',''))); begin
   if coalesce(o->>'khoa','')<>'' then select code,total into i from public.orders where khoa=(o->>'khoa')::uuid; if found then return jsonb_build_object('code',i.code,'total',i.total); end if; end if;
   perform public.expire_orders();
   select value into s from public.settings where key='public';
@@ -96,13 +110,17 @@ declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; s
   if (select count(*) from public.orders where channel='web' and created_at>now()-interval '10 minutes')>=60 then raise exception 'Shop đang nhận nhiều đơn, bạn thử lại sau ít phút.'; end if;
   loop cd:=public.new_code(); exit when not exists(select 1 from public.orders where code=cd); end loop;
   insert into public.orders(khoa,code,customer_name,phone,address,note,subtotal,pay_method,expires_at) values(nullif(o->>'khoa','')::uuid,cd,trim(o->>'name'),ph,trim(o->>'address'),left(trim(coalesce(o->>'note','')),500),0,'ck',ex) returning id into oid;
-  for i in select x->>'id' pid,sum((x->>'qty')::int)::int n from jsonb_array_elements(o->'items') x group by 1 order by 1 loop
-    select * into p from public.products where id=i.pid and active for update;
+  -- Khóa theo đúng thứ tự của hold() để hai đơn cùng lúc không chờ nhau
+  perform 1 from public.products where id in(select x->>'id' from jsonb_array_elements(o->'items') x) order by id for update;
+  for i in select x->>'id' pid,left(trim(coalesce(x->>'variant','')),60) vr,sum((x->>'qty')::int)::int n,bool_or((x->>'qty')::int<1) am from jsonb_array_elements(o->'items') x group by 1,2 order by 1,2 loop
+    select * into p from public.products where id=i.pid and active;
     if not found then raise exception 'Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.'; end if;
-    if i.n is null or i.n not between 1 and 99 then raise exception 'Số lượng chưa đúng.'; end if;
-    if p.stock is not null and p.stock<i.n then raise exception '% chỉ còn % cái.',p.name,p.stock; end if;
-    insert into public.order_items(order_id,product_id,name,price,cost,qty,variant) select oid,p.id,p.name,public.price_of(p),(select cost from public.product_costs where product_id=p.id),sum((x->>'qty')::int)::int,left(trim(coalesce(x->>'variant','')),60) from jsonb_array_elements(o->'items') x where x->>'id'=i.pid group by left(trim(coalesce(x->>'variant','')),60) order by 7;
-    sub:=sub+public.price_of(p)*i.n;
+    if i.n is null or i.am or i.n not between 1 and 99 then raise exception 'Số lượng chưa đúng.'; end if;
+    select * into k from public.skus where product_id=p.id and name=i.vr;
+    if k.id is not null and not k.active then raise exception '%, hình % vừa ngừng bán, bạn tải lại trang giúp shop.',p.name,k.name; end if;
+    gia:=public.price_sku(p,k);
+    insert into public.order_items(order_id,product_id,name,price,cost,qty,variant,sku_id) values(oid,p.id,p.name,gia,(select cost from public.product_costs where product_id=p.id),i.n,i.vr,k.id);
+    sub:=sub+gia*i.n;
   end loop;
   perform public.hold(oid,'Đơn '||cd);
   if pc<>'' then dis:=public.check_code(pc,sub); update public.promos set used=used+1 where code=pc; end if;
@@ -140,7 +158,7 @@ create function create_order(o jsonb) returns void language plpgsql security def
   if cd='' then cd:=public.new_code(); end if; if exists(select 1 from public.orders where code=cd) then raise exception 'Mã đơn này đã có.'; end if;
   insert into public.orders(code,created_at,channel,status,customer_name,phone,address,note,admin_note,subtotal,discount,ship_fee,pay_method,paid,carrier,tracking) values(cd,coalesce((o->>'created_at')::timestamptz,now()),o->>'channel',o->>'status',o->>'customer_name',o->>'phone',o->>'address',o->>'note',o->>'admin_note',(o->>'subtotal')::int,(o->>'discount')::int,(o->>'ship_fee')::int,o->>'pay_method',(o->>'paid')::boolean,o->>'carrier',o->>'tracking') returning id into oid;
   for i in select * from jsonb_array_elements(o->'items') loop
-    insert into public.order_items(order_id,product_id,name,price,cost,qty) values(oid,i->>'product_id',i->>'name',(i->>'price')::int,(i->>'cost')::int,(i->>'qty')::int);
+    insert into public.order_items(order_id,product_id,name,price,cost,qty,variant,sku_id) values(oid,i->>'product_id',i->>'name',(i->>'price')::int,(i->>'cost')::int,(i->>'qty')::int,coalesce(i->>'variant',''),(select id from public.skus where product_id=i->>'product_id' and name=i->>'variant'));
   end loop;
   if o->>'status' not in('huy','hoan') then perform public.hold(oid,'Đơn '||cd); end if;
   insert into public.order_events(order_id,status,note) values(oid,o->>'status','Tạo ở trang quản trị'); end $$;
@@ -166,6 +184,9 @@ create function admin_sync(since timestamptz) returns jsonb language plpgsql sec
 -- Khôi phục từ file sao lưu. Đơn đã có thì giữ nguyên, chỉ thêm phần thiếu.
 create function restore_data(d jsonb) returns int language plpgsql security definer set search_path='' as $$ declare o jsonb; oid uuid; n int:=0; begin perform public.need_admin();
   insert into public.products select * from jsonb_populate_recordset(null::public.products,coalesce(d->'products','[]')) on conflict(id) do update set name=excluded.name,price=excluded.price,theme=excluded.theme,shopee_id=excluded.shopee_id,image=excluded.image,stock=excluded.stock,active=excluded.active,sort=excluded.sort;
+  for o in select * from jsonb_array_elements(coalesce(d->'skus','[]')) loop
+    insert into public.skus select k.* from jsonb_populate_record(null::public.skus,o) k where exists(select 1 from public.products where id=k.product_id) and not exists(select 1 from public.skus x where x.product_id=k.product_id and x.name=k.name and x.id<>k.id)
+      on conflict(id) do update set name=excluded.name,name_en=excluded.name_en,code=excluded.code,shape=excluded.shape,image=excluded.image,price=excluded.price,stock=excluded.stock,active=excluded.active,sort=excluded.sort; end loop;
   insert into public.product_costs select key,value::int from jsonb_each_text(coalesce(d->'costs','{}')) where exists(select 1 from public.products where id=key) on conflict(product_id) do update set cost=excluded.cost;
   insert into public.promos select * from jsonb_populate_recordset(null::public.promos,coalesce(d->'promos','[]')) on conflict do nothing;
   insert into public.expenses select * from jsonb_populate_recordset(null::public.expenses,coalesce(d->'expenses','[]')) on conflict do nothing;
@@ -174,7 +195,7 @@ create function restore_data(d jsonb) returns int language plpgsql security defi
     insert into public.orders(id,code,created_at,channel,status,customer_name,phone,address,note,admin_note,subtotal,discount,ship_fee,promo_code,pay_method,paid,carrier,tracking,expires_at,held)
       select r.id,r.code,r.created_at,r.channel,r.status,r.customer_name,r.phone,r.address,r.note,r.admin_note,r.subtotal,r.discount,r.ship_fee,r.promo_code,r.pay_method,r.paid,r.carrier,r.tracking,r.expires_at,r.held from jsonb_populate_record(null::public.orders,o) r on conflict do nothing returning id into oid;
     if found then n:=n+1;
-      insert into public.order_items(order_id,product_id,name,price,cost,qty,variant) select oid,r.product_id,r.name,r.price,r.cost,r.qty,r.variant from jsonb_populate_recordset(null::public.order_items,o->'items') r;
+      insert into public.order_items(order_id,product_id,name,price,cost,qty,variant,sku_id,kho_sku) select oid,r.product_id,r.name,r.price,r.cost,r.qty,coalesce(r.variant,''),r.sku_id,coalesce(r.kho_sku,false) from jsonb_populate_recordset(null::public.order_items,o->'items') r;
       insert into public.order_events(order_id,status,at,note) select oid,r.status,r.at,r.note from jsonb_populate_recordset(null::public.order_events,o->'events') r;
     end if; end loop; return n; end $$;
 
