@@ -66,3 +66,5 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 20px))
 .mats{display:flex;justify-content:center;gap:4px}.mats button{min-height:40px;padding:6px 12px;border:0;border-radius:99px;background:none;cursor:pointer}.mats button[aria-pressed=true]{background:var(--soft);font-weight:700}#y-xg{text-align:center}
 .ngan:not(:has(>:not([hidden]))){display:none}.ngan:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
 .sk>b{min-width:12px}.sk select{width:100%;margin:0}.dtr{border:2px dashed var(--ln)}
+.lg{margin-bottom:22px}.lg>h2{margin-bottom:10px}.lg>summary{cursor:pointer;font-weight:700;padding:8px 0}td small.bad,.oc small.bad{color:var(--bad)}td small.warn,.oc small.warn{color:var(--warn);font-weight:700}
+.lg .st td:first-child b{white-space:nowrap}

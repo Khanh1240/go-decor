@@ -21,6 +21,7 @@
 | `supabase/cap-nhat-2.sql` | Thêm trả lời tự động và ảnh trong tin nhắn, chạy sau `cap-nhat-1.sql` |
 | `supabase/cap-nhat-3.sql` | Đơn ghi hình khách chọn, báo khi giá đổi, chặn đơn trùng, chạy sau `cap-nhat-2.sql` |
 | `supabase/cap-nhat-4.sql` | Thêm bảng SKU, mỗi SKU có hình, giá và tồn kho riêng, chạy sau `cap-nhat-3.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
+| `supabase/cap-nhat-5.sql` | Thêm ngày giao cho đơn, chạy sau `cap-nhat-4.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -49,6 +50,11 @@ Khóa `service_role` hoặc `secret` có toàn quyền với dữ liệu. Không
 5. Khách tra đơn bằng mã đơn và số điện thoại.
 
 Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo được trong 24 giờ. Đơn hoàn không tự cộng lại kho, shop kiểm hàng rồi nhập tay.
+
+## Lịch giao
+- Chọn ngày giao khi tạo đơn, hoặc mở đơn có sẵn để thêm, đổi. Đơn khách đặt trên web cũng thêm được.
+- Mục Lịch giao xếp đơn chưa giao xong thành đã trễ, hôm nay, sắp tới. Số trên menu là số đơn trễ cộng đơn phải giao hôm nay.
+- Đơn rời khỏi Lịch giao khi chuyển sang Đã giao, Đã đóng hoặc Hoàn hàng.
 
 ## Giữ trong gói miễn phí
 - Gói Free của Supabase: 500 MB dữ liệu, 1 GB ảnh, 5 GB băng thông mỗi tháng, tự tạm dừng nếu cả tuần ít người dùng. Bị tạm dừng thì vào trang Supabase bấm khôi phục.
