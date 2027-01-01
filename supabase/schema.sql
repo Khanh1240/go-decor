@@ -187,9 +187,19 @@ create function claim_paid(c text,p text) returns jsonb language plpgsql securit
   insert into public.order_events(order_id,status,note) values(o.id,'chokiem',n); return null; end $$;
 
 create function need_admin() returns void language plpgsql stable set search_path='' as $$ begin if not public.is_admin() then raise exception 'Bạn cần đăng nhập quản trị.'; end if; end $$;
+-- Nhập, xuất kho. delta âm là xuất, delta null là ngừng đếm.
 create function adjust_stock(pid text,delta int,reason text) returns void language plpgsql security definer set search_path='' as $$ declare s int; begin perform public.need_admin();
-  select coalesce(stock,0) into s from public.products where id=pid for update; if s+delta<0 then raise exception 'Số xuất lớn hơn số đang có.'; end if;
-  update public.products set stock=s where id=pid; perform public.move_stock(pid,delta,reason); end $$;
+  select stock into s from public.products where id=pid for update; if not found then raise exception 'Không thấy sản phẩm này.'; end if;
+  if delta is null then
+    if s is not null then update public.products set stock=null where id=pid; insert into public.stock_moves(product_id,delta,reason) values(pid,-s,coalesce(adjust_stock.reason,'')); end if; return; end if;
+  if coalesce(s,0)+delta<0 then raise exception 'Số xuất lớn hơn số đang có.'; end if;
+  update public.products set stock=coalesce(s,0) where id=pid; perform public.move_stock(pid,delta,coalesce(adjust_stock.reason,'')); end $$;
+create function adjust_sku(sid uuid,delta int,reason text) returns void language plpgsql security definer set search_path='' as $$ declare k public.skus; begin perform public.need_admin();
+  select * into k from public.skus where id=sid for update; if not found then raise exception 'Không thấy SKU này.'; end if;
+  if delta is null then
+    if k.stock is not null then update public.skus set stock=null where id=sid; insert into public.stock_moves(product_id,sku_id,variant,delta,reason) values(k.product_id,sid,k.name,-k.stock,coalesce(adjust_sku.reason,'')); end if; return; end if;
+  if coalesce(k.stock,0)+delta<0 then raise exception 'Số xuất lớn hơn số đang có.'; end if;
+  update public.skus set stock=coalesce(k.stock,0) where id=sid; perform public.move_sku(sid,delta,coalesce(adjust_sku.reason,'')); end $$;
 create function create_order(o jsonb) returns void language plpgsql security definer set search_path='' as $$ declare oid uuid; cd text:=upper(trim(coalesce(o->>'code',''))); i jsonb; begin perform public.need_admin();
   if cd='' then cd:=public.new_code(); end if; if exists(select 1 from public.orders where code=cd) then raise exception 'Mã đơn này đã có.'; end if;
   insert into public.orders(code,created_at,channel,status,customer_name,phone,address,note,admin_note,subtotal,discount,ship_fee,pay_method,paid,carrier,tracking,ngay_giao) values(cd,coalesce((o->>'created_at')::timestamptz,now()),o->>'channel',o->>'status',o->>'customer_name',o->>'phone',o->>'address',o->>'note',o->>'admin_note',(o->>'subtotal')::int,(o->>'discount')::int,(o->>'ship_fee')::int,o->>'pay_method',(o->>'paid')::boolean,o->>'carrier',o->>'tracking',nullif(o->>'ngay_giao','')::date) returning id into oid;
@@ -341,7 +351,7 @@ create trigger giu_tk after insert or update or delete on settings for each row 
 -- Hàm nội bộ không cho gọi từ ngoài.
 revoke execute on all functions in schema public from public,anon,authenticated;
 grant execute on function shop_data(),check_code(text,int),place_order(jsonb),track_order(text,text),claim_paid(text,text),chat_poll(uuid,bigint),chat_send(uuid,text,text,text,bigint,jsonb),chat_img(uuid,uuid),is_admin() to anon,authenticated;
-grant execute on function adjust_stock(text,int,text),create_order(jsonb),set_status(uuid,text,text),delete_order(uuid),admin_sync(timestamptz),restore_data(jsonb),chat_reply(uuid,text,jsonb),chat_read(uuid,bigint),chat_kho_anh(int),need_admin() to authenticated;
+grant execute on function adjust_stock(text,int,text),adjust_sku(uuid,int,text),create_order(jsonb),set_status(uuid,text,text),delete_order(uuid),admin_sync(timestamptz),restore_data(jsonb),chat_reply(uuid,text,jsonb),chat_read(uuid,bigint),chat_kho_anh(int),need_admin() to authenticated;
 
 -- Bỏ các quyền mặc định không dùng tới. Bảng và hàm tạo thêm sau này mặc định đóng, muốn mở thì phải ghi rõ.
 revoke truncate,references,trigger on all tables in schema public from anon,authenticated; revoke all on admins from anon,authenticated;
