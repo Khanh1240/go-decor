@@ -12,6 +12,8 @@
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `dau.js` | Chạy đầu tiên ở trang bán hàng: chọn tiếng Việt hay tiếng Anh, mở đúng trang theo link. Số `?v=` của `en.js` nằm ở đây |
 | `khung.js` | Không cho trang khác nhúng trang quản trị vào khung |
+| `hai.js` | Mã 2 bước và nhật ký đổi tài khoản nhận tiền trong trang quản trị |
+| `.github/workflows/canh-tai-khoan.yml` | Khoảng 15 phút xem tài khoản nhận tiền một lần, bị đổi thì GitHub gửi email |
 | `chat.js` | Khung chat của khách trên trang bán hàng |
 | `tin.js`, `tin.css` | Icon, ảnh và ô nhập tin nhắn, dùng chung cho khách và trang quản trị |
 | `store.js` | Lớp dữ liệu chung của hai trang |
@@ -25,6 +27,7 @@
 | `supabase/cap-nhat-4.sql` | Thêm bảng SKU, mỗi SKU có hình, giá và tồn kho riêng, chạy sau `cap-nhat-3.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 | `supabase/cap-nhat-5.sql` | Thêm ngày giao cho đơn, chạy sau `cap-nhat-4.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 | `supabase/cap-nhat-6.sql` | Siết bảo mật: giới hạn số lần theo từng mạng, chặn sửa tên mẫu để được giá thấp. Chạy sau `cap-nhat-5.sql` |
+| `supabase/cap-nhat-7.sql` | Mã 2 bước, khóa và ghi nhật ký việc đổi tài khoản nhận tiền. Chạy sau `cap-nhat-6.sql` |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -64,6 +67,10 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Hai trang chỉ chạy mã nằm trong kho này và chỉ nối tới Supabase của shop (dòng `Content-Security-Policy` ở đầu `index.html`, `admin.html`). Không viết `<script>` có nội dung bên trong, không dùng `onclick="..."`, trình duyệt sẽ chặn. Đổi project Supabase thì sửa địa chỉ ở `config.js` và cả hai dòng đó.
 - Giới hạn cho một mạng: 10 đơn trong 30 phút, 15 lần sai mã giảm giá trong 1 giờ, 30 lần tra sai đơn trong 1 giờ, 5 cuộc chat mới trong 10 phút, 20 ảnh trong 1 giờ. Sửa số trong `place_order`, `check_code`, `track_order`, `claim_paid`, `chat_send`.
 - Đơn có tên mẫu không khớp mẫu nào trên web thì trang quản trị hiện dòng chữ đỏ. Xem lại giá trước khi gói.
+- Bật mã 2 bước ở Cài đặt, mục Bảo vệ tài khoản. Nên thêm máy thứ hai hoặc chép khóa ra giấy.
+- Mất điện thoại và cả khóa dự phòng: vào Supabase > SQL Editor, chạy `delete from auth.mfa_factors where user_id in (select user_id from public.admins);` rồi đăng nhập bằng mật khẩu và bật lại.
+- Đã bật mã 2 bước thì đổi tài khoản nhận tiền phải nhập mã trong 10 phút gần nhất. Mỗi lần đổi đều được ghi lại, trang quản trị không xóa được.
+- Email báo đổi tài khoản do GitHub gửi khi lần chạy Canh số tài khoản báo lỗi, có thể trễ hơn 15 phút. Kho không có thay đổi gì trong 60 ngày thì GitHub có thể tắt lịch chạy, vào mục Actions bật lại.
 - Tài khoản GitHub và Supabase phải bật xác minh 2 bước. Ai vào được GitHub thì đổi được số tài khoản trên mã QR.
 
 ## Giữ trong gói miễn phí
