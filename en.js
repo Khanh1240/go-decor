@@ -3,6 +3,33 @@
 // Thêm câu mới: ghi "câu tiếng Việt|câu tiếng Anh" vào D. Câu có số hoặc tên thay đổi thì ghi vào R.
 (() => {
 const D=new Map(`
+Vài mẫu để bắt đầu|A few to start with
+Xem tất cả mẫu|See all coasters
+Mỗi miếng rộng 10 cm, dày 0,9 cm. Bấm vào một mẫu để xem từng hình và xoay thử trước khi chọn.|Each coaster is 10 cm wide and 0.9 cm thick. Tap one to see every design and turn it around before you choose.
+Miếng lót|Coaster
+Rộng 10 cm, dày 0,9 cm. Ly có đáy nhỏ hơn 10 cm thì nằm gọn bên trong.|10 cm wide, 0.9 cm thick. A glass with a base under 10 cm fits inside it.
+Ly trong hình|Glass in the picture
+Rộng 7,6 cm. Bạn đo ly của mình rồi so với số này.|7.6 cm wide. Measure your own glass and compare.
+Laptop trong hình|Laptop in the picture
+Rộng 30 cm, để bạn ước chừng chỗ còn trống trên bàn.|30 cm wide, to help you judge the space left on your desk.
+Chọn hộp theo dịp tặng|Choose a box for the occasion
+Hộp bán riêng, bạn bỏ thêm miếng lót ly nào vào đơn cũng được.|Boxes are sold separately. Add any coaster you like to the order.
+Bạn cần tìm gì?|What are you looking for?
+Đặt miếng lót cạnh laptop và ly để xem cỡ|See the size next to a laptop and a glass
+Phần ghép sẵn, hộp quà và bao lì xì|Ready-made sets, gift boxes and lucky money envelopes
+Rửa lần đầu, mài vết bẩn, phơi khô|First rinse, sanding off stains, drying
+Cách đặt hàng|How to order
+Bốn bước, chuyển khoản bằng mã QR|Four steps, pay by QR bank transfer
+Thanh toán, phí giao, đổi trả|Payment, delivery fees, returns
+Phí giao, hủy đơn, hàng bị vỡ|Delivery fees, cancelling, broken items
+Xem tiếp|See next
+Mẫu lót ly - Gỗ Decor 'n more|Coasters - Gỗ Decor 'n more
+Thử lên bàn - Gỗ Decor 'n more|Try on a desk - Gỗ Decor 'n more
+Phần quà - Gỗ Decor 'n more|Gift sets - Gỗ Decor 'n more
+Cách dùng - Gỗ Decor 'n more|How to use - Gỗ Decor 'n more
+Cách đặt hàng - Gỗ Decor 'n more|How to order - Gỗ Decor 'n more
+Chính sách mua hàng - Gỗ Decor 'n more|Purchase policy - Gỗ Decor 'n more
+Thắc mắc - Gỗ Decor 'n more|FAQ - Gỗ Decor 'n more
 Mẫu lót ly|Coasters
 Thử lên bàn|Try on a desk
 Phần quà|Gift sets
