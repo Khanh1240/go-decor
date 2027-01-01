@@ -10,6 +10,17 @@ Cách dùng|How to use
 Chính sách|Policy
 Thắc mắc|FAQ
 Tra đơn|Track order
+Tìm mẫu|Search
+Tìm mẫu lót ly|Search coasters
+Tên mẫu hoặc hình|Coaster or design name
+Gõ tên mẫu, ví dụ mèo cam|Type a name, for example orange cat
+Mèo|Cat
+Thỏ|Rabbit
+Cún|Puppy
+Bánh|Cake
+Cả mẫu|Whole collection
+Mẫu này chưa bán trên web, bạn xem trên Shopee.|This one is not sold on this site yet. See it on Shopee.
+Chưa thấy mẫu nào khớp. Bạn thử từ ngắn hơn, ví dụ "mèo" hoặc "bánh".|No match found. Try a shorter word, for example "cat" or "cake".
 Đã chọn|Selected
 Chính|Main
 Gỗ Decor 'n more, về đầu trang|Gỗ Decor 'n more, back to top
@@ -443,7 +454,7 @@ const R=[
 [/^Chọn (.+)$/,(_,a)=>'Choose '+d(a)],[/^Xem (.+) trên Shopee$/,(_,a)=>`View ${d(a)} on Shopee`],[/^Đổi hình (.+)$/,(_,a)=>'Change design: '+cap(a)],[/^Bớt (.+)$/,(_,a)=>'Remove one: '+cap(a)],[/^Thêm (.+)$/,(_,a)=>'Add one: '+cap(a)],
 [/^(\d+) món, chưa gồm phí giao$/,(_,n)=>nh(n,'item')+', delivery not included'],[/^Đơn đang có (\d+) món, tạm tính (.+)\.$/,(_,n,a)=>`Your order has ${nh(n,'item')}, subtotal ${tien(a)}.`],
 [/^Phí giao, (\d+) phần$/,(_,n)=>'Delivery fee, '+nh(n,'item')],[/^Mua thêm (.+) để được miễn phí giao$/,(_,a)=>`Add ${tien(a)} more for free delivery`],[/^Mã QR chuyển khoản (.+)$/,(_,a)=>'Transfer QR code '+tien(a)],[/^Mã này dùng cho đơn từ (.+)\.$/,(_,a)=>`This code is for orders from ${tien(a)}.`],
-[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
+[/^Tìm thấy (\d+) kết quả$/,(_,n)=>nh(n,'result')],[/^Cả mẫu, (\d+) hình$/,(_,n)=>'Whole collection, '+nh(n,'design')],[/^Hình này còn (\d+) miếng\.$/,(_,n)=>`Only ${n} left in this design.`],[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
 [/^(.+) vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé\.$/,(_,a)=>d(a)+' has just sold out. Remove it, then continue.'],[/^(.+) vừa ngừng bán nên đã bỏ khỏi đơn\.$/,(_,a)=>d(a)+' is no longer on sale, so it was removed from your order.'],
 [/^Giá hoặc phí giao vừa đổi, tổng mới là (.+?đ)\. .+$/,(_,a)=>`The price or delivery fee has just changed. The new total is ${tien(a)}. Check it, then place the order again.`],
 [/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Giao qua SPX, tính theo số phần trong đơn\. (.+)\. Mỗi miếng .+$/,(_,a)=>`Delivered by SPX, based on the number of items in the order. ${phi(a)}. Each coaster, gift box or set of envelopes counts as one item.`],[/^(.+đ) một đơn, giao qua SPX\.$/,(_,a)=>tien(a)+' per order, delivered by SPX.'],
@@ -455,7 +466,10 @@ function d(s){const k=s.trim().replace(/\s+/g,' ');if(!k)return s;let v=D.get(k)
 const TT=['placeholder','aria-label','alt','title'],bo=e=>!e||e.closest('script,style,textarea,.tn,[translate=no]')&&!e.closest('.tn small,.tn .anh');
 const chu=n=>{if(bo(n.parentElement))return;const v=d(n.data);if(v!==n.data)n.data=v},tt=e=>{for(const a of TT)if(e.hasAttribute(a)){const s=e.getAttribute(a),v=d(s);if(v!==s)e.setAttribute(a,v)}};
 const cay=g=>{if(g.nodeType===3)return chu(g);if(g.nodeType!==1)return;tt(g);const w=document.createTreeWalker(g,5);while(w.nextNode())w.currentNode.nodeType===3?chu(w.currentNode):tt(w.currentNode)};
+(window.GD_TEN||[]).forEach(([a,b])=>{if(a&&b&&!D.has(a))D.set(a,b)});
 new MutationObserver(L=>{for(const m of L)m.type==='childList'?m.addedNodes.forEach(cay):m.type==='characterData'?chu(m.target):tt(m.target)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TT});
 if(document.body)cay(document.body);
 window.GD_EN=d;
+// Tên tiếng Anh của SKU do shop nhập ở trang quản trị
+d.them=(a,b)=>{if(a&&b&&!D.has(a))D.set(a,b)};
 })();

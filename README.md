@@ -5,6 +5,7 @@
 | `index.html`, `shop.js` | Trang bán hàng khách nhìn thấy |
 | `en.js` | Bản tiếng Anh của trang bán hàng, chỉ tải khi khách bấm English hoặc mở link có `?lang=en`. Thêm mẫu mới thì ghi tên tiếng Anh vào đây |
 | `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, cạnh và mặt sau là mô phỏng |
+| `sku.js` | Kéo khung và nắn ảnh chụp thành mặt miếng lót khi thêm SKU ở trang quản trị |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `chat.js` | Khung chat của khách trên trang bán hàng |
 | `tin.js`, `tin.css` | Icon, ảnh và ô nhập tin nhắn, dùng chung cho khách và trang quản trị |
@@ -16,6 +17,7 @@
 | `supabase/cap-nhat-1.sql` | Thêm phí giao theo số phần và khung chat cho database đã chạy từ trước. Database mới chỉ cần `schema.sql` |
 | `supabase/cap-nhat-2.sql` | Thêm trả lời tự động và ảnh trong tin nhắn, chạy sau `cap-nhat-1.sql` |
 | `supabase/cap-nhat-3.sql` | Đơn ghi hình khách chọn, báo khi giá đổi, chặn đơn trùng, chạy sau `cap-nhat-2.sql` |
+| `supabase/cap-nhat-4.sql` | Thêm bảng SKU, mỗi SKU có hình, giá và tồn kho riêng, chạy sau `cap-nhat-3.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -50,6 +52,12 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Ảnh có sẵn nằm trên GitHub Pages. Ảnh tải lên ở trang quản trị được thu nhỏ rồi mới lưu vào Supabase.
 - Trang quản trị chỉ tải đơn 62 ngày gần đây, sau đó mỗi phút chỉ hỏi đơn mới thay đổi.
 - Gói Free không tự sao lưu. Vào Cài đặt bấm "Tải bản sao lưu" mỗi tuần, trang Tổng quan sẽ nhắc. File có thông tin khách nên không để lên GitHub.
+
+## SKU
+- Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: tải ảnh, chọn dáng, kéo 4 chấm vào mép miếng lót, xem trước rồi lưu.
+- SKU để trống giá thì lấy giá chung của sản phẩm. Để trống tồn kho thì trừ vào kho chung.
+- Hình có sẵn nằm trong `data.js`. SKU trùng tên với hình có sẵn thì web dùng SKU.
+- Dáng khác (lục giác, cắt theo hình) chưa có khối 3D, khách xem ảnh phẳng.
 
 ## Tin nhắn
 - Khách nhắn không cần đăng nhập. Trình duyệt của khách giữ một mã riêng, chỉ mã đó mở được cuộc chat. Đổi máy hoặc xóa dữ liệu trình duyệt thì khách không xem lại được.

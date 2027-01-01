@@ -5,7 +5,7 @@ const cv=document.createElement('canvas'),it=matchMedia('(prefers-reduced-motion
 cv.setAttribute('role','img');cv.setAttribute('aria-label','Miếng lót ly 3D, kéo ngang để xoay');
 const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
 const thuong=()=>{const i=new Image();i.alt='Mặt trước miếng lót ly';cv.remove();box.append(i);box.classList.add('phang');if(o.nut)o.nut.hidden=true;return i};
-if(!gl){const i=thuong();return {dat:u=>i.src=u,mat(){},uot(){},dao(){}}}
+if(!gl){const i=thuong();return {dat:u=>i.src=u,ngay:c=>i.src=c.toDataURL(),mat(){},uot(){},dao(){}}}
 box.append(cv);
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},pg=gl.createProgram();
 gl.attachShader(pg,sh(gl.VERTEX_SHADER,`attribute vec3 p,n;attribute float k;uniform mat3 m;varying vec3 P,N;varying float K;
@@ -51,7 +51,9 @@ cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(raf);co=false;i
 new ResizeObserver(chay).observe(cv);
 const api={
   // Đổi hình: lật nguyên vòng, hình mới lên lúc đang quay lưng lại
-  async dat(src,v){api.src=src;const n=++lan,i=new Image();i.src=src;try{await i.decode()}catch(e){return}if(n!==lan)return;uot=-1;thoi();if(!co||it.matches||!cv.offsetParent){khoi(v);anh(i);cho=null;co=true;y=ty=-18;x=tx=-14;lo=true;chay()}else{cho={i,v};toi('truoc',true);if(ty>y-200)ty-=360}},
+  async dat(src,v){api.src=src;const n=++lan,i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.src=src;try{await i.decode()}catch(e){return}if(n!==lan)return;uot=-1;thoi();if(!co||it.matches||!cv.offsetParent){khoi(v);anh(i);cho=null;co=true;y=ty=-18;x=tx=-14;lo=true;chay()}else{cho={i,v};toi('truoc',true);if(ty>y-200)ty-=360}},
+  // Thay hình ngay, không lật. Trang quản trị dùng lúc đang kéo khung
+  ngay(c,v){lan++;cho=null;khoi(v);anh(c);if(!co){co=true;lo=true}chay()},
   mat(k){thoi();toi(k)},
   uot(){thoi();if(Math.cos(y*R)<.5)toi('truoc');uot=0;chay()},
   // Tự giới thiệu một vòng: cạnh, mặt sau, rồi về mặt trước

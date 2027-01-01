@@ -15,6 +15,8 @@ window.GD = (() => {
     let best=0; for(const m of promos) if(m.kind==='sale' && live(m) && (m.scope==='all'||m.scope===p.theme||m.scope===p.id)) best=Math.max(best,m.value);
     return best ? Math.round(p.price*(100-best)/100/100)*100 : p.price;
   }
+  // Giá một SKU: có giá riêng thì lấy giá riêng, vẫn được giảm theo chương trình. Phải khớp với hàm price_sku
+  const priceSku = (p,k,promos) => price(k?.price?{...p,price:k.price}:p,promos);
   // Phí giao theo số phần trong đơn. Phải khớp với hàm ship_of trong schema.sql
   const ship = (S,n) => S.ship_fee==null ? S.ship_fee : (S.ship_tiers||[]).filter(t=>n>=t.from).sort((a,b)=>b.from-a.from)[0]?.fee ?? S.ship_fee;
   const shipRows = S => { if(S.ship_fee==null) return []; const T=[{from:1,fee:S.ship_fee},...(S.ship_tiers||[]).slice().sort((a,b)=>a.from-b.from)]; return T.map((t,i)=>[T.length<2?'Mỗi đơn':T[i+1]?`${t.from} đến ${T[i+1].from-1} phần`:`Từ ${t.from} phần`,t.fee]) };
@@ -35,7 +37,7 @@ window.GD = (() => {
   const KEY='godecor-db-v2'; let mem=null;
   const read = () => { try{ mem=JSON.parse(localStorage.getItem(KEY))||mem }catch(e){} return mem || (mem=sample()) }; // đọc lại mỗi lần vì tab khác có thể vừa sửa
   const write = d => { mem=d; try{ localStorage.setItem(KEY,JSON.stringify(d)) }catch(e){ err('Trình duyệt đã đầy bộ nhớ, thử ảnh nhỏ hơn.') } };
-  function empty(){ return {products:clone(window.GD_SEED),costs:{},promos:[],orders:[],expenses:[],moves:[],settings:clone(DEF),sample:false} }
+  function empty(){ return {products:clone(window.GD_SEED),skus:[],costs:{},promos:[],orders:[],expenses:[],moves:[],settings:clone(DEF),sample:false} }
   function sample(){
     const d=empty(); d.sample=true; let s=7; const R=()=>(s=(s*16807)%2147483647)/2147483647, pick=a=>a[R()*a.length|0];
     d.products.forEach((p,i)=>{ d.costs[p.id]=Math.round(p.price*.45/500)*500; p.stock=[42,95,18,3,27,33,12,0,21,16,24,9][i%12] });
@@ -53,8 +55,11 @@ window.GD = (() => {
   }
   const norm = o => ({...o,total:o.subtotal-o.discount+(o.ship_fee||0)});
   const move = (d,pid,delta,reason) => { const p=d.products.find(x=>x.id===pid); if(!p||p.stock==null) return; p.stock+=delta; d.moves.unshift({id:uid(),product_id:pid,delta,reason,at:now()}); d.moves.length=Math.min(d.moves.length,500) };
-  const hold = (d,o,r) => { if(o.held) return; for(const i of o.items){ const p=d.products.find(x=>x.id===i.product_id); if(p&&p.stock!=null&&p.stock<i.qty) err(p.name+' chỉ còn '+p.stock+' cái.') } o.items.forEach(i=>move(d,i.product_id,-i.qty,r)); o.held=true };
-  const release = (d,o,r) => { if(!o.held) return; o.items.forEach(i=>move(d,i.product_id,i.qty,r)); o.held=false };
+  // Dòng hàng có SKU đếm riêng thì trừ kho của SKU đó, còn lại trừ kho chung của sản phẩm
+  const skuOf = (d,pid,v) => (d.skus||[]).find(k=>k.product_id===pid&&k.name===v);
+  const moveI = (d,i,sg,r) => { const k=i.kho_sku&&d.skus.find(k=>k.id===i.sku_id); if(!i.kho_sku) return move(d,i.product_id,sg*i.qty,r); if(!k||k.stock==null) return; k.stock+=sg*i.qty; d.moves.unshift({id:uid(),product_id:i.product_id,sku_id:k.id,variant:k.name,delta:sg*i.qty,reason:r,at:now()}) };
+  const hold = (d,o,r) => { if(o.held) return; const can={}; for(const i of o.items){ const k=(d.skus||[]).find(k=>k.id===i.sku_id), p=d.products.find(x=>x.id===i.product_id); i.kho_sku=k?.stock!=null; const t=i.kho_sku?k:p, key=i.kho_sku?k.id:i.product_id; can[key]=(can[key]||0)+i.qty; if(t&&t.stock!=null&&t.stock<can[key]) err(p.name+(i.kho_sku?', '+k.name:'')+' chỉ còn '+t.stock+' cái.') } o.items.forEach(i=>moveI(d,i,-1,r)); o.held=true };
+  const release = (d,o,r) => { if(!o.held) return; o.items.forEach(i=>moveI(d,i,1,r)); o.held=false };
   const fresh = () => { const d=clone(read()); let n=0; for(const o of d.orders) if(o.status==='moi'&&o.expires_at&&new Date(o.expires_at)<new Date()){ release(d,o,'Trả kho, đơn '+o.code); o.status='huy'; o.events.push({status:'huy',at:now(),note:'Quá 30 phút chưa chuyển khoản'}); n++ } if(n) write(d); return d };
   const off = s => s==='huy'||s==='hoan';
 
@@ -74,11 +79,11 @@ window.GD = (() => {
   const khoAnh = d => ({n:(d.chat_imgs||[]).length,bytes:(d.chat_imgs||[]).reduce((a,i)=>a+i.d.length*.75,0),cu:(d.chat_imgs||[]).filter(i=>Date.now()-new Date(i.at)>90*864e5).length});
   const say = (d,c,who,body,im,auto='') => { let img=null; if(im){ img=uid(); d.chat_imgs=[...(d.chat_imgs||[]),{id:img,chat_id:c.id,d:im.d,mime:im.d.startsWith('/9j/')?'image/jpeg':'image/webp',at:now()}] } d.chat_msgs.push({id:Math.max(0,...d.chat_msgs.map(m=>m.id))+1,chat_id:c.id,who,body,at:now(),img,iw:im?.w,ih:im?.h,auto}); if(!auto){ c.last_who=who; c.last_body=body.slice(0,120)||'Đã gửi ảnh' } c.updated_at=now() };
   const demo = {
-    async shop(){ const d=fresh(); return {products:d.products.filter(p=>p.active).sort((a,b)=>a.sort-b.sort),promos:d.promos.filter(m=>m.kind!=='code'&&live(m)),settings:d.settings.public} },
+    async shop(){ const d=fresh(); return {products:d.products.filter(p=>p.active).sort((a,b)=>a.sort-b.sort).map(p=>({...p,skus:(d.skus||[]).filter(k=>k.product_id===p.id).sort((a,b)=>a.sort-b.sort)})),promos:d.promos.filter(m=>m.kind!=='code'&&live(m)),settings:d.settings.public} },
     async checkCode(c,sub){ const m=read().promos.find(m=>m.kind==='code'&&live(m)&&m.code===String(c).trim().toUpperCase()); if(!m) err('Mã này không đúng hoặc đã hết hạn.'); if(sub<m.min_total) err('Mã này dùng cho đơn từ '+m.min_total.toLocaleString('vi-VN')+'đ.'); return cut(m,sub) },
     async placeOrder(o){
       const d=fresh(), ph=phone(o.phone); if(d.settings.public.ship_fee==null) err('Shop chưa cài phí giao nên web tạm chưa nhận đơn. Bạn nhắn shop giúp nhé.'); if(!d.settings.public.pay?.acc) err('Shop chưa mở nhận đơn trên web. Bạn nhắn shop giúp nhé.'); if(!o.name?.trim()) err('Bạn chưa nhập tên.'); if(!ph) err('Số điện thoại cần đủ 10 số.'); if((o.address||'').trim().length<8) err('Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường.'); if(!o.items?.length) err('Bạn chưa chọn mẫu nào.');
-      const items=o.items.map(i=>{ const p=d.products.find(x=>x.id===i.id&&x.active); if(!p) err('Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.'); if(p.stock!=null&&p.stock<o.items.filter(x=>x.id===i.id).reduce((a,x)=>a+x.qty,0)) err(p.name+' chỉ còn '+p.stock+' cái.'); return {product_id:p.id,name:p.name,price:price(p,d.promos),cost:d.costs[p.id]??null,qty:i.qty,variant:i.variant||''} });
+      const items=o.items.map(i=>{ const p=d.products.find(x=>x.id===i.id&&x.active); if(!p) err('Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.'); const k=skuOf(d,p.id,i.variant||''); if(k&&!k.active) err(`${p.name}, hình ${k.name} vừa ngừng bán, bạn tải lại trang giúp shop.`); return {product_id:p.id,name:p.name,price:priceSku(p,k,d.promos),cost:d.costs[p.id]??null,qty:i.qty,variant:i.variant||'',sku_id:k?.id||null} });
       const subtotal=items.reduce((a,x)=>a+x.price*x.qty,0); let discount=0; if(o.code){ discount=await demo.checkCode(o.code,subtotal); d.promos.find(m=>m.code===o.code.trim().toUpperCase()).used++ }
       const S=d.settings.public, fee=S.free_ship_min&&subtotal-discount>=S.free_ship_min?0:ship(S,items.reduce((a,x)=>a+x.qty,0)), n=norm({id:uid(),code:code(),created_at:now(),channel:'web',status:'moi',customer_name:o.name.trim(),phone:ph,address:o.address.trim(),note:(o.note||'').trim(),admin_note:'',subtotal,discount,ship_fee:fee,promo_code:o.code?o.code.trim().toUpperCase():'',pay_method:'ck',paid:false,held:false,expires_at:new Date(Date.now()+18e5).toISOString(),carrier:'',tracking:'',items,events:[{status:'moi',at:now(),note:''}]});
       if(o.tong!=null&&o.tong!==n.total) err('Giá hoặc phí giao vừa đổi. Bạn xem lại tổng tiền rồi bấm đặt lần nữa nhé.');
@@ -101,10 +106,12 @@ window.GD = (() => {
     async load(){ const d=fresh(); return {...d,settings:settings(d.settings)} },
     async saveProduct(p,cost){ const d=clone(read()), i=d.products.findIndex(x=>x.id===p.id), old=d.products[i]; if(old&&old.stock!=null&&p.stock!=null&&old.stock!==p.stock) d.moves.unshift({id:uid(),product_id:p.id,delta:p.stock-old.stock,reason:'Sửa số tồn',at:now()}); i<0?d.products.push(p):d.products[i]=p; if(cost==null) delete d.costs[p.id]; else d.costs[p.id]=cost; write(d) },
     async saveProducts(ps){ const d=clone(read()); ps.forEach(p=>{ const i=d.products.findIndex(x=>x.id===p.id); if(i>=0) d.products[i]=p }); write(d) },
-    async delProduct(id){ const d=clone(read()); d.products=d.products.filter(p=>p.id!==id); delete d.costs[id]; write(d) },
+    async delProduct(id){ const d=clone(read()); d.products=d.products.filter(p=>p.id!==id); d.skus=(d.skus||[]).filter(k=>k.product_id!==id); delete d.costs[id]; write(d) },
+    async saveSku(k){ const d=clone(read()); d.skus=d.skus||[]; if(d.skus.some(x=>x.product_id===k.product_id&&x.name===k.name&&x.id!==k.id)) err('Sản phẩm này đã có SKU tên '+k.name+'.'); const i=d.skus.findIndex(x=>x.id===k.id); i<0?d.skus.push({stock:null,...k,id:uid()}):d.skus[i]={...d.skus[i],...k}; write(d) },
+    async delSku(id){ const d=clone(read()); d.skus=d.skus.filter(k=>k.id!==id); write(d) },
     async upload(blob){ return new Promise((r,j)=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.onerror=j; f.readAsDataURL(blob) }) },
     async adjust(id,delta,reason){ const d=clone(read()), p=d.products.find(x=>x.id===id); if(p.stock==null) p.stock=0; if(p.stock+delta<0) err('Số xuất lớn hơn số đang có.'); move(d,id,delta,reason); write(d) },
-    async createOrder(o){ const d=clone(read()), n=norm({...o,id:uid(),code:o.code||code(),events:[{status:o.status,at:now(),note:'Tạo ở trang quản trị'}],created_at:o.created_at||now(),promo_code:''}); if(d.orders.some(x=>x.code===n.code)) err('Mã đơn này đã có.'); n.held=false; if(!off(n.status)) hold(d,n,'Đơn '+n.code); d.orders.unshift(n); write(d) },
+    async createOrder(o){ const d=clone(read()), n=norm({...o,items:o.items.map(i=>({...i,sku_id:skuOf(d,i.product_id,i.variant)?.id||null})),id:uid(),code:o.code||code(),events:[{status:o.status,at:now(),note:'Tạo ở trang quản trị'}],created_at:o.created_at||now(),promo_code:''}); if(d.orders.some(x=>x.code===n.code)) err('Mã đơn này đã có.'); n.held=false; if(!off(n.status)) hold(d,n,'Đơn '+n.code); d.orders.unshift(n); write(d) },
     async updateOrder(id,f){ const d=clone(read()), i=d.orders.findIndex(o=>o.id===id); d.orders[i]=norm({...d.orders[i],...f}); write(d) },
     async setStatus(id,st,note){ const d=clone(read()), o=d.orders.find(o=>o.id===id); if(o.status===st) return; if(st==='huy') release(d,o,'Trả kho, đơn '+o.code); else if(st!=='hoan') hold(d,o,'Đơn '+o.code); o.status=st; if(st==='moi'&&o.channel==='web') o.expires_at=new Date(Date.now()+18e5).toISOString(); if(st==='hoanthanh'||o.channel==='web'&&['xacnhan','donggoi','danggiao'].includes(st)) o.paid=true; o.events.push({status:st,at:now(),note:note||''}); write(d) },
     async delOrder(id){ const d=clone(read()), o=d.orders.find(o=>o.id===id); if(o.status!=='hoan') release(d,o,'Xóa đơn '+o.code); d.orders=d.orders.filter(x=>x!==o); write(d) },
@@ -136,7 +143,7 @@ window.GD = (() => {
     async session(){ const {data}=await cl().auth.getSession(); if(!data.session) return null; if(!await q(cl().rpc('is_admin'))){ await cl().auth.signOut(); err('Tài khoản này chưa được cấp quyền quản trị.') } return {email:data.session.user.email} },
     async login(email,password){ const {error}=await cl().auth.signInWithPassword({email,password}); if(error) err('Email hoặc mật khẩu chưa đúng.') }, async logout(){ await cl().auth.signOut() },
     // Bảng nhỏ tải lại sau mỗi lần sửa. Đơn hàng thì chỉ tải phần mới thay đổi, để ít tốn băng thông.
-    async small(){ const [products,cs,promos,expenses,ss]=await Promise.all([q(cl().from('products').select('*').order('sort')),q(cl().from('product_costs').select('*')),q(cl().from('promos').select('*').order('created_at')),pages(()=>cl().from('expenses').select('*').order('date',{ascending:false}).order('id')),q(cl().from('settings').select('*'))]); return {products,costs:Object.fromEntries(cs.map(c=>[c.product_id,c.cost])),promos,expenses,settings:settings(Object.fromEntries(ss.map(s=>[s.key,s.value])))} },
+    async small(){ const [products,skus,cs,promos,expenses,ss]=await Promise.all([q(cl().from('products').select('*').order('sort')),q(cl().from('skus').select('*').order('sort').order('name')),q(cl().from('product_costs').select('*')),q(cl().from('promos').select('*').order('created_at')),pages(()=>cl().from('expenses').select('*').order('date',{ascending:false}).order('id')),q(cl().from('settings').select('*'))]); return {products,skus,costs:Object.fromEntries(cs.map(c=>[c.product_id,c.cost])),promos,expenses,settings:settings(Object.fromEntries(ss.map(s=>[s.key,s.value])))} },
     async load(old){
       if(old?.since){ const [r,s]=await Promise.all([q(cl().rpc('admin_sync',{since:old.since})),supa.small()]); return {...old,...s,...supa.merge(old,r)} }
       const from=new Date(Date.now()-DAYS*864e5).toISOString(), r=await q(cl().rpc('admin_sync',{since:new Date(Date.now()+6e5).toISOString()}));
@@ -150,6 +157,9 @@ window.GD = (() => {
     async restore(f){ const {orders=[],moves,...r}=f; let n=await q(cl().rpc('restore_data',{d:r})); for(let i=0;i<orders.length;i+=300) n+=await q(cl().rpc('restore_data',{d:{orders:orders.slice(i,i+300)}})); return n },
     async saveProduct(p,cost){ await q(cl().from('products').upsert(p)); await q(cost==null?cl().from('product_costs').delete().eq('product_id',p.id):cl().from('product_costs').upsert({product_id:p.id,cost})) },
     saveProducts:ps=>q(cl().from('products').upsert(ps)), delProduct:id=>q(cl().from('products').delete().eq('id',id)),
+    // Chỉ gửi những ô có trong k. Tồn kho không sửa thì không gửi, để khỏi đè lên số vừa bị đơn mới trừ.
+    async saveSku(k){ const {id,...r}=k; try{ await q(id?cl().from('skus').update(r).eq('id',id):cl().from('skus').insert(r)) }catch(e){ err(/duplicate key/.test(e.message)?'Sản phẩm này đã có SKU tên '+k.name+'.':e.message) } },
+    delSku:id=>q(cl().from('skus').delete().eq('id',id)),
     async upload(blob){ const n=uid()+'.webp'; await q(cl().storage.from('products').upload(n,blob,{contentType:'image/webp',cacheControl:'31536000'})); return cl().storage.from('products').getPublicUrl(n).data.publicUrl },
     async dropImage(u){ const n=String(u||'').split('/storage/v1/object/public/products/')[1]; if(n) await cl().storage.from('products').remove([n]).catch(()=>{}) },
     adjust:(pid,delta,reason)=>q(cl().rpc('adjust_stock',{pid,delta,reason})), createOrder:o=>q(cl().rpc('create_order',{o})), updateOrder:(id,f)=>q(cl().from('orders').update(oRow(f)).eq('id',id)),
@@ -159,5 +169,5 @@ window.GD = (() => {
     saveSettings:s=>q(cl().from('settings').upsert([{key:'public',value:s.public},{key:'private',value:s.private}]))
   };
   const stat = {async shop(){ return {products:clone(window.GD_SEED),promos:[],settings:clone(DEF.public)} }};
-  return {mode,AUTO,STATUS,CHANNEL,BANKS,vietqr,price,ship,shipRows,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
+  return {mode,AUTO,STATUS,CHANNEL,BANKS,vietqr,price,priceSku,boDau,ship,shipRows,phone,live,uid,...(mode==='supabase'?supa:mode==='demo'?demo:stat)};
 })();

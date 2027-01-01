@@ -9,7 +9,7 @@
 // Tiếng Anh: ?lang=en hoặc nút ở đầu trang, máy khách nhớ lựa chọn. Nội dung dịch nằm trong en.js
 (()=>{const h=document.documentElement,K='godecor-lang',F=['f-name','f-phone','f-addr','f-note'],$=i=>document.getElementById(i);let l=new URLSearchParams(location.search).get('lang');
 try{if(l==='en'||l==='vi')localStorage.setItem(K,l);else l=localStorage.getItem(K)}catch(e){}
-if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=1';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
+if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=2';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
 addEventListener('DOMContentLoaded',()=>{const b=$('tieng'),en=l==='en';b.textContent=en?'Tiếng Việt':'English';b.lang=en?'vi':'en';
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');sessionStorage.removeItem(K);for(const i in o)$(i).value=o[i]}catch(e){}
 b.onclick=()=>{const u=new URL(location);try{localStorage.setItem(K,en?'vi':'en');sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))));u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',en?'vi':'en')}u.href===location.href?location.reload():location.href=u}})})();
@@ -44,16 +44,19 @@ header{position:sticky;top:0;z-index:9;background:var(--main)}
 header .in{display:flex;align-items:center;gap:26px;height:72px}
 header img{height:50px;width:auto}header nav{display:flex;gap:24px;margin-left:auto}
 .ngu{min-height:44px;padding:8px 2px;border:0;background:none;color:var(--ink);font:500 16px "Be Vietnam Pro",sans-serif;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;cursor:pointer}
+.kinh{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:500 15px "Be Vietnam Pro",sans-serif;white-space:nowrap;cursor:pointer}
+@media(min-width:1001px) and (max-width:1320px){.kinh{padding:8px 11px}.kinh span{display:none}}@media(max-width:1000px){.kinh{margin-left:auto}#navtra{margin-left:0!important}}@media(max-width:520px){.kinh{padding:8px 9px}.kinh span{display:none}}
 header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 header nav a,header .btn{white-space:nowrap}@media(min-width:1001px) and (max-width:1320px){header .in{gap:14px}header nav{gap:14px}header nav a,header .ngu{font-size:15px}header .btn{padding:10px 16px;font-size:15px}}
 @media(hover:hover){header nav a:hover{text-decoration:underline}.btn:hover{background:var(--inkh)}.btn.w:hover{background:var(--blush)}}
-@media(max-width:1000px){html{scroll-padding-top:124px}header .in{flex-wrap:wrap;gap:0 16px;height:auto;padding-top:8px}#navtra{margin-left:auto}header .in::after{content:"";order:2;flex-basis:100%}header .btn{min-height:44px;padding:8px 16px;font-size:15px}#navtra[hidden]+.btn{margin-left:auto}header .ngu{order:4;font-size:15px;margin-left:auto}header nav{order:3;flex:1 1 0;width:0;margin:0 0 0 -16px;padding:0 16px;gap:22px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;font-size:15px}}
-@media(max-width:430px){header .in{gap:0 8px}header .btn{padding:8px 13px}html[lang=en] header .btn{padding:8px 11px;font-size:14px}}
-@media(max-width:380px){header img{height:40px}html[lang=en] header .btn{padding:8px;font-size:13px}}
+@media(max-width:1000px){html{scroll-padding-top:124px}header .in{flex-wrap:wrap;gap:0 16px;height:auto;padding-top:8px}#navtra{margin-left:auto}header .in::after{content:"";order:2;flex-basis:100%}header .btn{min-height:44px;padding:8px 16px;font-size:15px}header .ngu{order:4;font-size:15px;margin-left:auto}header nav{order:3;flex:1 1 0;width:0;margin:0 0 0 -16px;padding:0 16px;gap:22px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;font-size:15px}}
+@media(max-width:430px){header .in{gap:0 8px}header .btn{padding:8px 13px}html[lang=en] header .btn{padding:8px 9px;font-size:13px}.kinh{padding:8px 9px}}
+@media(max-width:380px){header img{height:40px}header .btn{padding:8px 9px;font-size:13.5px}html[lang=en] header .btn{padding:8px;font-size:13px}}
 </style>
 <header><div class="in">
 <a href="#dau-trang" aria-label="Gỗ Decor 'n more, về đầu trang"><img src="img/logo.png" alt="Gỗ Decor 'n more" width="372" height="215"></a>
 <nav aria-label="Chính"><a href="#mau">Mẫu lót ly</a><a href="#thu-ban">Thử lên bàn</a><a href="#phan-qua">Phần quà</a><a href="#cach-dung">Cách dùng</a><a href="#chinh-sach">Chính sách</a><a href="#hoi-dap">Thắc mắc</a></nav>
+<button class="kinh" data-tim aria-label="Tìm mẫu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.500"/><path d="M14.500 14.500L20 20"/></svg><span>Tìm mẫu</span></button>
 <button class="ngu" id="tieng" translate="no">English</button>
 <button class="btn w" id="navtra" data-tra hidden>Tra đơn</button>
 <button class="btn" data-gio>Đã chọn <span id="count">0</span></button>
@@ -125,6 +128,13 @@ dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddin
 
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .row a{padding:4px 0}}
 </style>
+<style>
+#tim-hang{width:min(640px,calc(100vw - 24px));margin-top:max(12px,7vh)}#tim-hang .thd{position:sticky;top:0;z-index:1;background:#fff;padding:22px clamp(16px,3vw,26px) 12px}#tim-hang h2{font-size:26px;padding-right:50px}
+#th-o{width:100%;min-height:52px;margin-top:12px;padding:10px 18px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:500 17px "Be Vietnam Pro",sans-serif}#th-n{margin-top:10px;font-size:15px}#th-goi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#th-goi[hidden]{display:none}
+#th-kq{display:grid;gap:2px;padding:0 clamp(8px,2vw,18px) 18px}#th-kq>*{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:6px 8px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}#th-kq .hh,#th-kq img{flex:none;width:52px;height:52px;object-fit:cover;border-radius:12px}#th-kq .hh:not(.v){border-radius:50%}#th-kq b,#th-kq small{display:block}#th-kq small{font-size:14px}.tg2{margin-left:auto;font-weight:500;white-space:nowrap}@media(hover:hover){#th-kq>*:hover{background:var(--blush)}}
+.dq button:disabled{opacity:.5;cursor:default}.dq small{font-size:12px}
+</style>
+<dialog id="tim-hang" aria-labelledby="th-t"><div class="thd"><h2 id="th-t">Tìm mẫu lót ly</h2><button class="x" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><form id="th-f" role="search"><input id="th-o" type="search" autocomplete="off" enterkeyhint="search" aria-label="Tên mẫu hoặc hình" placeholder="Gõ tên mẫu, ví dụ mèo cam"></form><div id="th-goi"><button class="chip" data-goi>Mèo</button><button class="chip" data-goi>Thỏ</button><button class="chip" data-goi>Cún</button><button class="chip" data-goi>Bánh</button><button class="chip" data-goi>Vuông</button></div><p id="th-n" role="status"></p></div><div id="th-kq"></div></dialog>
 <section id="mau"><div class="in">
 <div class="top"><h2>Bàn bạn hợp với ai?</h2><div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div></div>
 <div class="flt"><p id="dem" role="status"></p><label>Hình dáng<select id="dang"><option value="">Tất cả</option><option value="Tròn">Tròn</option><option value="Vuông">Vuông</option><option value="Lục giác">Lục giác</option><option value="Cắt theo hình">Cắt theo hình</option></select></label><label>Sắp xếp<select id="xep"><option value="">Theo shop</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></label></div>
@@ -312,6 +322,6 @@ footer{padding-bottom:96px}
 <dialog id="dlg" aria-labelledby="dten"></dialog>
 <footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Xem hàng</b><a href="#mau">Mẫu lót ly</a><a href="#phan-qua">Phần quà</a><a href="#qua-tet">Bao lì xì Tết</a></div><div><b>Mua hàng</b><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách mua hàng</a><a href="#hoi-dap">Thắc mắc</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=5"></script><script src="mat.js?v=2"></script><script src="shop.js?v=8" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
+<script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=6"></script><script src="mat.js?v=3"></script><script src="shop.js?v=9" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
 </body>
 </html>
