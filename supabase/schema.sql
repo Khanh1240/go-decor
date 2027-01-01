@@ -22,7 +22,12 @@ create table stock_moves(id bigint generated always as identity primary key, pro
 create table settings(key text primary key check(key in('public','private','chat')), value jsonb not null);
 create table admins(user_id uuid primary key references auth.users on delete cascade);
 
-create function is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
+-- Tài khoản đang đăng nhập đã bật mã 2 bước chưa
+create function co_ma2() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from auth.mfa_factors where user_id=auth.uid() and status='verified') $$;
+-- Đã bật mã 2 bước thì phiên đăng nhập phải qua bước nhập mã mới được tính là quản trị. Mọi bảng và hàm quản trị đều hỏi qua hàm này.
+create function is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) and (coalesce(auth.jwt()->>'aal','')='aal2' or not public.co_ma2()) $$;
+-- Vừa nhập mã trong 10 phút qua
+create function ma_moi() returns boolean language sql stable set search_path='' as $$ select exists(select 1 from jsonb_array_elements(case when jsonb_typeof(auth.jwt()->'amr')='array' then auth.jwt()->'amr' else '[]' end) a where a->>'method' like '%totp%' and to_timestamp((a->>'timestamp')::numeric)>now()-interval '10 minutes') $$;
 
 -- Phân quyền: mọi bảng đều cần quyền quản trị.
 do $$ declare t text; begin
@@ -312,6 +317,18 @@ create function chat_kho_anh(xoa int default null) returns jsonb language plpgsq
 create function chat_read(cid uuid,upto bigint) returns void language plpgsql security definer set search_path='' as $$ begin perform public.need_admin();
   perform 1 from public.chats where id=cid for update;
   update public.chats set updated_at=clock_timestamp(),unread=(select count(*) from public.chat_msgs where chat_id=cid and who='khach' and id>upto) where id=cid; end $$;
+
+-- Nhật ký đổi tài khoản nhận tiền. Trang quản trị chỉ đọc được, không sửa hay xóa được.
+create table doi_tk(id bigint generated always as identity primary key, at timestamptz not null default clock_timestamp(), cu jsonb, moi jsonb, ai text not null default '');
+alter table doi_tk enable row level security; revoke all on doi_tk from anon,authenticated; grant select on doi_tk to authenticated;
+create policy quan_tri on doi_tk for select to authenticated using ((select public.is_admin()));
+create function giu_tk() returns trigger language plpgsql security definer set search_path='' as $$ declare cu jsonb; moi jsonb; begin
+  if tg_op<>'INSERT' and old.key='public' then cu:=old.value->'pay'; end if;
+  if tg_op<>'DELETE' and new.key='public' then moi:=new.value->'pay'; end if;
+  if cu is not distinct from moi then return null; end if;
+  if auth.uid() is not null and public.co_ma2() and not public.ma_moi() then raise exception 'Đổi tài khoản nhận tiền phải nhập mã 2 bước mới. Bạn bấm lưu lại rồi nhập mã.'; end if;
+  insert into public.doi_tk(cu,moi,ai) values(cu,moi,coalesce(auth.jwt()->>'email','Sửa thẳng trong Supabase')); return null; end $$;
+create trigger giu_tk after insert or update or delete on settings for each row execute function giu_tk();
 
 -- Hàm nội bộ không cho gọi từ ngoài.
 revoke execute on all functions in schema public from public,anon,authenticated;
