@@ -14,7 +14,7 @@ create table order_events(id bigint generated always as identity primary key, or
 create index events_order on order_events(order_id);
 create table expenses(id uuid primary key default gen_random_uuid(), date date not null, category text not null, amount int not null check(amount>0), note text not null default '');
 create table stock_moves(id bigint generated always as identity primary key, product_id text not null, delta int not null, reason text not null default '', at timestamptz not null default now());
-create table settings(key text primary key check(key in('public','private')), value jsonb not null);
+create table settings(key text primary key check(key in('public','private','chat')), value jsonb not null);
 create table admins(user_id uuid primary key references auth.users on delete cascade);
 
 create function is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
@@ -164,7 +164,7 @@ create function restore_data(d jsonb) returns int language plpgsql security defi
   insert into public.product_costs select key,value::int from jsonb_each_text(coalesce(d->'costs','{}')) where exists(select 1 from public.products where id=key) on conflict(product_id) do update set cost=excluded.cost;
   insert into public.promos select * from jsonb_populate_recordset(null::public.promos,coalesce(d->'promos','[]')) on conflict do nothing;
   insert into public.expenses select * from jsonb_populate_recordset(null::public.expenses,coalesce(d->'expenses','[]')) on conflict do nothing;
-  insert into public.settings select key,value from jsonb_each(coalesce(d->'settings','{}')) where key in('public','private') on conflict(key) do update set value=excluded.value;
+  insert into public.settings select key,value from jsonb_each(coalesce(d->'settings','{}')) where key in('public','private','chat') on conflict(key) do update set value=excluded.value;
   for o in select * from jsonb_array_elements(coalesce(d->'orders','[]')) loop
     insert into public.orders(id,code,created_at,channel,status,customer_name,phone,address,note,admin_note,subtotal,discount,ship_fee,promo_code,pay_method,paid,carrier,tracking,expires_at,held)
       select r.id,r.code,r.created_at,r.channel,r.status,r.customer_name,r.phone,r.address,r.note,r.admin_note,r.subtotal,r.discount,r.ship_fee,r.promo_code,r.pay_method,r.paid,r.carrier,r.tracking,r.expires_at,r.held from jsonb_populate_record(null::public.orders,o) r on conflict do nothing returning id into oid;
@@ -176,7 +176,11 @@ create function restore_data(d jsonb) returns int language plpgsql security defi
 -- Tin nhắn giữa khách và shop. Khách giữ một mã bí mật (token) trong trình duyệt, chỉ đọc được đúng cuộc chat của mã đó.
 create table chats(id uuid primary key default gen_random_uuid(), token uuid not null unique default gen_random_uuid(), name text not null, phone text not null default '', created_at timestamptz not null default now(), updated_at timestamptz not null default clock_timestamp(), last_who text not null default 'khach', last_body text not null default '', unread int not null default 0);
 create index chats_updated on chats(updated_at desc); create index chats_created on chats(created_at);
-create table chat_msgs(id bigint generated always as identity primary key, chat_id uuid not null references chats on delete cascade, who text not null check(who in('khach','shop')), body text not null check(length(body) between 1 and 1000), at timestamptz not null default clock_timestamp());
+create table chat_msgs(id bigint generated always as identity primary key, chat_id uuid not null references chats on delete cascade, who text not null check(who in('khach','shop')), body text not null default '', at timestamptz not null default clock_timestamp(), img uuid, iw int, ih int, auto text not null default '', constraint chat_msgs_noi_dung check(length(body)<=1000 and (body<>'' or img is not null)));
+-- Ảnh trong tin nhắn đã thu nhỏ còn tối đa 160 KB. Không ai đọc thẳng được bảng này, chỉ lấy từng ảnh qua hàm chat_img.
+create table chat_imgs(id uuid primary key default gen_random_uuid(), chat_id uuid not null references chats on delete cascade, data bytea not null, mime text not null, bytes int not null, who text not null, at timestamptz not null default now());
+create index chat_imgs_chat on chat_imgs(chat_id,at); create index chat_imgs_at on chat_imgs(at); alter table chat_imgs alter column data set storage external;
+alter table chat_imgs enable row level security; revoke all on chat_imgs from anon,authenticated;
 create index chat_msgs_chat on chat_msgs(chat_id,id); create index chat_msgs_at on chat_msgs(at);
 do $$ declare t text; begin foreach t in array array['chats','chat_msgs'] loop
   execute format('alter table public.%I enable row level security',t); execute format('revoke all on public.%I from anon,authenticated',t);
@@ -184,10 +188,43 @@ do $$ declare t text; begin foreach t in array array['chats','chat_msgs'] loop
   execute format('create policy quan_tri on public.%I for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()))',t); end loop; end $$;
 
 create function chat_poll(t uuid,since bigint) returns jsonb language sql stable security definer set search_path='' as $$
-  select jsonb_build_object('name',c.name,'msgs',(select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'who',m.who,'body',m.body,'at',m.at) order by m.id),'[]') from (select * from public.chat_msgs where chat_id=c.id and id>coalesce(since,0) order by id desc limit 200) m)) from public.chats c where c.token=t $$;
+  select jsonb_build_object('name',c.name,'msgs',(select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'who',m.who,'body',m.body,'at',m.at,'img',m.img,'iw',m.iw,'ih',m.ih,'auto',m.auto<>'') order by m.id),'[]') from (select * from public.chat_msgs where chat_id=c.id and id>coalesce(since,0) order by id desc limit 200) m)) from public.chats c where c.token=t $$;
+-- Một ảnh: khách cần đúng mã của cuộc chat có ảnh đó, shop thì cần đăng nhập quản trị.
+create function chat_img(t uuid,i uuid) returns jsonb language sql stable security definer set search_path='' as $$
+  select jsonb_build_object('mime',g.mime,'d',translate(encode(g.data,'base64'),E'\n','')) from public.chat_imgs g join public.chats c on c.id=g.chat_id where g.id=i and (c.token=t or public.is_admin()) $$;
+create function chat_luu_anh(cid uuid,w text,im jsonb) returns uuid language plpgsql security definer set search_path='' as $$ declare d bytea; m text; i uuid; begin
+  if length(coalesce(im->>'d',''))>220000 then raise exception 'Ảnh này quá nặng, bạn chọn ảnh khác giúp nhé.'; end if;
+  begin d:=decode(coalesce(im->>'d',''),'base64'); exception when others then d:=''; end;
+  m:=case when encode(substr(d,1,3),'hex')='ffd8ff' then 'image/jpeg' when encode(substr(d,1,4),'hex')='52494646' and encode(substr(d,9,4),'hex')='57454250' then 'image/webp' end;
+  if m is null or length(d)>160000 then raise exception 'Không nhận được ảnh này, bạn chọn ảnh khác giúp nhé.'; end if;
+  if w='khach' and ((select count(*) from public.chat_imgs where chat_id=cid and who='khach' and at>now()-interval '1 hour')>=10 or (select count(*) from public.chat_imgs where who='khach' and at>now()-interval '1 day')>=300) then raise exception 'Bạn gửi hơi nhiều ảnh, chờ một lúc rồi gửi tiếp nhé.'; end if;
+  if (select coalesce(sum(bytes),0) from public.chat_imgs)>200000000 then raise exception '%',case when w='khach' then 'Shop tạm chưa nhận thêm ảnh, bạn nhắn bằng chữ giúp nhé.' else 'Kho ảnh tin nhắn đã đầy. Bạn xóa bớt ảnh cũ trong phần Trả lời tự động và ảnh.' end; end if;
+  insert into public.chat_imgs(chat_id,data,mime,bytes,who) values(cid,d,m,length(d),w) returning id into i; return i; end $$;
+-- Bỏ dấu, viết thường, chừa lại chữ và số để so từ khóa.
+create function bo_dau(x text) returns text language sql immutable set search_path='' as $$
+  select ' '||trim(regexp_replace(replace(lower(regexp_replace(normalize(coalesce(x,''),NFD),'[\u0300-\u036f]','','g')),'đ','d'),'[^a-z0-9]+',' ','g'))||' ' $$;
+-- Trả lời tự động theo settings 'chat'. Cài đặt sai thì bỏ qua, không làm hỏng tin của khách.
+create function chat_tu_dong(c public.chats,b text,dau boolean) returns void language plpgsql security definer set search_path='' as $$ declare s jsonb; pub jsonb; l jsonb; k text; x text:=public.bo_dau(b); g time:=(now() at time zone 'Asia/Ho_Chi_Minh')::time; m1 time; m2 time; nghi boolean:=false; ra text[]:='{}'; loai text[]:='{}'; phi text; i int; begin
+  select value into s from public.settings where key='chat'; if coalesce((s->>'bat')::boolean,false)=false then return; end if;
+  select value into pub from public.settings where key='public';
+  if coalesce(s->>'mo','')<>'' and coalesce(s->>'dong','')<>'' and trim(coalesce(s->>'ngoai',''))<>'' then m1:=(s->>'mo')::time; m2:=(s->>'dong')::time;
+    nghi:=case when m1<m2 then g<m1 or g>=m2 when m1>m2 then g<m1 and g>=m2 else false end; end if;
+  if nghi then if not exists(select 1 from public.chat_msgs where chat_id=c.id and auto='ngoai' and at>now()-interval '6 hours') then ra:=ra||(s->>'ngoai'); loai:=loai||'ngoai'::text; end if;
+  elsif dau and trim(coalesce(s->>'chao',''))<>'' then ra:=ra||(s->>'chao'); loai:=loai||'chao'::text; end if;
+  if trim(x)<>'' then <<tim>> for l in select * from jsonb_array_elements(coalesce(s->'luat','[]')) loop
+    for k in select public.bo_dau(u) from unnest(string_to_array(l->>'tu',',')) u loop
+      if trim(k)<>'' and trim(coalesce(l->>'tl',''))<>'' and position(k in x)>0 then
+        if not exists(select 1 from public.chat_msgs where chat_id=c.id and auto='k'||left(md5(l->>'tl'),8) and at>now()-interval '10 minutes') then ra:=ra||(l->>'tl'); loai:=loai||('k'||left(md5(l->>'tl'),8)); end if;
+        exit tim; end if; end loop; end loop; end if;
+  select string_agg(case when nx is null then 'từ '||f||' phần' else f||' đến '||(nx-1)||' phần' end||' '||replace(to_char(fee,'FM999,999,990'),',','.')||'đ',', ' order by f) into phi
+    from (select f,fee,lead(f) over(order by f) nx from (select 1 f,(pub->>'ship_fee')::int fee union all select (t->>'from')::int,(t->>'fee')::int from jsonb_array_elements(coalesce(pub->'ship_tiers','[]')) t) a where fee is not null) z;
+  for i in 1..coalesce(array_length(ra,1),0) loop
+    insert into public.chat_msgs(chat_id,who,body,auto) values(c.id,'shop',left(trim(replace(replace(ra[i],'{ten}',c.name),'{phi_giao}',coalesce(phi,'shop báo sau'))),1000),loai[i]); end loop;
+  exception when others then null; end $$;
 -- Chưa có mã thì mở cuộc chat mới. Mã không còn (shop đã xóa) thì trả về null.
-create function chat_send(t uuid,nm text,ph text,b text,since bigint) returns jsonb language plpgsql security definer set search_path='' as $$ declare c public.chats; p text:=''; begin
-  b:=trim(coalesce(b,'')); if b='' then raise exception 'Bạn chưa nhập tin nhắn.'; end if; if length(b)>1000 then raise exception 'Tin nhắn dài quá 1000 ký tự, bạn tách ra giúp nhé.'; end if;
+create function chat_send(t uuid,nm text,ph text,b text,since bigint,im jsonb default null) returns jsonb language plpgsql security definer set search_path='' as $$ declare c public.chats; p text:=''; g uuid; begin
+  if jsonb_typeof(im)='null' then im:=null; end if;
+  b:=trim(coalesce(b,'')); if b='' and im is null then raise exception 'Bạn chưa nhập tin nhắn.'; end if; if length(b)>1000 then raise exception 'Tin nhắn dài quá 1000 ký tự, bạn tách ra giúp nhé.'; end if;
   if (select count(*) from public.chat_msgs where who='khach' and at>now()-interval '10 minutes')>=300 or (select count(*) from public.chat_msgs where who='khach' and at>now()-interval '1 day')>=3000 then raise exception 'Shop đang nhận nhiều tin nhắn, bạn thử lại sau ít phút.'; end if;
   if t is null then
     if length(trim(coalesce(nm,''))) not between 1 and 80 then raise exception 'Bạn chưa nhập tên.'; end if;
@@ -197,14 +234,22 @@ create function chat_send(t uuid,nm text,ph text,b text,since bigint) returns js
   else select * into c from public.chats where token=t for update; if not found then return null; end if;
     if (select count(*) from public.chat_msgs where chat_id=c.id and who='khach' and at>now()-interval '5 minutes')>=20 then raise exception 'Bạn nhắn hơi nhanh, chờ vài phút rồi gửi tiếp nhé.'; end if;
   end if;
-  insert into public.chat_msgs(chat_id,who,body) values(c.id,'khach',b);
-  update public.chats set updated_at=clock_timestamp(),last_who='khach',last_body=left(b,120),unread=unread+1 where id=c.id;
+  if im is not null then g:=public.chat_luu_anh(c.id,'khach',im); end if;
+  insert into public.chat_msgs(chat_id,who,body,img,iw,ih) values(c.id,'khach',b,g,case when g is not null then least(4000,greatest(1,(im->>'w')::int)) end,case when g is not null then least(4000,greatest(1,(im->>'h')::int)) end);
+  perform public.chat_tu_dong(c,b,t is null);
+  update public.chats set updated_at=clock_timestamp(),last_who='khach',last_body=coalesce(nullif(left(b,120),''),'Đã gửi ảnh'),unread=unread+1 where id=c.id;
   return public.chat_poll(c.token,since)||jsonb_build_object('token',c.token); end $$;
-create function chat_reply(cid uuid,b text) returns void language plpgsql security definer set search_path='' as $$ begin perform public.need_admin();
-  b:=trim(coalesce(b,'')); if length(b) not between 1 and 1000 then raise exception 'Tin nhắn cần từ 1 đến 1000 ký tự.'; end if;
+create function chat_reply(cid uuid,b text,im jsonb default null) returns void language plpgsql security definer set search_path='' as $$ declare g uuid; begin perform public.need_admin();
+  if jsonb_typeof(im)='null' then im:=null; end if;
+  b:=trim(coalesce(b,'')); if length(b)>1000 or b='' and im is null then raise exception 'Tin nhắn cần từ 1 đến 1000 ký tự.'; end if;
   perform 1 from public.chats where id=cid for update; if not found then raise exception 'Cuộc chat này đã bị xóa.'; end if;
-  insert into public.chat_msgs(chat_id,who,body) values(cid,'shop',b);
-  update public.chats set updated_at=clock_timestamp(),last_who='shop',last_body=left(b,120) where id=cid; end $$;
+  if im is not null then g:=public.chat_luu_anh(cid,'shop',im); end if;
+  insert into public.chat_msgs(chat_id,who,body,img,iw,ih) values(cid,'shop',b,g,case when g is not null then least(4000,greatest(1,(im->>'w')::int)) end,case when g is not null then least(4000,greatest(1,(im->>'h')::int)) end);
+  update public.chats set updated_at=clock_timestamp(),last_who='shop',last_body=coalesce(nullif(left(b,120),''),'Đã gửi ảnh') where id=cid; end $$;
+-- Dung lượng ảnh đang dùng. Có xoa thì xóa ảnh cũ hơn số ngày đó trước, tin nhắn chữ vẫn giữ.
+create function chat_kho_anh(xoa int default null) returns jsonb language plpgsql security definer set search_path='' as $$ begin perform public.need_admin();
+  if xoa is not null then delete from public.chat_imgs where at<now()-make_interval(days=>greatest(1,xoa)); end if;
+  return (select jsonb_build_object('n',count(*),'bytes',coalesce(sum(bytes),0),'cu',count(*) filter(where at<now()-interval '90 days')) from public.chat_imgs); end $$;
 -- Chỉ đánh dấu đã đọc tới tin shop đang thấy, tin khách gửi sau đó vẫn tính là chưa đọc.
 create function chat_read(cid uuid,upto bigint) returns void language plpgsql security definer set search_path='' as $$ begin perform public.need_admin();
   perform 1 from public.chats where id=cid for update;
@@ -212,8 +257,8 @@ create function chat_read(cid uuid,upto bigint) returns void language plpgsql se
 
 -- Hàm nội bộ không cho gọi từ ngoài.
 revoke execute on all functions in schema public from public,anon,authenticated;
-grant execute on function shop_data(),check_code(text,int),place_order(jsonb),track_order(text,text),claim_paid(text,text),chat_poll(uuid,bigint),chat_send(uuid,text,text,text,bigint),is_admin() to anon,authenticated;
-grant execute on function adjust_stock(text,int,text),create_order(jsonb),set_status(uuid,text,text),delete_order(uuid),admin_sync(timestamptz),restore_data(jsonb),chat_reply(uuid,text),chat_read(uuid,bigint),need_admin() to authenticated;
+grant execute on function shop_data(),check_code(text,int),place_order(jsonb),track_order(text,text),claim_paid(text,text),chat_poll(uuid,bigint),chat_send(uuid,text,text,text,bigint,jsonb),chat_img(uuid,uuid),is_admin() to anon,authenticated;
+grant execute on function adjust_stock(text,int,text),create_order(jsonb),set_status(uuid,text,text),delete_order(uuid),admin_sync(timestamptz),restore_data(jsonb),chat_reply(uuid,text,jsonb),chat_read(uuid,bigint),chat_kho_anh(int),need_admin() to authenticated;
 
 -- Người quản trị
 insert into admins select id from auth.users;
