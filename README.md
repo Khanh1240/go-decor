@@ -30,6 +30,7 @@
 | `supabase/cap-nhat-6.sql` | Siết bảo mật: giới hạn số lần theo từng mạng, chặn sửa tên mẫu để được giá thấp. Chạy sau `cap-nhat-5.sql` |
 | `supabase/cap-nhat-7.sql` | Mã 2 bước, khóa và ghi nhật ký việc đổi tài khoản nhận tiền. Chạy sau `cap-nhat-6.sql` |
 | `supabase/cap-nhat-8.sql` | Chặn đường vòng gỡ mã 2 bước hoặc thêm máy lạ rồi đổi số tài khoản. Chạy sau `cap-nhat-7.sql` |
+| `supabase/cap-nhat-9.sql` | Nhập, xuất kho cho từng SKU. Chạy sau `cap-nhat-8.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -83,7 +84,7 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 
 ## SKU
 - Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: tải ảnh, chọn dáng, kéo 4 chấm vào mép miếng lót, xem trước rồi lưu.
-- SKU để trống giá thì lấy giá chung của sản phẩm. Để trống tồn kho thì trừ vào kho chung.
+- SKU để trống giá thì lấy giá chung của sản phẩm. SKU chưa có tồn kho riêng thì trừ vào kho chung.
 - Mẫu xoay 3D ở đầu trang chọn trong Cài đặt, mục Mẫu đại diện đầu trang. Đổi tên SKU thì chọn lại ở đó.
 - Hình có sẵn nằm trong `data.js`. SKU trùng tên với hình có sẵn thì web dùng SKU.
 - Dáng khác (lục giác, cắt theo hình) chưa có khối 3D, khách xem ảnh phẳng.
@@ -98,6 +99,7 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - File sao lưu có phần cài đặt trả lời tự động, không có tin nhắn và ảnh.
 
 ## Lưu ý khi vận hành
-- Tồn kho để trống nghĩa là không theo dõi, web vẫn cho đặt.
+- Số tồn chỉ đổi ở nút Nhập, xuất, lần nào cũng ghi vào Lịch sử kho. Chỉ lúc thêm sản phẩm hay SKU mới được nhập số ban đầu.
+- Sản phẩm chưa đếm kho thì web vẫn cho đặt. Nhập số lần đầu là bắt đầu đếm, muốn thôi thì chọn Ngừng đếm kho.
 - Doanh thu trong báo cáo chỉ tính đơn đã giao.
 - Tồn kho trên web tách riêng với Shopee. Đơn Shopee nhập tay bằng nút Tạo đơn nếu muốn gộp báo cáo.
