@@ -117,6 +117,16 @@ Giữ nguyên hàng và hộp|Keep the item and packaging
 Chờ shop xem xong rồi hai bên thống nhất cách đổi trả.|Wait until the shop has checked, then agree on the exchange or return together.
 Thông tin của bạn|Your information
 Shop giữ gì|What the shop keeps
+Tên, số điện thoại, địa chỉ và lời nhắn bạn điền khi đặt, dùng để giao đơn đó. Tin nhắn và ảnh bạn gửi trong khung chat, dùng để trả lời bạn.|The name, phone number, address and note you enter when ordering, used to deliver that order. Messages and photos you send in the chat, used to answer you.
+Đưa cho ai|Who receives it
+Đơn vị giao hàng nhận tên, số điện thoại và địa chỉ để giao đơn. Dữ liệu lưu trên máy chủ thuê của Supabase. Shop không bán và không đưa cho bên quảng cáo.|The delivery company receives your name, phone number and address to deliver the order. Data is stored on servers rented from Supabase. The shop does not sell it or give it to advertisers.
+Muốn xem, sửa hoặc xóa|To see, correct or delete it
+kèm mã đơn và số điện thoại đã đặt.|with your order code and the phone number you used.
+Theo dõi, quảng cáo|Tracking and ads
+Web không gắn công cụ đo lượt xem, không gắn mã quảng cáo.|This website has no visitor analytics and no advertising code.
+Tôi đồng ý cho shop dùng thông tin trên để giao đơn.|I agree that the shop may use the details above to deliver this order.
+Bạn đánh dấu vào ô này thì shop mới giao được đơn.|Please tick this box so the shop can deliver your order.
+Shop chỉ dùng tên và số này để trả lời bạn.|The shop uses this name and number only to answer you.
 Tên, số điện thoại, địa chỉ và lời nhắn bạn điền khi đặt, dùng để giao đơn đó.|The name, phone number, address and note you enter when ordering, used to deliver that order.
 Máy bạn giữ gì|What your device keeps
 Các mẫu đang chọn, mã đơn gần nhất kèm số điện thoại và cuộc chat. Xóa dữ liệu trình duyệt là mất.|Your current picks, your latest order code with its phone number, and the chat. Clearing browser data removes them.

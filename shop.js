@@ -225,14 +225,15 @@ $('cach').innerHTML='Mua trên Shopee thì bấm vào từng sản phẩm. Cần
 $('way').innerHTML=[['shopee','Mua trên Shopee','Xem cả gian hàng'],['zalo','Zalo','Nhắn shop'],['instagram','Instagram','Nhắn shop'],['threads','Threads','Nhắn shop']].map(([k,t,s])=>web(S.links[k])?`<a class="${k==='shopee'?'main':''}" href="${esc(S.links[k])}">${t}<small>${s}</small></a>`:'').join('');
 
 if(orderable){
-  const E={name:'f-name',phone:'f-phone',tinh:'f-tinh',phuong:'f-phuong',addr:'f-addr',code:'f-code'},loi=(k,t)=>{$('e-'+k).textContent=t;$(E[k]).setAttribute('aria-invalid',!!t);if(t&&k==='code')$('f-code').closest('details').open=true};
+  const E={name:'f-name',phone:'f-phone',tinh:'f-tinh',phuong:'f-phuong',addr:'f-addr',code:'f-code',dy:'f-dy'},loi=(k,t)=>{$('e-'+k).textContent=t;$(E[k]).setAttribute('aria-invalid',!!t);if(t&&k==='code')$('f-code').closest('details').open=true};
   const dc=DC.gan($('f-dc'),'f',k=>{loi(k,KT[k]());if(k==='tinh')loi('phuong','');else if(dc.phuong&&!$('f-addr').value)$('f-addr').focus();try{sessionStorage.setItem(DCK,JSON.stringify([dc.tinh,dc.phuong]))}catch(e){}}),DCK='godecor-dc'; // đổi tiếng Việt, English thì trang tải lại, giữ tỉnh và phường đã chọn
   try{dc.dat(...JSON.parse(sessionStorage.getItem(DCK)||'[]'))}catch(e){}
   const KT={name:()=>$('f-name').value.trim()?'':'Bạn điền tên người nhận nhé.',
     phone:()=>{const p=GD.phone($('f-phone').value);return !$('f-phone').value.trim()?'Bạn điền số điện thoại để shop và người giao gọi được.':!p||/^0(\d)\1{8}$/.test(p)?'Số điện thoại cần đủ 10 số, ví dụ 0901234567.':''},
     tinh:()=>dc.tinh?'':$('f-tinh').value.trim()?'Bạn chọn một tên trong danh sách tỉnh thành nhé.':'Bạn chọn tỉnh thành nhé.',
     phuong:()=>dc.phuong||!dc.tinh?'':$('f-phuong').value.trim()?'Bạn chọn một tên trong danh sách phường, xã nhé.':'Bạn chọn phường, xã nhé.',
-    addr:()=>{const a=$('f-addr').value.trim();return !a?'Bạn điền số nhà, tên đường nhé.':a.length<3?'Địa chỉ còn thiếu, bạn ghi rõ số nhà, tên đường.':''}};
+    addr:()=>{const a=$('f-addr').value.trim();return !a?'Bạn điền số nhà, tên đường nhé.':a.length<3?'Địa chỉ còn thiếu, bạn ghi rõ số nhà, tên đường.':''},
+    dy:()=>$('f-dy').checked?'':'Bạn đánh dấu vào ô này thì shop mới giao được đơn.'};
   for(const k in KT){const i=$(E[k]);i.oninput=()=>{if($('e-'+k).textContent)loi(k,KT[k]())};i.onblur=()=>{if(i.value.trim())loi(k,KT[k]())}}
   $('f-code').oninput=()=>loi('code','');
   const apma=async()=>{const c=$('f-code').value.trim();cut=0;ma='';loi('code','');if(c)try{cut=await GD.checkCode(c,sub());ma=c.toUpperCase();$('ferr').textContent=''}catch(e){loi('code',e.message)}list();return !$('e-code').textContent};

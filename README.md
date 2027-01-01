@@ -10,6 +10,8 @@
 | `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật |
 | `sku.js` | Kéo khung và nắn ảnh chụp thành mặt miếng lót khi thêm SKU ở trang quản trị |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
+| `dau.js` | Chạy đầu tiên ở trang bán hàng: chọn tiếng Việt hay tiếng Anh, mở đúng trang theo link. Số `?v=` của `en.js` nằm ở đây |
+| `khung.js` | Không cho trang khác nhúng trang quản trị vào khung |
 | `chat.js` | Khung chat của khách trên trang bán hàng |
 | `tin.js`, `tin.css` | Icon, ảnh và ô nhập tin nhắn, dùng chung cho khách và trang quản trị |
 | `store.js` | Lớp dữ liệu chung của hai trang |
@@ -22,6 +24,7 @@
 | `supabase/cap-nhat-3.sql` | Đơn ghi hình khách chọn, báo khi giá đổi, chặn đơn trùng, chạy sau `cap-nhat-2.sql` |
 | `supabase/cap-nhat-4.sql` | Thêm bảng SKU, mỗi SKU có hình, giá và tồn kho riêng, chạy sau `cap-nhat-3.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 | `supabase/cap-nhat-5.sql` | Thêm ngày giao cho đơn, chạy sau `cap-nhat-4.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
+| `supabase/cap-nhat-6.sql` | Siết bảo mật: giới hạn số lần theo từng mạng, chặn sửa tên mẫu để được giá thấp. Chạy sau `cap-nhat-5.sql` |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -55,6 +58,13 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Chọn ngày giao khi tạo đơn, hoặc mở đơn có sẵn để thêm, đổi. Đơn khách đặt trên web cũng thêm được.
 - Mục Lịch giao xếp đơn chưa giao xong thành đã trễ, hôm nay, sắp tới. Số trên menu là số đơn trễ cộng đơn phải giao hôm nay.
 - Đơn rời khỏi Lịch giao khi chuyển sang Đã giao, Đã đóng hoặc Hoàn hàng.
+
+## Bảo mật
+- Khách không đọc thẳng được bảng nào, chỉ gọi được 9 hàm ghi ở cuối `schema.sql`. Thêm bảng hay hàm mới thì mặc định bị đóng, muốn mở phải ghi `grant` riêng.
+- Hai trang chỉ chạy mã nằm trong kho này và chỉ nối tới Supabase của shop (dòng `Content-Security-Policy` ở đầu `index.html`, `admin.html`). Không viết `<script>` có nội dung bên trong, không dùng `onclick="..."`, trình duyệt sẽ chặn. Đổi project Supabase thì sửa địa chỉ ở `config.js` và cả hai dòng đó.
+- Giới hạn cho một mạng: 10 đơn trong 30 phút, 15 lần sai mã giảm giá trong 1 giờ, 30 lần tra sai đơn trong 1 giờ, 5 cuộc chat mới trong 10 phút, 20 ảnh trong 1 giờ. Sửa số trong `place_order`, `check_code`, `track_order`, `claim_paid`, `chat_send`.
+- Đơn có tên mẫu không khớp mẫu nào trên web thì trang quản trị hiện dòng chữ đỏ. Xem lại giá trước khi gói.
+- Tài khoản GitHub và Supabase phải bật xác minh 2 bước. Ai vào được GitHub thì đổi được số tài khoản trên mã QR.
 
 ## Giữ trong gói miễn phí
 - Gói Free của Supabase: 500 MB dữ liệu, 1 GB ảnh, 5 GB băng thông mỗi tháng, tự tạm dừng nếu cả tuần ít người dùng. Bị tạm dừng thì vào trang Supabase bấm khôi phục.
