@@ -394,6 +394,20 @@ Sửa|Edit
 Tên người nhận|Recipient's name
 Số điện thoại|Phone number
 Địa chỉ giao|Delivery address
+Tỉnh, thành phố|Province or city
+Phường, xã|Ward or commune
+Địa chỉ chi tiết|Street address
+Gõ hoặc chọn tỉnh thành|Type or choose a province or city
+Gõ hoặc chọn phường, xã|Type or choose a ward or commune
+Chọn tỉnh thành trước|Choose a province or city first
+Số nhà, tên đường, tòa nhà hoặc thôn, ấp|House number, street, building or hamlet
+Không có tên này trong danh sách mới.|This name is not in the current official list.
+Bạn chọn tỉnh thành nhé.|Please choose a province or city.
+Bạn chọn một tên trong danh sách tỉnh thành nhé.|Please choose a province or city from the list.
+Bạn chọn phường, xã nhé.|Please choose a ward or commune.
+Bạn chọn một tên trong danh sách phường, xã nhé.|Please choose a ward or commune from the list.
+Bạn điền số nhà, tên đường nhé.|Please enter the house number and street.
+Địa chỉ còn thiếu, bạn ghi rõ số nhà, tên đường.|The address is incomplete. Please include the house number and street.
 Số nhà, đường, phường, tỉnh thành|House number, street, ward, city or province
 Lời nhắn cho shop, không bắt buộc|Note to the shop, optional
 Ví dụ: gọi trước khi giao|For example: call before delivery
@@ -611,7 +625,7 @@ const phi=s=>tien(s).replace(/Mỗi đơn/i,'Per order').replace(/(\d+) đến (
 const mon=s=>s.replace(/(.+?)(?: \((.+?)\))? x (\d+)(, |$)/g,(_,a,b,n,c)=>d(a)+(b?' ('+d(b)+')':'')+' x '+n+c);
 const cap=s=>{if(D.has(s))return D.get(s);const i=s.lastIndexOf(', ');return i<0?d(s):d(s.slice(0,i))+', '+d(s.slice(i+2))};
 const giam=s=>s.split(' · ').map(x=>x.replace(/^(.+): giảm (\d+)%(?: (.+))?$/,(_,a,n,b)=>`${d(a)}: ${n}% off`+(b?' '+(nho.get(b)||b):''))).join(' · '),nho=new Map([...D].map(([a,b])=>[a.toLowerCase(),b.toLowerCase()]));
-const R=[[/^(\d+) hình còn hàng, thuộc (\d+) mẫu\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
+const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) hình còn hàng, thuộc (\d+) mẫu\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
 [/^.+: giảm \d+%.*$/,s=>giam(s)],
 [/^Từ ([\d.]+đ)$/,(_,a)=>'From '+tien(a)],[/^Giao từ ([\d.]+đ)$/,(_,a)=>'Delivery from '+tien(a)],[/^Giao ([\d.]+đ)$/,(_,a)=>'Delivery '+tien(a)],
 [/^(\d+) mẫu$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],

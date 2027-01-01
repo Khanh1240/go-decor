@@ -9,7 +9,7 @@
 // Tiếng Anh: ?lang=en hoặc nút ở đầu trang, máy khách nhớ lựa chọn. Nội dung dịch nằm trong en.js
 (()=>{const h=document.documentElement,K='godecor-lang',F=['f-name','f-phone','f-addr','f-note'],$=i=>document.getElementById(i);let l=new URLSearchParams(location.search).get('lang');
 try{if(l==='en'||l==='vi')localStorage.setItem(K,l);else l=localStorage.getItem(K)}catch(e){}
-if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=5';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
+if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=6';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
 addEventListener('DOMContentLoaded',()=>{const b=$('tieng'),en=l==='en';b.textContent=en?'Tiếng Việt':'English';b.lang=en?'vi':'en';
 try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');sessionStorage.removeItem(K);for(const i in o)$(i).value=o[i]}catch(e){}
 b.onclick=()=>{const u=new URL(location);try{localStorage.setItem(K,en?'vi':'en');sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))));u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',en?'vi':'en')}u.href===location.href?location.reload():location.href=u}})})();
@@ -277,7 +277,7 @@ main [tabindex="-1"]:focus{outline:0}.muc{padding-top:0}.ml{display:grid;grid-te
 .qty{display:flex;align-items:center}.qty button{width:44px;height:44px;border:0;border-radius:50%;background:var(--blush);font:700 20px/1 sans-serif;color:var(--ink);cursor:pointer}.qty span{min-width:30px;text-align:center;font-weight:700}
 .way{display:grid;gap:10px}.way>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:10px 22px;border-radius:16px;background:#fff;text-decoration:none;font-weight:700}.way .main{background:var(--ink);color:#fff}.way small{font-weight:400;font-size:14px;text-align:right}
 .off{background:var(--blush);border-radius:12px;padding:14px 16px;font-weight:500}.gb .off{margin-top:14px}
-.frm{display:grid;gap:14px;}.frm[hidden]{display:none}.frm label,.trk label{display:grid;gap:5px;font-weight:500}
+.frm,.f-dc{display:grid;gap:14px}.frm[hidden]{display:none}.frm label,.trk label{display:grid;gap:5px;font-weight:500}
 .frm input,.frm textarea,.trk input{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:16px "Be Vietnam Pro",sans-serif}.frm input:focus,.frm textarea:focus,.trk input:focus{border-color:var(--strong);outline:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:18px}.qr{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;text-align:center}.qr svg{display:block;width:100%;height:auto}.pb dl{margin:14px 0 18px}.pb dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:5px 0;align-items:center}.pb dd{margin:0;font-weight:700;overflow-wrap:anywhere}.cd2{color:var(--strong);font-variant-numeric:tabular-nums}.cp{min-height:36px;padding:4px 12px;margin-left:6px;border:0;border-radius:99px;background:var(--blush);color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}@media(max-width:620px){.pb{grid-template-columns:minmax(0,1fr)}.qr{max-width:300px;width:100%;margin:auto}}
 .cd{display:flex;gap:8px}.cd .btn{flex:none}.br{display:grid;gap:4px}.br div{display:flex;justify-content:space-between;gap:12px}.br .tt{font-weight:700;font-size:19px;padding-top:6px}
@@ -379,7 +379,8 @@ footer{padding-bottom:96px}
 <form class="frm" id="frm" hidden novalidate><div class="tt2"><p id="tt2"></p><button type="button" class="cp" id="sua">Sửa</button></div>
 <label>Tên người nhận<input id="f-name" autocomplete="name" maxlength="80" aria-describedby="e-name"><span class="e" id="e-name"></span></label>
 <label>Số điện thoại<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="e-phone"><span class="e" id="e-phone"></span></label>
-<label>Địa chỉ giao<textarea id="f-addr" rows="2" autocomplete="street-address" maxlength="300" placeholder="Số nhà, đường, phường, tỉnh thành" aria-describedby="e-addr"></textarea><span class="e" id="e-addr"></span></label>
+<div id="f-dc" class="f-dc"></div>
+<label>Địa chỉ chi tiết<textarea id="f-addr" rows="2" autocomplete="address-line1" maxlength="200" placeholder="Số nhà, tên đường, tòa nhà hoặc thôn, ấp" aria-describedby="e-addr"></textarea><span class="e" id="e-addr"></span></label>
 <label>Lời nhắn cho shop, không bắt buộc<textarea id="f-note" rows="2" maxlength="500" placeholder="Ví dụ: gọi trước khi giao"></textarea></label>
 <details><summary>Có mã giảm giá</summary><label><span class="cd"><input id="f-code" maxlength="30" autocapitalize="characters" autocomplete="off" aria-label="Mã giảm giá" aria-describedby="e-code"><button type="button" class="btn" id="apply">Áp dụng</button></span><span class="e" id="e-code"></span></label></details>
 <p class="nho">Shop nhận chuyển khoản trước, không thu tiền khi giao. Đơn đã đặt không hủy được, xem <a href="#chinh-sach" id="csl">chính sách mua hàng</a>. Shop chỉ dùng tên, số điện thoại và địa chỉ để giao đơn này.</p></form></div>
@@ -390,6 +391,6 @@ footer{padding-bottom:96px}
 <dialog id="dlg" aria-labelledby="dten"></dialog>
 <footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Sản phẩm</b><a href="#mau">Lót ly</a><a href="#phan-qua">Phần quà</a><a href="#thu-ban">Thử lên bàn</a><a href="#thong-tin">Thông tin sản phẩm</a></div><div><b>Hỗ trợ</b><a href="#hoi-dap">Hỏi đáp</a><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="trang.js?v=2"></script><script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=6"></script><script src="mat.js?v=4"></script><script src="shop.js?v=13" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
+<script src="trang.js?v=2"></script><script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=6"></script><script src="mat.js?v=4"></script><script src="dia-chi.js?v=1" defer></script><script src="shop.js?v=14" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
 </body>
 </html>

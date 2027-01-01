@@ -180,10 +180,14 @@ $('cach').innerHTML='Mua trên Shopee thì bấm vào từng sản phẩm. Cần
 $('way').innerHTML=[['shopee','Mua trên Shopee','Xem cả gian hàng'],['zalo','Zalo','Nhắn shop'],['instagram','Instagram','Nhắn shop'],['threads','Threads','Nhắn shop']].map(([k,t,s])=>web(S.links[k])?`<a class="${k==='shopee'?'main':''}" href="${esc(S.links[k])}">${t}<small>${s}</small></a>`:'').join('');
 
 if(orderable){
-  const E={name:'f-name',phone:'f-phone',addr:'f-addr',code:'f-code'},loi=(k,t)=>{$('e-'+k).textContent=t;$(E[k]).setAttribute('aria-invalid',!!t);if(t&&k==='code')$('f-code').closest('details').open=true};
+  const E={name:'f-name',phone:'f-phone',tinh:'f-tinh',phuong:'f-phuong',addr:'f-addr',code:'f-code'},loi=(k,t)=>{$('e-'+k).textContent=t;$(E[k]).setAttribute('aria-invalid',!!t);if(t&&k==='code')$('f-code').closest('details').open=true};
+  const dc=DC.gan($('f-dc'),'f',k=>{loi(k,KT[k]());if(k==='tinh')loi('phuong','');else if(dc.phuong&&!$('f-addr').value)$('f-addr').focus();try{sessionStorage.setItem(DCK,JSON.stringify([dc.tinh,dc.phuong]))}catch(e){}}),DCK='godecor-dc'; // đổi tiếng Việt, English thì trang tải lại, giữ tỉnh và phường đã chọn
+  try{dc.dat(...JSON.parse(sessionStorage.getItem(DCK)||'[]'))}catch(e){}
   const KT={name:()=>$('f-name').value.trim()?'':'Bạn điền tên người nhận nhé.',
     phone:()=>{const p=GD.phone($('f-phone').value);return !$('f-phone').value.trim()?'Bạn điền số điện thoại để shop và người giao gọi được.':!p||/^0(\d)\1{8}$/.test(p)?'Số điện thoại cần đủ 10 số, ví dụ 0901234567.':''},
-    addr:()=>{const a=$('f-addr').value.trim();return !a?'Bạn điền địa chỉ giao nhé.':a.length<8||a.split(/[\s,]+/).length<3?'Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường, tỉnh thành.':''}};
+    tinh:()=>dc.tinh?'':$('f-tinh').value.trim()?'Bạn chọn một tên trong danh sách tỉnh thành nhé.':'Bạn chọn tỉnh thành nhé.',
+    phuong:()=>dc.phuong||!dc.tinh?'':$('f-phuong').value.trim()?'Bạn chọn một tên trong danh sách phường, xã nhé.':'Bạn chọn phường, xã nhé.',
+    addr:()=>{const a=$('f-addr').value.trim();return !a?'Bạn điền số nhà, tên đường nhé.':a.length<3?'Địa chỉ còn thiếu, bạn ghi rõ số nhà, tên đường.':''}};
   for(const k in KT){const i=$(E[k]);i.oninput=()=>{if($('e-'+k).textContent)loi(k,KT[k]())};i.onblur=()=>{if(i.value.trim())loi(k,KT[k]())}}
   $('f-code').oninput=()=>loi('code','');
   const apma=async()=>{const c=$('f-code').value.trim();cut=0;ma='';loi('code','');if(c)try{cut=await GD.checkCode(c,sub());ma=c.toUpperCase();$('ferr').textContent=''}catch(e){loi('code',e.message)}list();return !$('e-code').textContent};
@@ -201,10 +205,10 @@ if(orderable){
       const tk=Object.keys(cart).find(k=>con(k)!=null&&dung(k)>con(k)),thieu=tk&&{name:tenK(tk),stock:con(tk)};if(thieu||$('msg').textContent){ve1(thieu?(thieu.stock?`${thieu.name} chỉ còn ${thieu.stock} cái, bạn bớt lại giúp shop.`:`${thieu.name} vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé.`):$('msg').textContent);throw 0}
       if(cut&&!await apma())throw 0;
       const tong=tinh().tong;if(tong!==truoc){list();grid();throw Error(`Giá hoặc phí giao vừa đổi, tổng mới là ${vnd(tong)}. Bạn xem lại rồi bấm đặt lần nữa nhé.`)}
-      const o={name:$('f-name').value,phone:ph,address:$('f-addr').value,note:$('f-note').value,code:ma,tong,items:Object.keys(cart).map(k=>({id:ma1(k),qty:cart[k],variant:hinh1(k)}))},j=JSON.stringify(o);
+      const o={name:$('f-name').value,phone:ph,address:DC.gop($('f-addr').value,dc.phuong,dc.tinh),note:$('f-note').value,code:ma,tong,items:Object.keys(cart).map(k=>({id:ma1(k),qty:cart[k],variant:hinh1(k)}))},j=JSON.stringify(o);
       if(j!==lanGui){lanGui=j;maGui=crypto.randomUUID?.()||''} // mạng rớt rồi bấm lại thì vẫn là đơn đó
       const r=await GD.placeOrder({...o,khoa:maGui});
-      lanGui='';cart={};cut=0;ma='';luu();$('frm').reset();Object.keys(E).forEach(k=>$(E[k]).removeAttribute('aria-invalid'));list();grid();gio.close();
+      lanGui='';cart={};cut=0;ma='';luu();$('frm').reset();dc.xoa();try{sessionStorage.removeItem(DCK)}catch(e){}Object.keys(E).forEach(k=>$(E[k]).removeAttribute('aria-invalid'));list();grid();gio.close();
       $('t-code').value=r.code;$('t-phone').value=ph;try{localStorage.setItem(LAST,JSON.stringify({c:r.code,p:ph}))}catch(e){}
       xong(true);tra(false);await look();td.scrollTop=0;
     }catch(e){if(e){const m=e.message,k=/tên/.test(m)?'name':/Số điện thoại/.test(m)?'phone':/Địa chỉ/.test(m)?'addr':'';if(/chỉ còn|ngừng bán/.test(m)){await moi().catch(()=>{});ve1(m)}else if(k){loi(k,m);$(E[k]).focus()}else $('ferr').textContent=m}}
