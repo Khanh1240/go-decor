@@ -106,7 +106,7 @@ function see(id,ten,cu){const p=by[id],H=hinh(id),co=H.length>0;let chon=ten||''
     $('danh').parentNode.hidden=ba;$('d3').hidden=!ba;$('danh').src=h?.src||p.image;$('danh').style.cssText=h?.src?'object-fit:contain;padding:6%':h&&p.image===`img/${id}.webp`?`transform:translate(${keo(h.cx/4.7)}%,${keo(h.cy/3.84)}%) scale(1.7)`:'';
     const g=h?.gia??p.gia,[g1,g2]=gias(p);$('dgia').textContent=!chon&&g1<g2?'Từ '+vnd(g1):vnd(chon?g:g1);$('dcon').textContent=h?.stock>0&&h.stock<=5?`Hình này còn ${h.stock} miếng.`:'';
     if(!cu)$('dn').textContent=n;$('dthem').textContent=het(p)?'Hết hàng':cu?'Đổi sang hình này':`Thêm vào đơn, ${vnd((chon?g:g1)*n)}`;
-    if(ba){if(!K2){K2=document.createElement('div');K2.innerHTML='<div class="xoay"></div><p class="phu" style="text-align:center;margin:0 auto;padding:0 16px 8px;font-size:14px">Kéo ngang để xoay. Cạnh và mặt sau là hình mô phỏng.</p>';M2=MAT(K2.firstChild,{doi:m=>{M2&&(M2.nay=m);if(!$('d3')?.hidden)tab(m)}})}
+    if(ba){if(!K2){K2=document.createElement('div');K2.innerHTML='<div class="xoay"></div><p class="phu" style="text-align:center;margin:0 auto;padding:0 16px 8px;font-size:14px">Kéo ngang để xoay. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật.</p>';M2=MAT(K2.firstChild,{doi:m=>{M2&&(M2.nay=m);if(!$('d3')?.hidden)tab(m)}})}
       if(!K2.isConnected||K2.parentNode!==$('d3'))$('d3').append(K2);if(M2.dang!==c.src){M2.dang=c.src;return M2.dat(c.src,c.v)}}};
   const bao=t=>{$('dbao').className='';$('dbao').textContent=t},sai=t=>{bao(t);$('dbao').className='bad'};
   if(co)$('dq').onclick=e=>{const b=e.target.closest('[data-h]');if(b){chon=b.dataset.h;n=Math.max(1,Math.min(n,con(khoa(id,chon))??99));bao('');ve()}};
@@ -120,32 +120,59 @@ for(const g of ['grid','nb'])$(g).addEventListener('click',e=>{const b=e.target.
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 
 // Phần quà ghép sẵn, giá cộng từ giá đang bán
-const QUA=[['Tết cho nhóm bạn','Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.',[['meo-tho','Mèo Good'],['meo-tho','Thỏ cài hoa'],['meo-tho','Mèo giơ tay'],['meo-tho','Thỏ giơ tay'],['li-xi']],['c-meo-good','c-tho-hoa','c-meo-manh','c-tho-manh']],['Cho người nuôi mèo','Một miếng mèo đen trắng, một miếng mèo trong quả táo, gói trong hộp buộc nơ.',[['meo-rung','Mèo đen trắng'],['tao-meo','Táo thắt nơ'],['hop-qua']]],['Cho người hảo ngọt','Một miếng bánh, một miếng cà chua, gói trong hộp buộc nơ.',[['banh-ngot','Croissant'],['to-ma-to','Chùm cà chua'],['hop-qua']]]].filter(q=>q[2].every(([i])=>by[i])).map(([t,m,k])=>{const o={};k.forEach(([i,h])=>o[i]=(o[i]||0)+1);return {t,m,k,o}});
+const QUA=[['Tết cho nhóm bạn','Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.',[['meo-tho','Mèo Good'],['meo-tho','Thỏ cài hoa'],['meo-tho','Mèo giơ tay'],['meo-tho','Thỏ giơ tay'],['li-xi']],['c-meo-good','c-tho-hoa','c-meo-manh','c-tho-manh']],['Cho người nuôi mèo','Một miếng mèo đen trắng, một miếng mèo trong quả táo, mỗi miếng một hộp buộc nơ.',[['meo-rung','Mèo đen trắng'],['tao-meo','Táo thắt nơ'],['hop-qua'],['hop-qua']]],['Cho người hảo ngọt','Một miếng bánh, một miếng cà chua, mỗi miếng một hộp buộc nơ.',[['banh-ngot','Croissant'],['to-ma-to','Chùm cà chua'],['hop-qua'],['hop-qua']]]].filter(q=>q[2].every(([i])=>by[i])).map(([t,m,k])=>{const o={};k.forEach(([i,h])=>o[i]=(o[i]||0)+1);return {t,m,k,o}});
 if(!QUA.length)$('phan-qua').hidden=true;
 $('gift').innerHTML=QUA.map(({t,m,k,o},n)=>{const off=k.some(([i,h])=>con(khoa(i,h))===0)||Object.keys(o).some(i=>by[i].stock!=null&&by[i].stock<o[i]&&!hinh(i).some(h=>h.stock!=null));return `<article><div class="gp">${k.filter(([i,h])=>h||i==='hop-qua').map(([i,h])=>h?hh(i,hinh(i).find(x=>x.ten===h)):`<img src="img/${i}.webp" alt="" loading="lazy" class="v">`).join('')}</div><div><h3>${t}</h3><p>${m}</p><ul>${Object.keys(o).map(i=>`<li><span>${esc(by[i].name)} x ${o[i]}</span><span>${vnd(by[i].gia*o[i])}</span></li>`).join('')}<li><span>Cả phần</span><span>${vnd(k.reduce((a,[i,h])=>a+giaK(khoa(i,h)),0))}</span></li></ul><button class="btn" data-q="${n}" ${off?'disabled':''}>${off?'Đang thiếu món':'Chọn cả phần'}</button></div></article>`}).join('');
-$('gift').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUA[b.dataset.q],can={},du=q.k.every(([i,h])=>{const k=khoa(i,h),g=rieng(k)?k:i;can[g]=(can[g]||0)+1;return con(k)==null||dung(k)+can[g]<=con(k)});if(du)q.k.forEach(([i,h])=>set(khoa(i,h),1));b.textContent=du?'Đã thêm':'Không đủ hàng';setTimeout(()=>b.textContent='Chọn cả phần',1400)};
+$('gift').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUA[b.dataset.q],can={},du=q.k.every(([i,h])=>{const k=khoa(i,h),g=rieng(k)?k:i;can[g]=(can[g]||0)+1;return con(k)==null||dung(k)+can[g]<=con(k)});if(du)q.k.forEach(([i,h])=>set(khoa(i,h||(hinh(i).length?GIUP:'')),1));b.textContent=du?'Đã thêm':'Không đủ hàng';setTimeout(()=>b.textContent='Chọn cả phần',1400)};
 
 // Các loại hộp quà, lấy theo SKU đang bán
 const HQ=by['hop-qua']?hinh('hop-qua'):[];if(HQ.length){$('hop').hidden=false;$('hopl').innerHTML=HQ.map(h=>{const k=khoa('hop-qua',h.ten),x=con(k)===0;return `<li><button data-hop="${esc(h.ten)}" ${x?'disabled':''}>${hh('hop-qua',h)}<b>${esc(h.ten)}</b><span>${x?'Hết hàng':vnd(giaK(k))}</span></button></li>`}).join('');$('hopl').onclick=e=>{const b=e.target.closest('[data-hop]');if(b)see('hop-qua',b.dataset.hop)}}
 
 const lo=Math.min(...gia),hi=Math.max(...gia);
-$('faq').innerHTML=[
+const FQ=[
+['Sản phẩm',[
 ['Giá ghi trên web là giá một miếng hay cả bộ?',`Giá một miếng. Hiện các mẫu từ ${vnd(lo)} đến ${vnd(hi)}.`],
 ['Mỗi mẫu có nhiều hình, chọn hình thế nào?',canTrack?'Bấm "Chọn hình" ở mẫu bạn thích rồi bấm vào hình muốn lấy. Hình nào cũng được thì để shop chọn giúp. Trong đơn vẫn đổi hình được, trước khi bấm đặt.':'Bấm vào mẫu để xem các hình, rồi nhắn shop hình bạn muốn lấy.'],
-...(canTrack?[
-...(phi?[['Phí giao hàng bao nhiêu?',muc.length>1?`Giao qua SPX, tính theo số phần trong đơn. ${mucT}. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.`:`${vnd(phi)} một đơn, giao qua SPX.`]]:[]),
+['Đá diatomite có phải đá tảo bùn không?','Phải, là một loại. Trên Shopee shop ghi là đá tảo bùn hoặc đất tảo bùn.'],
+['Hình xoay trên web có giống hàng thật không?','Mặt trước là ảnh thật của mẫu. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vị trí từng đường vân trên miếng bạn nhận sẽ khác. Vết nước là mô phỏng. Màu có thể lệch chút tùy màn hình.'],
+['Mua một miếng được không?','Được. Shop bán từng miếng, phí giao vẫn tính như bảng phí ở trang Chính sách.'],
+['Một hộp quà đựng được mấy miếng?','Một miếng. Tặng hai miếng thì bạn chọn hai hộp.'],
+['Mẫu mình thích hết hàng thì sao?','Nhắn shop hỏi đặt trước. Hàng order cọc 50%, phần còn lại trả sau khi shop gửi mã vận đơn.'],
+['Mua trên web và mua trên Shopee khác nhau chỗ nào?','Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển khoản trước cho shop, mua trên Shopee thì theo quy định của Shopee.'],
+]],
+['Đặt và trả tiền',canTrack?[
+['Có cần tạo tài khoản không?','Không. Bạn chỉ điền tên, số điện thoại và địa chỉ giao.'],
+['Chọn mẫu rồi thoát web có mất không?','Không mất, miễn là bạn mở lại bằng đúng máy và trình duyệt đó. Chọn mẫu chưa phải là giữ hàng, đặt đơn rồi shop mới giữ.'],
 ['Có được trả tiền khi nhận hàng không?','Không. Đơn đặt trên web chuyển khoản trước toàn bộ.'],
 ['Quá 30 phút chưa kịp chuyển khoản thì sao?','Đơn tự đóng, bạn đặt lại đơn mới. Nếu tiền đã chuyển rồi, bấm "Tra đơn" ở đầu trang rồi bấm "Tôi đã chuyển khoản" để shop kiểm tra.'],
-['Đặt rồi có hủy được không?','Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt. Shop không nhận hoàn trả khi bạn đổi ý sau khi đơn đã được xác nhận.']]:[]),
-...(canTrack?[['Tôi không nhớ mã đơn thì tra bằng cách nào?','Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.']]:[]),
-['Mua trên web và mua trên Shopee khác nhau chỗ nào?','Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển khoản trước cho shop, mua trên Shopee thì theo quy định của Shopee.'],
+['Đặt rồi có hủy được không?','Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt. Shop không nhận hoàn trả khi bạn đổi ý sau khi đơn đã được xác nhận.'],
+['Tôi không nhớ mã đơn thì tra bằng cách nào?','Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.']
+]:[]],
+['Giao hàng',[
+...(phi?[['Phí giao hàng bao nhiêu?',muc.length>1?`Giao qua SPX, tính theo số phần trong đơn. ${mucT}. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.`:`${vnd(phi)} một đơn, giao qua SPX.`]]:[]),
+['Muốn nhận trong ngày thì làm sao?','Shop nhận đơn nội thành TP. Hồ Chí Minh trong ngày. Bạn nhắn shop để đặt, hai bên gọi xe qua app hoặc bạn qua lấy.'],
+['Gửi thẳng cho người khác làm quà được không?','Được. Bạn điền tên, số điện thoại, địa chỉ của người nhận. Đơn đã trả trước nên người nhận không phải trả tiền.'],
+['Điền sai địa chỉ thì sửa thế nào?','Nhắn shop ngay kèm mã đơn để shop xem đơn đã gửi đi chưa.'],
+]],
+['Sau khi nhận',[
 ['Lót ly bị bẩn hoặc hút nước chậm thì làm sao?','Mài nhẹ chỗ bẩn bằng giấy nhám mịn. Hút chậm thì để ở chỗ thoáng cho khô hẳn, miếng lót sẽ hút lại như cũ.'],
-['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn cho shop để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.']
-].map(([a,b])=>`<details><summary>${a}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>${b}</p></details>`).join('');
+['Hàng tới bị vỡ hoặc lỗi thì làm gì?','Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn shop ngay khi nhận hàng để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.']
+]]].filter(x=>x[1].length);
+$('faq').innerHTML=FQ.flatMap(([n,L])=>L.map(x=>[...x,n])).map(([a,b,n])=>`<details data-n="${n}"><summary>${a}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>${b}</p></details>`).join('');
 $('faq').firstElementChild.open=true;
 if(phi)$('cs-ship').textContent=mucT;
 const bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-$('tim').oninput=e=>{const q=bo(e.target.value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.'};
+let fn='';const locHoi=$('tim').oninput=()=>{const q=bo($('tim').value).split(/\s+/).filter(Boolean);let n=0;for(const d of $('faq').children){const c=bo(d.textContent),ok=(!fn||d.dataset.n===fn)&&q.every(x=>c.includes(x));d.hidden=!ok;if(ok)n++;if(q.length)d.open=ok&&n===1}$('tim0').textContent=n?'':'Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.'};
+$('fnhom').innerHTML=['Tất cả',...FQ.map(x=>x[0])].map((n,i)=>`<button class="chip" data-fn="${i?n:''}" aria-pressed="${!i}">${n}</button>`).join('');
+$('fnhom').onclick=e=>{const b=e.target.closest('button');if(!b)return;fn=b.dataset.fn;for(const c of $('fnhom').children)c.setAttribute('aria-pressed',c===b);locHoi()};
+// Phần thông tin thêm ở các trang, số liệu lấy theo hàng đang bán
+$('sohinh').textContent=LY.reduce((a,p)=>a+hinh(p.id).filter(h=>(h.stock??p.stock)!==0).length,0)+' hình còn hàng, thuộc '+LY.filter(p=>!het(p)).length+' mẫu.';
+if(!by['in-lech']||het(by['in-lech']))$('lech').hidden=true;
+$('dgs').innerHTML=['Tròn','Vuông','Lục giác','Cắt theo hình'].map(d=>{const L=LY.filter(p=>(I[p.id]?.dang||'').startsWith(d)&&p.id!=='in-lech');return L.length?`<button data-dg="${d}"><img src="${esc((L.find(p=>!het(p))||L[0]).image)}" alt="" loading="lazy"><b>${d}</b><span>${L.length} mẫu</span></button>`:''}).join('');
+$('dgs').onclick=e=>{const b=e.target.closest('[data-dg]');if(!b)return;loai='';[...$('chips').children].forEach((c,i)=>c.setAttribute('aria-pressed',!i));$('dang').value=dang=b.dataset.dg;grid();TRANG.di('mau')};
+$('ngl').innerHTML=[['Người nuôi mèo',['meo-cung','meo-rung','tao-meo','meo-tho']],['Người nuôi chó',['little-puppy','cun-vang','cun-iu']],['Người mê đồ ngọt',['banh-ngot','donut','cherry']],['Người thích hoa văn',['gach-hoa','khuy-ao','pastel','starlight']]].map(([t,L])=>[t,L.filter(i=>by[i]&&!het(by[i]))]).filter(x=>x[1].length).map(([t,L])=>`<div><h3>${t}</h3><div class="chips">${L.map(i=>`<button class="chip" data-mo="${i}">${esc(by[i].name)}</button>`).join('')}</div></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b&&by[b.dataset.mo])see(b.dataset.mo)});
+if(phi){$('bang-phi').hidden=false;$('bphi').innerHTML=[['Một miếng lót, một hộp quà',2],['Bốn miếng lót, một set bao lì xì',5],['Mười miếng lót, một hộp quà',11],['Hai mươi miếng lót',20]].map(([t,n])=>`<tr><th scope="row">${t}</th><td>${n}</td><td>${vnd(GD.ship(S,n))}</td></tr>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;const d=b.dataset;
   if(d.add){if(hinh(d.add).length)return see(d.add);const t=set(khoa(d.add),1);if(b.closest('.tet')){const c=d.t||(d.t=b.textContent);b.textContent=t?'Không đủ hàng':'Đã thêm';setTimeout(()=>b.textContent=c,1400)}else if(t)b.textContent='Chỉ còn '+by[d.add].stock;return}
   const k=d.inc||d.dec;set(k,d.dec?-1:1);([...document.querySelectorAll(d.dec?'[data-dec]':'[data-inc]')].find(x=>(x.dataset.dec||x.dataset.inc)===k)||$('gt')).focus()});

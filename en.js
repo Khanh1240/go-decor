@@ -3,6 +3,139 @@
 // Thêm câu mới: ghi "câu tiếng Việt|câu tiếng Anh" vào D. Câu có số hoặc tên thay đổi thì ghi vào R.
 (() => {
 const D=new Map(`
+Một hộp quà đựng được mấy miếng?|How many coasters fit in a gift box?
+Một miếng. Tặng hai miếng thì bạn chọn hai hộp.|One. For two coasters, choose two boxes.
+Thông tin miếng lót|About the coasters
+Mẫu nào cũng cùng chất liệu và cỡ này, chỉ khác hình in và dáng.|Every coaster shares this material and size. Only the print and shape differ.
+Đá diatomite, nhiều nơi gọi là đá tảo bùn hoặc đất tảo bùn.|Diatomite stone, also sold as diatomaceous earth stone.
+10 × 10 cm, dày 0,9 cm.|10 × 10 cm, 0.9 cm thick.
+Công dụng|Use
+Hút nước đọng dưới đáy ly trà sữa, cà phê, nước đá để bàn không bị ướt.|Absorbs the water under milk tea, coffee and iced drinks so the table stays dry.
+Cách bán|Sold as
+Bán từng miếng. Một mẫu có nhiều hình, bạn chọn đúng hình muốn lấy, mỗi hình lấy một miếng cũng được.|Sold one by one. A coaster comes in several designs. Pick the exact ones you want, even one of each.
+Số hình đang có|Designs available
+Hàng in lệch|Misprints
+Miếng có hình in hơi lệch, màu mờ, loang hoặc dính dơ nhẹ nên bán rẻ hơn.|Pieces with a slightly off-centre, faded, smudged or lightly stained print, sold for less.
+Xem hàng in lệch|See misprints
+Chọn theo dáng|Choose by shape
+Ly của bạn có vừa không?|Will your glass fit?
+Lật ly lại, đo ngang chỗ rộng nhất của đáy rồi so với bảng.|Turn the glass over, measure across the widest part of the base, then check the table.
+Đáy ly rộng|Base width
+Đặt giữa miếng lót 10 cm|Centred on a 10 cm coaster
+6 cm|6 cm
+Dư 2 cm mỗi bên.|2 cm to spare on each side.
+7,6 cm|7.6 cm
+Dư 1,2 cm mỗi bên, giống ly ở mục Thử lên bàn.|1.2 cm to spare on each side, like the glass in Try on a desk.
+9 cm|9 cm
+Dư 0,5 cm mỗi bên, đặt lệch là đáy ly ra tới mép.|0.5 cm to spare on each side, so an off-centre glass reaches the edge.
+Trên 10 cm|Over 10 cm
+Đáy ly lòi ra ngoài, nước ở phần đó vẫn rơi xuống bàn.|The base sticks out, and water there still drips on the table.
+Cần chừa bao nhiêu chỗ?|How much space do you need?
+Một miếng|One piece
+Ô 10 × 10 cm, để cạnh laptop hoặc chuột.|A 10 × 10 cm spot next to your laptop or mouse.
+Hai miếng|Two pieces
+Xếp cạnh nhau dài 20 cm.|Side by side, 20 cm long.
+Bốn miếng|Four pieces
+Xếp thành ô vuông 20 × 20 cm, hoặc một hàng dài 40 cm cho bàn khách.|A 20 × 20 cm square, or a 40 cm row for a coffee table.
+Chồng lên nhau|Stacked
+Bốn miếng chồng lại cao 3,6 cm.|Four stacked pieces are 3.6 cm high.
+Tặng ai thì chọn mẫu nào?|Which coaster for whom?
+Gửi quà thẳng cho người nhận|Send it straight to them
+Điền tên, số điện thoại và địa chỉ của người nhận ở bước "Giao tới đâu?".|Enter the recipient's name, phone number and address at the "Where should we deliver?" step.
+Bạn chuyển khoản trước nên người nhận không phải trả gì khi lấy hàng.|You pay in advance, so the recipient pays nothing on delivery.
+Lời nhắn|Note
+Ghi ở ô "Lời nhắn cho shop", ví dụ miếng nào bỏ vào hộp nào.|Use the "Note to the shop" box, for example which coaster goes in which box.
+Theo dõi|Tracking
+Tra đơn bằng mã đơn và đúng số điện thoại đã điền, tức là số của người nhận.|Track it with the order code and the phone number you entered, which is the recipient's.
+Mỗi miếng lót, mỗi hộp, mỗi set bao lì xì tính là một phần.|Each coaster, box or set of envelopes counts as one item.
+Xem bảng phí giao|See delivery fees
+Đặt số lượng nhiều|Large orders
+Nhắn shop trước|Message the shop first
+để hỏi số hàng còn.|to ask about stock.
+Dùng mỗi ngày|Everyday use
+Đặt mặt in lên trên|Print side up
+Để trên mặt bàn phẳng, đặt ly vào giữa.|Lay it on a flat table and put the glass in the middle.
+Uống xong thì nhấc ly ra|Lift the glass when you finish
+Nước vừa ngấm cần thoáng mới bay hơi được. Ly đè cả ngày thì miếng lót lâu khô.|The absorbed water needs air to evaporate. Under a glass all day, the coaster dries slowly.
+Vài ngày phơi một lần|Air it every few days
+Dựng nghiêng ở chỗ thoáng cho khô cả hai mặt.|Lean it somewhere airy so both sides dry.
+Gặp chuyện này thì làm sao?|What to do when
+Đổ trà, cà phê lên mặt đá|Tea or coffee spills on it
+Rửa ngay bằng nước sạch. Để lâu màu ngấm vào lỗ đá, lúc đó phải mài nhẹ bằng giấy nhám mịn.|Rinse straight away with clean water. Left too long, the colour soaks in and you need to sand it lightly with fine sandpaper.
+Mài lên mặt có hình|Sanding the printed side
+Hình in nằm trên mặt đá nên mài mạnh sẽ mòn hình. Thử ở mép trước, mài ít một.|The print sits on the surface, so hard sanding wears it off. Test the edge first and go lightly.
+Miếng lót còn ẩm|It still feels damp
+Phơi khô hẳn rồi mới cất vào hộp hoặc chồng lên nhau.|Dry it fully before boxing or stacking it.
+Làm rơi|You drop it
+Đá mỏng 0,9 cm, rơi xuống nền cứng có thể mẻ hoặc vỡ. Đừng để sát mép bàn.|The stone is only 0.9 cm thick and can chip or break on a hard floor. Keep it away from the table edge.
+Dùng cho ly nóng|Using it with hot drinks
+Ly nóng ít đọng nước bên ngoài, miếng lót lúc này chủ yếu để kê ly.|Hot cups leave little water outside, so the coaster mostly just holds the cup.
+Đơn đi qua những bước nào?|What happens to your order?
+Mở "Tra đơn" lúc nào cũng thấy đơn đang ở bước nào, kèm giờ chuyển bước.|Open "Track order" any time to see the current step and when it changed.
+Shop giữ hàng cho bạn 30 phút.|The shop holds your items for 30 minutes.
+Bắt đầu khi bạn bấm "Tôi đã chuyển khoản". Đồng hồ 30 phút ngừng đếm, shop tự xem tài khoản rồi xác nhận.|Starts when you tap "I have transferred". The 30-minute timer stops and the shop checks its account by hand.
+Shop xác nhận xong thì bắt đầu chuẩn bị hàng.|Once confirmed, the shop starts preparing your items.
+Shop chuẩn bị đúng mẫu và hình bạn đã chọn.|The shop packs the exact designs you chose.
+Đơn thường đi qua SPX. Có mã vận đơn thì mã hiện ngay trong phần tra đơn.|Regular orders go by SPX. Once there is a tracking number, it appears on the tracking screen.
+Nhớ quay video lúc mở hàng, từ khi còn nguyên seal.|Remember to film the unboxing, starting with the seal intact.
+Lúc chuyển khoản hay gặp|Common payment questions
+Đang dùng điện thoại, không quét được mã|You are on a phone and can't scan
+Bấm "Lưu ảnh QR" rồi chọn ảnh đó trong app ngân hàng, hoặc sao chép từng dòng bên cạnh mã.|Tap "Save QR image" and pick it in your banking app, or copy each line next to the code.
+Lỡ đóng trang|You closed the page
+Mở lại web trên đúng máy đó, đơn đang chờ sẽ tự hiện lại.|Open the site again on the same device and the waiting order comes back.
+Chuyển sai số tiền hoặc quên nội dung|Wrong amount or missing message
+Nhắn shop kèm mã đơn và ảnh chụp giao dịch.|Message the shop with the order code and a screenshot of the transfer.
+Quá 30 phút mới chuyển|You paid after 30 minutes
+Trong vòng 24 giờ vẫn vào "Tra đơn" bấm "Tôi đã chuyển khoản" được. Sau đó thì nhắn shop.|Within 24 hours you can still open "Track order" and tap "I have transferred". After that, message the shop.
+Phí giao tính thế nào?|How delivery fees work
+Cộng số miếng lót, số hộp và số set bao lì xì trong đơn. Phí này áp dụng cho đơn giao qua SPX.|Add up the coasters, boxes and envelope sets in your order. These fees are for SPX delivery.
+Đơn gồm|Order
+Số phần|Items
+Hàng lỗi hoặc vỡ thì làm theo thứ tự này|If something arrives faulty or broken
+Giữ lại video mở hàng|Keep the unboxing video
+Video quay liền từ lúc còn nguyên seal, thấy rõ chỗ lỗi hoặc vỡ.|One continuous video from the intact seal, clearly showing the fault or break.
+Nhắn shop kèm mã đơn|Message the shop with your order code
+Nhắn ngay khi nhận hàng, gửi ảnh chỗ lỗi trong khung chat. Khung chat không nhận video nên shop sẽ chỉ bạn chỗ gửi.|Write as soon as you receive the order and send photos of the fault in the chat. The chat can't take videos, so the shop will tell you where to send it.
+Giữ nguyên hàng và hộp|Keep the item and packaging
+Chờ shop xem xong rồi hai bên thống nhất cách đổi trả.|Wait until the shop has checked, then agree on the exchange or return together.
+Thông tin của bạn|Your information
+Shop giữ gì|What the shop keeps
+Tên, số điện thoại, địa chỉ và lời nhắn bạn điền khi đặt, dùng để giao đơn đó.|The name, phone number, address and note you enter when ordering, used to deliver that order.
+Máy bạn giữ gì|What your device keeps
+Các mẫu đang chọn, mã đơn gần nhất kèm số điện thoại và cuộc chat. Xóa dữ liệu trình duyệt là mất.|Your current picks, your latest order code with its phone number, and the chat. Clearing browser data removes them.
+Ai xem được đơn|Who can see an order
+Phải có cả mã đơn và số điện thoại mới tra được. Đừng đăng mã đơn lên mạng.|Tracking needs both the order code and the phone number. Don't post your order code online.
+Lọc câu hỏi|Filter questions
+Sản phẩm|Product
+Đặt và trả tiền|Ordering and payment
+Giao hàng|Shipping
+Sau khi nhận|After delivery
+Người nuôi mèo|Cat owners
+Người nuôi chó|Dog owners
+Người mê đồ ngọt|Sweet tooths
+Người thích hoa văn|Pattern lovers
+Một miếng lót, một hộp quà|One coaster, one gift box
+Bốn miếng lót, một set bao lì xì|Four coasters, one set of envelopes
+Mười miếng lót, một hộp quà|Ten coasters, one gift box
+Hai mươi miếng lót|Twenty coasters
+Đá diatomite có phải đá tảo bùn không?|Is diatomite the same as diatomaceous earth?
+Phải, là một loại. Trên Shopee shop ghi là đá tảo bùn hoặc đất tảo bùn.|Yes, it is the same material. On Shopee the shop calls it "đá tảo bùn" or "đất tảo bùn".
+Hình xoay trên web có giống hàng thật không?|Does the 3D view match the real thing?
+Mặt trước là ảnh thật của mẫu. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vị trí từng đường vân trên miếng bạn nhận sẽ khác. Vết nước là mô phỏng. Màu có thể lệch chút tùy màn hình.|The front is a real photo. The stone grain, edge and back are modelled on photos of a real coaster, and the exact lines on yours will differ. The water mark is simulated. Colours may vary slightly by screen.
+Mua một miếng được không?|Can I buy just one?
+Được. Shop bán từng miếng, phí giao vẫn tính như bảng phí ở trang Chính sách.|Yes. Coasters are sold one by one, with the delivery fees shown on the Policy page.
+Mẫu mình thích hết hàng thì sao?|What if the design I like is sold out?
+Nhắn shop hỏi đặt trước. Hàng order cọc 50%, phần còn lại trả sau khi shop gửi mã vận đơn.|Ask the shop about a pre-order. Pre-orders need a 50% deposit, and you pay the rest after the shop sends a tracking number.
+Có cần tạo tài khoản không?|Do I need an account?
+Không. Bạn chỉ điền tên, số điện thoại và địa chỉ giao.|No. Just enter a name, phone number and delivery address.
+Chọn mẫu rồi thoát web có mất không?|Do I lose my picks if I leave the site?
+Không mất, miễn là bạn mở lại bằng đúng máy và trình duyệt đó. Chọn mẫu chưa phải là giữ hàng, đặt đơn rồi shop mới giữ.|No, as long as you come back on the same device and browser. Picking does not reserve stock; placing the order does.
+Muốn nhận trong ngày thì làm sao?|Can I get it the same day?
+Shop nhận đơn nội thành TP. Hồ Chí Minh trong ngày. Bạn nhắn shop để đặt, hai bên gọi xe qua app hoặc bạn qua lấy.|The shop takes same-day orders within Ho Chi Minh City. Message the shop, then either side books a driver, or you pick it up.
+Gửi thẳng cho người khác làm quà được không?|Can I send it directly as a gift?
+Được. Bạn điền tên, số điện thoại, địa chỉ của người nhận. Đơn đã trả trước nên người nhận không phải trả tiền.|Yes. Enter the recipient's details. The order is prepaid, so they pay nothing.
+Điền sai địa chỉ thì sửa thế nào?|I entered the wrong address. What now?
+Nhắn shop ngay kèm mã đơn để shop xem đơn đã gửi đi chưa.|Message the shop right away with your order code so they can check whether it has shipped.
 Vài mẫu để bắt đầu|A few to start with
 Xem tất cả mẫu|See all coasters
 Mỗi miếng rộng 10 cm, dày 0,9 cm. Bấm vào một mẫu để xem từng hình và xoay thử trước khi chọn.|Each coaster is 10 cm wide and 0.9 cm thick. Tap one to see every design and turn it around before you choose.
@@ -13,7 +146,7 @@ Rộng 7,6 cm. Bạn đo ly của mình rồi so với số này.|7.6 cm wide. M
 Laptop trong hình|Laptop in the picture
 Rộng 30 cm, để bạn ước chừng chỗ còn trống trên bàn.|30 cm wide, to help you judge the space left on your desk.
 Chọn hộp theo dịp tặng|Choose a box for the occasion
-Hộp bán riêng, bạn bỏ thêm miếng lót ly nào vào đơn cũng được.|Boxes are sold separately. Add any coaster you like to the order.
+Mỗi hộp đựng một miếng lót ly. Hộp bán riêng, tặng mấy miếng thì chọn bấy nhiêu hộp.|Each box holds one coaster. Boxes are sold separately, so choose one box per coaster.
 Bạn cần tìm gì?|What are you looking for?
 Đặt miếng lót cạnh laptop và ly để xem cỡ|See the size next to a laptop and a glass
 Phần ghép sẵn, hộp quà và bao lì xì|Ready-made sets, gift boxes and lucky money envelopes
@@ -63,8 +196,16 @@ Cạnh|Edge
 Mặt sau|Back
 Làm ướt thử|Wet it
 Đổi miếng khác|Switch to another coaster
-Kéo ngang để xoay. Mặt trước là ảnh thật, cạnh, mặt sau và vết nước là hình mô phỏng.|Drag sideways to turn. The front is a real photo; the edge, back and water mark are simulated.
-Kéo ngang để xoay. Cạnh và mặt sau là hình mô phỏng.|Drag sideways to turn. The edge and back are simulated.
+Kéo ngang để xoay. Mặt trước là ảnh thật. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật, vết nước là mô phỏng.|Drag sideways to turn. The front is a real photo. The grain, edge and back are modelled on photos of a real coaster; the water mark is simulated.
+Kéo ngang để xoay. Vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật.|Drag sideways to turn. The grain, edge and back are modelled on photos of a real coaster.
+Trang chủ|Home
+Sản phẩm|Products
+Hỗ trợ|Help
+Hỏi đáp|FAQ
+Đặt hàng|Ordering
+Lót ly|Coasters
+Thông tin sản phẩm|Product details
+Cách đặt hàng, phí giao, đổi trả|Ordering, delivery fees, returns
 Miếng lót ly 3D, kéo ngang để xoay|3D coaster, drag sideways to turn
 Mặt trước miếng lót ly|Front of the coaster
 Đá diatomite, dày 0,9 cm|Diatomite stone, 0.9 cm thick
@@ -115,9 +256,9 @@ Bấm một nút là cả phần vào đơn. Bạn vẫn đổi hình, bớt ho�
 Tết cho nhóm bạn|Tết gifts for a group of friends
 Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.|Four Cat and Rabbit coasters in four different designs and a set of 10 lucky money envelopes. One coaster each, and envelopes for giving lucky money.
 Cho người nuôi mèo|For cat owners
-Một miếng mèo đen trắng, một miếng mèo trong quả táo, gói trong hộp buộc nơ.|One black and white cat coaster and one cat-in-an-apple coaster, packed in a box tied with a bow.
+Một miếng mèo đen trắng, một miếng mèo trong quả táo, mỗi miếng một hộp buộc nơ.|One black and white cat coaster and one cat-in-an-apple coaster, each in its own box tied with a bow.
 Cho người hảo ngọt|For those with a sweet tooth
-Một miếng bánh, một miếng cà chua, gói trong hộp buộc nơ.|One pastry coaster and one tomato coaster, packed in a box tied with a bow.
+Một miếng bánh, một miếng cà chua, mỗi miếng một hộp buộc nơ.|One pastry coaster and one tomato coaster, each in its own box tied with a bow.
 Cả phần|Whole set
 Chọn cả phần|Choose the whole set
 Đang thiếu món|An item is out of stock
@@ -146,7 +287,7 @@ Hút nước chậm hơn trước|Absorbs more slowly than before
 Dính bẩn hoặc trầy|Stains or scratches
 Dùng giấy nhám mịn mài nhẹ chỗ bẩn.|Gently rub the stain with fine sandpaper.
 Hàng lỗi hoặc vỡ khi giao|Faulty or broken on arrival
-Quay video lúc mở hộp và gửi cho shop. Shop nhận xử lý và đổi trả, kể cả lỗi do vận chuyển.|Film yourself opening the box and send the video to the shop. The shop will handle it and accept exchanges or returns, including for shipping damage.
+Quay video lúc mở hộp và báo shop ngay khi nhận hàng. Shop nhận xử lý và đổi trả, kể cả lỗi do vận chuyển.|Film yourself opening the box and tell the shop as soon as you receive it. The shop will handle it and accept exchanges or returns, including for shipping damage.
 219 đánh giá trên Shopee,|219 reviews on Shopee,
 tính đến 31/12/2026|as of 31 Dec 2026
 "Lot ly xinh, hinh in dep ro net, sop dong goi hang can than, giao hang nhanh"|"Pretty coaster, the print is nice and sharp, the shop packed it carefully, fast delivery" (translated from Vietnamese)
@@ -187,7 +328,7 @@ Hỗ trợ sau khi mua|After-sales support
 Quay video khi nhận hàng|Film the unboxing
 Quay từ lúc hàng còn nguyên seal tới khi mở xong, thấy rõ tình trạng hàng.|Film from when the seal is intact until the package is fully open, clearly showing the condition of the goods.
 Shop nhận đổi trả|The shop accepts exchanges and returns
-Khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.|When the product has a fault on the shop's side or was damaged in transit.
+Khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển. Bạn báo shop ngay khi nhận hàng.|When the product has a fault on the shop's side or was damaged in transit. Tell the shop as soon as you receive it.
 Shop không nhận hoàn trả|The shop does not accept returns
 Khi bạn đổi nhu cầu hoặc sở thích sau khi đơn đã được xác nhận.|When you change your mind after the order has been confirmed.
 Thắc mắc thường gặp|Frequently asked questions
@@ -212,7 +353,7 @@ Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển kho�
 Lót ly bị bẩn hoặc hút nước chậm thì làm sao?|What if the coaster is stained or absorbs slowly?
 Mài nhẹ chỗ bẩn bằng giấy nhám mịn. Hút chậm thì để ở chỗ thoáng cho khô hẳn, miếng lót sẽ hút lại như cũ.|Gently rub stains with fine sandpaper. If it absorbs slowly, leave it in an airy place to dry completely and it will absorb as before.
 Hàng tới bị vỡ hoặc lỗi thì làm gì?|What if it arrives broken or faulty?
-Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn cho shop để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.|Film from when the seal is intact until the package is fully open, then message the shop, who will tell you how to send the video. The shop accepts exchanges and returns when the product has a fault on the shop's side or was damaged in transit.
+Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn shop ngay khi nhận hàng để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.|Film from when the seal is intact until the package is fully open, then message the shop as soon as you receive it. They will tell you how to send the video. The shop accepts exchanges and returns when the product has a fault on the shop's side or was damaged in transit.
 Đóng|Close
 Đóng khung chat|Close chat
 Tin nhắn|Messages
@@ -470,7 +611,7 @@ const phi=s=>tien(s).replace(/Mỗi đơn/i,'Per order').replace(/(\d+) đến (
 const mon=s=>s.replace(/(.+?)(?: \((.+?)\))? x (\d+)(, |$)/g,(_,a,b,n,c)=>d(a)+(b?' ('+d(b)+')':'')+' x '+n+c);
 const cap=s=>{if(D.has(s))return D.get(s);const i=s.lastIndexOf(', ');return i<0?d(s):d(s.slice(0,i))+', '+d(s.slice(i+2))};
 const giam=s=>s.split(' · ').map(x=>x.replace(/^(.+): giảm (\d+)%(?: (.+))?$/,(_,a,n,b)=>`${d(a)}: ${n}% off`+(b?' '+(nho.get(b)||b):''))).join(' · '),nho=new Map([...D].map(([a,b])=>[a.toLowerCase(),b.toLowerCase()]));
-const R=[
+const R=[[/^(\d+) hình còn hàng, thuộc (\d+) mẫu\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
 [/^.+: giảm \d+%.*$/,s=>giam(s)],
 [/^Từ ([\d.]+đ)$/,(_,a)=>'From '+tien(a)],[/^Giao từ ([\d.]+đ)$/,(_,a)=>'Delivery from '+tien(a)],[/^Giao ([\d.]+đ)$/,(_,a)=>'Delivery '+tien(a)],
 [/^(\d+) mẫu$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],

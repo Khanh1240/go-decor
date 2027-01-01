@@ -3,9 +3,9 @@
 | File | Dùng để |
 |---|---|
 | `index.html`, `shop.js` | Trang bán hàng khách nhìn thấy |
-| `trang.js` | Chia trang bán hàng thành từng trang theo nút trên menu. Mỗi trang có link riêng, ví dụ `#phan-qua`, `#chinh-sach`. Trong `index.html`, `data-p` ghi phần đó thuộc trang nào |
+| `trang.js` | Chia trang bán hàng thành 4 tab, mỗi tab có vài mục nhỏ (danh sách ở `TAB`). Mỗi trang có link riêng, ví dụ `#phan-qua`, `#chinh-sach`. Trong `index.html`, `data-p` ghi phần đó thuộc trang nào |
 | `en.js` | Bản tiếng Anh của trang bán hàng, chỉ tải khi khách bấm English hoặc mở link có `?lang=en`. Thêm mẫu mới thì ghi tên tiếng Anh vào đây |
-| `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, cạnh và mặt sau là mô phỏng |
+| `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, vân đá, cạnh và mặt sau dựng theo ảnh chụp miếng thật |
 | `sku.js` | Kéo khung và nắn ảnh chụp thành mặt miếng lót khi thêm SKU ở trang quản trị |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `chat.js` | Khung chat của khách trên trang bán hàng |

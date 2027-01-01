@@ -1,20 +1,21 @@
-// Mỗi nút trên menu là một trang riêng: #mau, #thu-ban, #phan-qua... Phần nào thuộc trang nào ghi ở data-p trong index.html.
-// Link cũ kiểu #qua-tet vẫn dùng được: mở đúng trang rồi cuộn tới phần đó.
+// Menu có 4 tab. Tab nào gồm những mục nào ghi ở TAB, mỗi mục là một trang riêng có link: #mau, #phan-qua, #chinh-sach...
+// Phần nào thuộc mục nào ghi ở data-p trong index.html. Link cũ kiểu #qua-tet vẫn mở đúng trang rồi cuộn tới phần đó.
 (() => {
-const SHOP="Gỗ Decor 'n more",TEN={'dau-trang':'',mau:'Mẫu lót ly','thu-ban':'Thử lên bàn','phan-qua':'Phần quà','cach-dung':'Cách dùng','dat-hang':'Cách đặt hàng','chinh-sach':'Chính sách mua hàng','hoi-dap':'Thắc mắc'},CON={'qua-tet':'phan-qua'};
-// Cuối mỗi trang gợi ý hai trang nên xem tiếp
-const TIEP={mau:['thu-ban','dat-hang'],'thu-ban':['mau','cach-dung'],'phan-qua':['mau','dat-hang'],'cach-dung':['mau','hoi-dap'],'dat-hang':['mau','chinh-sach'],'chinh-sach':['dat-hang','hoi-dap'],'hoi-dap':['chinh-sach','mau']};
-const H=document.documentElement,nav=document.querySelector('header nav'),tiep=document.getElementById('tiep-trang');
+const SHOP="Gỗ Decor 'n more",TAB=[[['dau-trang','']],[['mau','Lót ly'],['phan-qua','Phần quà'],['thu-ban','Thử lên bàn']],[['cach-dung','Cách dùng'],['thong-tin','Thông tin sản phẩm']],[['hoi-dap','Hỏi đáp'],['dat-hang','Đặt hàng'],['chinh-sach','Chính sách']]],TEN=Object.fromEntries(TAB.flat()),CON={'qua-tet':'phan-qua','bang-phi':'chinh-sach'};
+const H=document.documentElement,dau=document.querySelector('header'),nav=dau.querySelector('nav'),mn=document.getElementById('muc-nho');
 const doc=()=>{const h=location.hash.slice(1),con=CON[h];return {trang:con||(h in TEN?h:'dau-trang'),con:con?h:''}};
 const cuon=y=>scrollTo({top:y,behavior:'instant'});
 function ve(y){const {trang,con}=doc();H.dataset.trang=trang;document.title=TEN[trang]?TEN[trang]+' - '+SHOP:SHOP;
-  nav.querySelectorAll('a').forEach(a=>{const on=a.hash==='#'+trang;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'instant'})});
-  tiep.hidden=!TIEP[trang];tiep.querySelector('.in').innerHTML=(TIEP[trang]||[]).map(t=>`<a href="#${t}">${TEN[t]}</a>`).join('');
+  const tab=TAB.find(t=>t.some(m=>m[0]===trang)),on=(a,x)=>x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  nav.querySelectorAll('a').forEach(a=>on(a,a.hash==='#'+tab[0][0]));
+  mn.hidden=tab.length<2;const key=tab[0][0];if(mn.dataset.tab!==key){mn.dataset.tab=key;mn.firstElementChild.innerHTML=tab.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}
+  mn.querySelectorAll('a').forEach(a=>on(a,a.hash==='#'+trang));cao();
   cuon(y||0);if(con&&!y)document.getElementById(con).scrollIntoView({behavior:'instant'})}
 const dong=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 function di(h){dong();const nha=!h||h==='dau-trang',u=nha?location.pathname+location.search:'#'+h;
   if((nha?'':'#'+h)!==location.hash){history.replaceState({y:scrollY},'');history.pushState(null,'',u)}
   ve();const t=[...document.querySelectorAll('main h1,main h2')].find(x=>x.offsetParent);if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+const cao=()=>{H.style.setProperty('--dau',dau.offsetHeight+'px');H.style.scrollPaddingTop=dau.offsetHeight+mn.offsetHeight+12+'px'};new ResizeObserver(cao).observe(dau);
 history.scrollRestoration='manual';
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();di(a.hash.slice(1))});
 addEventListener('popstate',()=>{dong();ve(history.state?.y)});
