@@ -7,6 +7,8 @@ create table product_costs(product_id text primary key references products on de
 create table promos(id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(), name text not null, kind text not null check(kind in('sale','code')), scope text not null default 'all', unit text not null default 'percent' check(unit in('percent','amount')), value int not null check(value>0), min_total int not null default 0, code text not null default '', starts_at timestamptz, ends_at timestamptz, active boolean not null default true, used int not null default 0, check(unit='amount' or value<=100), check(kind='code' or unit='percent'));
 create unique index promos_code on promos(code) where code<>'';
 create table orders(id uuid primary key default gen_random_uuid(), code text not null unique, created_at timestamptz not null default now(), channel text not null default 'web' check(channel in('web','shopee','zalo','instagram','threads','khac')), status text not null default 'moi' check(status in('moi','chokiem','xacnhan','donggoi','danggiao','hoanthanh','huy','hoan')), customer_name text not null, phone text not null default '', address text not null default '', note text not null default '', admin_note text not null default '', subtotal int not null, discount int not null default 0, ship_fee int, total int generated always as (subtotal-discount+coalesce(ship_fee,0)) stored, promo_code text not null default '', pay_method text not null default 'cod' check(pay_method in('cod','ck','san')), paid boolean not null default false, carrier text not null default '', tracking text not null default '', expires_at timestamptz, held boolean not null default false, updated_at timestamptz not null default clock_timestamp());
+-- khoa: mã của một lần bấm đặt, gửi lại vì rớt mạng thì không tạo đơn thứ hai.
+alter table orders add column khoa uuid unique;
 create index orders_created on orders(created_at desc); create index orders_phone on orders(phone,created_at); create index orders_updated on orders(updated_at); create index orders_expire on orders(expires_at) where status='moi';
 create table order_items(id bigint generated always as identity primary key, order_id uuid not null references orders on delete cascade, product_id text not null, name text not null, price int not null, cost int, qty int not null check(qty between 1 and 999), variant text not null default '');
 create index items_order on order_items(order_id);
@@ -80,8 +82,10 @@ create function ship_of(s jsonb,n int) returns int language sql immutable set se
 -- Khách đặt hàng: giá, giảm giá và phí giao đều tính lại ở máy chủ, không tin số từ trình duyệt.
 create function place_order(o jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
 declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; s jsonb; sub int:=0; dis int:=0; sh int; oid uuid; ex timestamptz:=now()+interval '30 minutes'; cd text; pc text:=upper(trim(coalesce(o->>'code',''))); begin
+  if coalesce(o->>'khoa','')<>'' then select code,total into i from public.orders where khoa=(o->>'khoa')::uuid; if found then return jsonb_build_object('code',i.code,'total',i.total); end if; end if;
   perform public.expire_orders();
   select value into s from public.settings where key='public';
+  if jsonb_typeof(s->'ship_fee') is distinct from 'number' then raise exception 'Shop chưa cài phí giao nên web tạm chưa nhận đơn. Bạn nhắn shop giúp nhé.'; end if;
   if coalesce(s->'pay'->>'acc','')='' then raise exception 'Shop chưa mở nhận đơn trên web. Bạn nhắn shop giúp nhé.'; end if;
   if length(trim(coalesce(o->>'name',''))) not between 1 and 80 then raise exception 'Bạn chưa nhập tên.'; end if;
   if ph !~ '^0[0-9]{9}$' then raise exception 'Số điện thoại cần đủ 10 số.'; end if;
@@ -91,19 +95,20 @@ declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; s
   if (select count(*) from public.orders where phone=ph and channel='web' and created_at>now()-interval '1 hour')>=5 then raise exception 'Số này vừa đặt nhiều đơn. Bạn nhắn shop giúp nhé.'; end if;
   if (select count(*) from public.orders where channel='web' and created_at>now()-interval '10 minutes')>=60 then raise exception 'Shop đang nhận nhiều đơn, bạn thử lại sau ít phút.'; end if;
   loop cd:=public.new_code(); exit when not exists(select 1 from public.orders where code=cd); end loop;
-  insert into public.orders(code,customer_name,phone,address,note,subtotal,pay_method,expires_at) values(cd,trim(o->>'name'),ph,trim(o->>'address'),left(trim(coalesce(o->>'note','')),500),0,'ck',ex) returning id into oid;
+  insert into public.orders(khoa,code,customer_name,phone,address,note,subtotal,pay_method,expires_at) values(nullif(o->>'khoa','')::uuid,cd,trim(o->>'name'),ph,trim(o->>'address'),left(trim(coalesce(o->>'note','')),500),0,'ck',ex) returning id into oid;
   for i in select x->>'id' pid,sum((x->>'qty')::int)::int n from jsonb_array_elements(o->'items') x group by 1 order by 1 loop
     select * into p from public.products where id=i.pid and active for update;
     if not found then raise exception 'Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.'; end if;
     if i.n is null or i.n not between 1 and 99 then raise exception 'Số lượng chưa đúng.'; end if;
     if p.stock is not null and p.stock<i.n then raise exception '% chỉ còn % cái.',p.name,p.stock; end if;
-    insert into public.order_items(order_id,product_id,name,price,cost,qty) values(oid,p.id,p.name,public.price_of(p),(select cost from public.product_costs where product_id=p.id),i.n);
+    insert into public.order_items(order_id,product_id,name,price,cost,qty,variant) select oid,p.id,p.name,public.price_of(p),(select cost from public.product_costs where product_id=p.id),sum((x->>'qty')::int)::int,left(trim(coalesce(x->>'variant','')),60) from jsonb_array_elements(o->'items') x where x->>'id'=i.pid group by left(trim(coalesce(x->>'variant','')),60) order by 7;
     sub:=sub+public.price_of(p)*i.n;
   end loop;
   perform public.hold(oid,'Đơn '||cd);
   if pc<>'' then dis:=public.check_code(pc,sub); update public.promos set used=used+1 where code=pc; end if;
   sh:=public.ship_of(s,(select sum(qty)::int from public.order_items where order_id=oid));
   if coalesce((s->>'free_ship_min')::int,0)>0 and sub-dis>=(s->>'free_ship_min')::int then sh:=0; end if;
+  if jsonb_typeof(o->'tong')='number' and (o->>'tong')::int<>sub-dis+coalesce(sh,0) then raise exception 'Giá hoặc phí giao vừa đổi. Bạn xem lại tổng tiền rồi bấm đặt lần nữa nhé.'; end if;
   update public.orders set subtotal=sub,discount=dis,ship_fee=sh,promo_code=pc where id=oid;
   insert into public.order_events(order_id,status) values(oid,'moi');
   return jsonb_build_object('code',cd,'total',sub-dis+coalesce(sh,0)); end $$;
@@ -111,7 +116,7 @@ declare ph text:=public.clean_phone(o->>'phone'); i record; p public.products; s
 -- Khách tra đơn: cần đúng cả mã đơn và số điện thoại. Không trả về địa chỉ hay ghi chú nội bộ.
 create function track_order(c text,p text) returns jsonb language plpgsql security definer set search_path='' as $$ begin perform public.expire_orders(); return (
   select jsonb_build_object('code',o.code,'status',o.status,'created_at',o.created_at,'total',o.total,'left',case when o.status='moi' then greatest(0,extract(epoch from o.expires_at-now()))::int end,'carrier',o.carrier,'tracking',o.tracking,
-    'items',(select jsonb_agg(jsonb_build_object('name',name,'qty',qty)) from public.order_items where order_id=o.id),
+    'items',(select jsonb_agg(jsonb_build_object('name',name,'qty',qty,'variant',variant) order by id) from public.order_items where order_id=o.id),
     'events',(select jsonb_agg(jsonb_build_object('status',status,'at',at) order by at) from public.order_events where order_id=o.id))
   from public.orders o where o.code=upper(trim(c)) and o.phone=public.clean_phone(p) and o.phone<>''); end $$;
 
