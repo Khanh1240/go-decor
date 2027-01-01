@@ -5,12 +5,14 @@
 | `index.html`, `shop.js` | Trang bán hàng khách nhìn thấy |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `chat.js` | Khung chat của khách trên trang bán hàng |
+| `tin.js`, `tin.css` | Icon, ảnh và ô nhập tin nhắn, dùng chung cho khách và trang quản trị |
 | `store.js` | Lớp dữ liệu chung của hai trang |
 | `data.js` | Sản phẩm ban đầu, dùng khi chưa nối Supabase |
 | `vendor/qrcode.js` | Tạo mã QR chuyển khoản |
 | `config.js` | Địa chỉ và khóa công khai của Supabase |
 | `supabase/schema.sql` | Tạo bảng, phân quyền, các hàm đặt hàng và chat |
 | `supabase/cap-nhat-1.sql` | Thêm phí giao theo số phần và khung chat cho database đã chạy từ trước. Database mới chỉ cần `schema.sql` |
+| `supabase/cap-nhat-2.sql` | Thêm trả lời tự động và ảnh trong tin nhắn, chạy sau `cap-nhat-1.sql` |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -50,7 +52,10 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Khách nhắn không cần đăng nhập. Trình duyệt của khách giữ một mã riêng, chỉ mã đó mở được cuộc chat. Đổi máy hoặc xóa dữ liệu trình duyệt thì khách không xem lại được.
 - Tên và số điện thoại do khách tự nhập, web không kiểm tra. Hỏi mã đơn trước khi nói chi tiết đơn.
 - Trang quản trị hỏi tin mới 8 giây một lần khi đang mở mục Tin nhắn, còn lại khoảng 1 phút một lần.
-- File sao lưu không có tin nhắn.
+- Khách nhắn cùng số điện thoại từ máy khác được gom thành một dòng ở trang quản trị, nhưng vẫn là các cuộc chat riêng. Khách không mở lại tin cũ bằng số điện thoại được, vì ai biết số cũng nhập được.
+- Ảnh được thu nhỏ trên máy người gửi, tối đa 160 KB mỗi ảnh, lưu trong database. Tổng ảnh tối đa 200 MB, đầy thì web ngừng nhận ảnh. Xóa ảnh cũ trong "Trả lời tự động và ảnh".
+- Trả lời tự động do database gửi, không cần mở trang quản trị. Giờ làm việc tính theo giờ Việt Nam.
+- File sao lưu có phần cài đặt trả lời tự động, không có tin nhắn và ảnh.
 
 ## Lưu ý khi vận hành
 - Tồn kho để trống nghĩa là không theo dõi, web vẫn cho đặt.

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Đặt trên Shopee hoặc nhắn shop.">
 <link rel="icon" href="img/c-meo-good.webp">
-<link rel="stylesheet" href="fonts.css?v=2">
+<link rel="stylesheet" href="fonts.css?v=2"><link rel="stylesheet" href="tin.css?v=1">
 <style>
 :root{color-scheme:light;--ink:#3a1a0a;--inkh:#653217;--main:#ffc83d;--blush:#fff4d3;--strong:#bf400a;--sun:#ffe08a;--line:#b08e55;--track:#f0d594;--off:#7a6a58;--sh:90,45,0;--tet:#c62a1c;--paper:#fff;--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box;min-width:0}
@@ -272,20 +272,20 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0}footer .i
 #cb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:15px}#cb>p{color:var(--inkh)}
 .tn{max-width:84%;align-self:flex-start;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--blush);white-space:pre-wrap;overflow-wrap:anywhere}.tn.toi{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--ink);color:#fff}.tn small{display:block;font-size:12.5px;opacity:.85}
 #cf{display:grid;gap:10px;padding:12px;border-top:1px solid var(--track)}#cf[hidden],#ci[hidden]{display:none}#ci{display:grid;gap:10px}#cf label{display:grid;gap:4px;font-weight:500;font-size:15px}
-#cf input,#cf textarea{width:100%;min-height:46px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:16px/1.4 "Be Vietnam Pro",sans-serif;resize:none}#cf input:focus,#cf textarea:focus{border-color:var(--strong);outline:0}.cr{display:flex;gap:8px;align-items:end}.cr textarea{flex:1}.cr .btn{flex:none;padding:10px 18px}
+#cf input,#cf textarea{width:100%;min-height:46px;padding:10px 13px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:16px/1.4 "Be Vietnam Pro",sans-serif;resize:none}#cf input:focus,#cf textarea:focus{border-color:var(--strong);outline:0}.cong .btn{min-height:44px;padding:9px 20px;font-size:15px}#cf .bad{margin:0}
 footer{padding-bottom:96px}
 @media(max-width:520px){#chat{inset:auto 0 0;width:100%;height:min(100dvh,640px);border-radius:20px 20px 0 0}}
 </style>
 <button class="btn" id="nhan" data-chat hidden aria-expanded="false" aria-controls="chat">Nhắn shop<i hidden></i></button>
 <section id="chat" role="dialog" aria-labelledby="ch2" hidden style="padding:0"><div class="ct"><h2 id="ch2">Nhắn shop</h2><button class="x" id="cx" aria-label="Đóng khung chat"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
 <div id="cb" role="log" aria-live="polite" tabindex="0" aria-label="Tin nhắn"></div>
-<form id="cf" novalidate><div id="ci"><label>Tên của bạn<input id="c-name" maxlength="80" autocomplete="name"></label><label>Số điện thoại, không bắt buộc<input id="c-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel"></label></div><p class="bad" id="cerr" role="alert"></p><div class="cr"><textarea id="c-body" rows="1" maxlength="1000" aria-label="Tin nhắn" placeholder="Nhập tin nhắn"></textarea><button class="btn" id="cgui">Gửi</button></div></form></section>
+<form id="cf" novalidate><div id="ci"><label>Tên của bạn<input id="c-name" maxlength="80" autocomplete="name"></label><label>Số điện thoại, không bắt buộc<input id="c-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel"></label></div><p class="bad" id="cerr" role="alert"></p><div id="ccu" class="ccu"></div><textarea id="c-body" rows="1" maxlength="1000" aria-label="Tin nhắn" placeholder="Nhập tin nhắn"></textarea><div class="cong" id="cnut"><button class="btn" id="cgui">Gửi</button></div></form></section>
 <dialog class="track" id="tra-don" aria-labelledby="th"><button class="x" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="th">Đơn của bạn tới đâu rồi?</h2>
 <form class="trk" id="trk" novalidate><label>Mã đơn<input id="t-code" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="GO..."></label><label>Số điện thoại đặt hàng<input id="t-phone" type="tel" inputmode="tel" maxlength="16"></label><button class="btn">Xem đơn</button></form>
 <div class="res" id="res" role="status"></div></dialog>
 <dialog id="dlg" aria-labelledby="dten"></dialog>
 <footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Xem hàng</b><a href="#mau">Mẫu lót ly</a><a href="#phan-qua">Phần quà</a><a href="#qua-tet">Bao lì xì Tết</a></div><div><b>Mua hàng</b><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách mua hàng</a><a href="#hoi-dap">Thắc mắc</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="config.js?v=2"></script><script src="data.js?v=2"></script><script src="store.js?v=3"></script><script src="shop.js?v=6" defer></script><script src="chat.js?v=1" defer></script>
+<script src="config.js?v=2"></script><script src="data.js?v=2"></script><script src="store.js?v=4"></script><script src="shop.js?v=6" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
 </body>
 </html>
