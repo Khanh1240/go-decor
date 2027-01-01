@@ -1,0 +1,461 @@
+// Bản tiếng Anh của trang bán hàng. Chỉ tải khi khách chọn English.
+// Trang vẫn viết bằng tiếng Việt, file này thay chữ ngay khi chữ hiện ra, nên đơn hàng gửi về shop vẫn là tiếng Việt.
+// Thêm câu mới: ghi "câu tiếng Việt|câu tiếng Anh" vào D. Câu có số hoặc tên thay đổi thì ghi vào R.
+(() => {
+const D=new Map(`
+Mẫu lót ly|Coasters
+Thử lên bàn|Try on a desk
+Phần quà|Gift sets
+Cách dùng|How to use
+Chính sách|Policy
+Thắc mắc|FAQ
+Tra đơn|Track order
+Đã chọn|Selected
+Chính|Main
+Gỗ Decor 'n more, về đầu trang|Gỗ Decor 'n more, back to top
+Bản xem thử, đơn đặt ở đây chỉ lưu trong trình duyệt này.|Demo version. Orders placed here are saved in this browser only.
+Về trang quản trị|Back to admin
+Ly đổ mồ hôi, bàn vẫn khô|The glass sweats, the table stays dry
+Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Hút nước đọng dưới đáy ly, gửi từ TP. Hồ Chí Minh.|Diatomite stone coasters printed with cats, rabbits, cakes and fruit. They absorb the water under your glass. Shipped from Ho Chi Minh City.
+Chọn mẫu|Choose a coaster
+Đặt thử lên bàn|Try it on a desk
+Xem từng mặt|View each side
+Mặt trước|Front
+Cạnh|Edge
+Mặt sau|Back
+Làm ướt thử|Wet it
+Đổi miếng khác|Switch to another coaster
+Kéo ngang để xoay. Mặt trước là ảnh thật, cạnh, mặt sau và vết nước là hình mô phỏng.|Drag sideways to turn. The front is a real photo; the edge, back and water mark are simulated.
+Kéo ngang để xoay. Cạnh và mặt sau là hình mô phỏng.|Drag sideways to turn. The edge and back are simulated.
+Miếng lót ly 3D, kéo ngang để xoay|3D coaster, drag sideways to turn
+Mặt trước miếng lót ly|Front of the coaster
+Đá diatomite, dày 0,9 cm|Diatomite stone, 0.9 cm thick
+Giá một miếng|Price per piece
+5.0 trên Shopee|5.0 on Shopee
+219 đánh giá, tính đến 31/12/2026|219 reviews, as of 31 Dec 2026
+TP. Hồ Chí Minh|Ho Chi Minh City
+Nơi shop gửi hàng|Where the shop ships from
+Tính theo số phần, gửi từ TP. Hồ Chí Minh|Based on the number of items, sent from Ho Chi Minh City
+Gửi từ TP. Hồ Chí Minh|Sent from Ho Chi Minh City
+Bàn bạn hợp với ai?|Who belongs on your desk?
+Lọc theo chủ đề|Filter by theme
+Tất cả|All
+Thú cưng|Pets
+Bánh trái|Cakes and fruit
+Họa tiết|Patterns
+Quà tặng|Gifts
+Hình dáng|Shape
+Tròn|Round
+Vuông|Square
+Lục giác|Hexagon
+Cắt theo hình|Cut to shape
+Tròn, có lỗ ở giữa|Round, with a hole in the middle
+Sắp xếp|Sort
+Theo shop|Shop's order
+Giá thấp trước|Lowest price first
+Giá cao trước|Highest price first
+Xem hết các mẫu|See all coasters
+Chưa có mẫu nào ở nhóm này.|No coasters in this group yet.
+Các mẫu nhân vật và đồ dùng khác, xem hình trên Shopee|Other character designs and items, see pictures on Shopee
+Giá trên web và trên Shopee có thể khác nhau theo từng chương trình.|Prices here and on Shopee may differ depending on each promotion.
+Giá một miếng, ghi ngày 31/12/2026. Shopee hay có khuyến mãi nên giá cuối tính theo trang sản phẩm.|Price per piece, recorded on 31 Dec 2026. Shopee often runs promotions, so the final price is the one on the product page.
+Chọn|Select
+Chọn hình|Choose design
+Hết hàng|Sold out
+Đặt thử lên bàn của bạn|Try it on your desk
+Chọn miếng lót ly|Choose a coaster
+Màu mặt bàn|Desk colour
+Gỗ sáng|Light wood
+Gỗ tối|Dark wood
+Trắng|White
+Đặt ly lên|Put the glass on
+Nhấc ly ra|Lift the glass off
+Chọn hình này|Choose this design
+Đã thêm|Added
+Ghép sẵn vài phần quà|A few ready-made gift sets
+Bấm một nút là cả phần vào đơn. Bạn vẫn đổi hình, bớt hoặc thêm từng món được.|One tap puts the whole set in your order. You can still change designs, remove or add single items.
+Tết cho nhóm bạn|Tết gifts for a group of friends
+Bốn miếng Mèo Thỏ bốn hình khác nhau và một set 10 bao lì xì. Mỗi người một miếng, còn bao để lì xì.|Four Cat and Rabbit coasters in four different designs and a set of 10 lucky money envelopes. One coaster each, and envelopes for giving lucky money.
+Cho người nuôi mèo|For cat owners
+Một miếng mèo đen trắng, một miếng mèo trong quả táo, gói trong hộp buộc nơ.|One black and white cat coaster and one cat-in-an-apple coaster, packed in a box tied with a bow.
+Cho người hảo ngọt|For those with a sweet tooth
+Một miếng bánh, một miếng cà chua, gói trong hộp buộc nơ.|One pastry coaster and one tomato coaster, packed in a box tied with a bow.
+Cả phần|Whole set
+Chọn cả phần|Choose the whole set
+Đang thiếu món|An item is out of stock
+Không đủ hàng|Not enough stock
+Tết này lì xì kiểu Mèo Thỏ|Cat and Rabbit lucky money this Tết
+Bao lì xì 2027 và hộp quà buộc nơ, đi chung với lót ly thành một phần quà nhỏ.|2027 lucky money envelopes and gift boxes tied with a bow. Add a coaster and it becomes a small gift.
+Bao lì xì cam hình mèo, chữ Mọi sự đều khởi|Orange lucky money envelope with a cat and the words Mọi sự đều khởi
+Khởi sắc, khởi tâm, khởi vận|"Everything takes off": in looks, in spirit and in luck
+Bao lì xì hồng hình thỏ, chữ Ngoan xinh yêu|Pink lucky money envelope with a rabbit and the words Ngoan xinh yêu
+Set 10 bao|"Good, pretty, lovable". Set of 10
+Hộp quà giấy kraft buộc nơ cam, gắn thiệp mèo tốt nghiệp|Kraft paper gift box with an orange bow and a graduation cat card
+Hộp quà buộc nơ|Gift box with a bow
+Tốt nghiệp, sinh nhật, đáp lễ|Graduations, birthdays, thank-you gifts
+Chọn bao lì xì|Choose envelopes
+Chọn hộp quà|Choose a gift box
+Trên Shopee, đơn từ 300.000đ đang được tặng một set bao lì xì.|On Shopee, orders from 300,000đ currently come with a free set of lucky money envelopes.
+Một miếng đá mỏng, hút nước dưới đáy ly|A thin piece of stone that absorbs the water under your glass
+Lót ly rộng 10 cm, dày 0,9 cm|Coaster, 10 cm wide and 0.9 cm thick
+0,9 cm|0.9 cm
+Vì sao đá hút được nước|Why the stone absorbs water
+Đá diatomite có nhiều lỗ rất nhỏ. Nước dưới đáy ly ngấm vào các lỗ này rồi bay hơi dần.|Diatomite has many tiny pores. Water under the glass soaks into them and slowly evaporates.
+Mới mở hộp|Fresh out of the box
+Mặt đá có thể còn ít bột mịn. Rửa sơ bằng nước sạch rồi dùng.|There may be a little fine powder on the surface. Rinse it with clean water, then use it.
+Hút nước chậm hơn trước|Absorbs more slowly than before
+Để ở chỗ thoáng cho hơi ẩm bên trong bay hết, miếng lót sẽ hút lại như cũ.|Leave it in an airy place until the moisture inside is gone and it will absorb as before.
+Dính bẩn hoặc trầy|Stains or scratches
+Dùng giấy nhám mịn mài nhẹ chỗ bẩn.|Gently rub the stain with fine sandpaper.
+Hàng lỗi hoặc vỡ khi giao|Faulty or broken on arrival
+Quay video lúc mở hộp và gửi cho shop. Shop nhận xử lý và đổi trả, kể cả lỗi do vận chuyển.|Film yourself opening the box and send the video to the shop. The shop will handle it and accept exchanges or returns, including for shipping damage.
+219 đánh giá trên Shopee,|219 reviews on Shopee,
+tính đến 31/12/2026|as of 31 Dec 2026
+"Lot ly xinh, hinh in dep ro net, sop dong goi hang can than, giao hang nhanh"|"Pretty coaster, the print is nice and sharp, the shop packed it carefully, fast delivery" (translated from Vietnamese)
+l*****7 trên Shopee, mẫu Mèo mạnh mẽ, 02/11/2026|l*****7 on Shopee, Strong Cat design, 2 Nov 2026
+Đặt ngay trên web, không cần tài khoản|Order right here, no account needed
+Mở mẫu bạn thích, chọn đúng hình muốn lấy và số miếng.|Open a coaster you like, pick the exact design and how many you want.
+Điền nơi giao|Enter delivery details
+Tên, số điện thoại và địa chỉ. Tổng tiền gồm phí giao hiện sẵn.|Name, phone number and address. The total, delivery included, is already shown.
+Chuyển khoản|Bank transfer
+Quét mã QR trong 30 phút, số tiền và nội dung điền sẵn.|Scan the QR code within 30 minutes. The amount and message are filled in for you.
+Theo dõi đơn|Follow your order
+Bấm "Tra đơn" ở đầu trang, nhập mã đơn và số điện thoại. Shop giao qua SPX.|Tap "Track order" at the top of the page, then enter your order code and phone number. The shop delivers with SPX.
+Xem đơn của bạn|View your order
+Xem các mẫu|See the coasters
+Mua trên Shopee thì bấm vào từng sản phẩm. Cần hỏi thêm thì|To buy on Shopee, open each product. For questions,
+nhắn shop|message the shop
+Nhắn shop|Message us
+Mua trên Shopee|Buy on Shopee
+Xem cả gian hàng|See the whole store
+Chính sách mua hàng|Purchase policy
+chính sách mua hàng|purchase policy
+Áp dụng khi bạn mua trực tiếp với shop. Đơn mua trên Shopee theo quy định của Shopee.|Applies when you buy directly from the shop. Orders on Shopee follow Shopee's rules.
+Thanh toán|Payment
+Shop không hỗ trợ thanh toán khi nhận hàng (COD).|The shop does not offer cash on delivery (COD).
+Đơn đặt trên web|Orders on this website
+Chuyển khoản trước 100% tiền hàng và phí giao, trong 30 phút từ lúc đặt.|Transfer 100% of the goods and delivery fee in advance, within 30 minutes of ordering.
+Đơn hỏa tốc trong ngày,|Same-day express orders,
+để đặt|to order
+Thanh toán 100% sau khi shop lên đơn và tiến hành gửi hàng.|Pay 100% once the shop has confirmed the order and starts sending it.
+Hàng order,|Pre-orders,
+Cọc 50% để shop lên đơn và giữ mẫu. Phần còn lại thanh toán sau khi shop gửi link theo dõi hoặc mã vận đơn.|Pay a 50% deposit so the shop can place the order and hold your design. Pay the rest after the shop sends a tracking link or tracking number.
+Vận chuyển|Delivery
+Giao qua SPX, phí tính theo số phần.|Delivered by SPX. The fee depends on the number of items.
+. Mỗi miếng lót ly, hộp quà hay set bao lì xì là một phần.|. Each coaster, gift box or set of envelopes counts as one item.
+Đơn nội thành trong ngày,|Same-day orders within the city,
+Shop hoặc bạn đặt xe qua app, hoặc bạn qua lấy trực tiếp. Shop hỗ trợ một phần phí tùy số lượng mỗi đơn.|The shop or you can book a driver through an app, or you can pick it up yourself. The shop covers part of the fee depending on the quantity.
+Hỗ trợ sau khi mua|After-sales support
+Quay video khi nhận hàng|Film the unboxing
+Quay từ lúc hàng còn nguyên seal tới khi mở xong, thấy rõ tình trạng hàng.|Film from when the seal is intact until the package is fully open, clearly showing the condition of the goods.
+Shop nhận đổi trả|The shop accepts exchanges and returns
+Khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.|When the product has a fault on the shop's side or was damaged in transit.
+Shop không nhận hoàn trả|The shop does not accept returns
+Khi bạn đổi nhu cầu hoặc sở thích sau khi đơn đã được xác nhận.|When you change your mind after the order has been confirmed.
+Thắc mắc thường gặp|Frequently asked questions
+Tìm câu trả lời|Find an answer
+Ví dụ: phí giao, vỡ, mã đơn|For example: delivery fee, broken, order code
+Chưa có câu trả lời cho ý này, bạn thử từ khác hoặc nhắn shop.|No answer for this yet. Try another word or message the shop.
+Giá ghi trên web là giá một miếng hay cả bộ?|Is the price for one piece or a whole set?
+Mỗi mẫu có nhiều hình, chọn hình thế nào?|Each coaster has several designs. How do I choose one?
+Bấm "Chọn hình" ở mẫu bạn thích rồi bấm vào hình muốn lấy. Hình nào cũng được thì để shop chọn giúp. Trong đơn vẫn đổi hình được, trước khi bấm đặt.|Tap "Choose design" on a coaster you like, then tap the design you want. If any design is fine, let the shop choose. You can still change it in your order before you place it.
+Bấm vào mẫu để xem các hình, rồi nhắn shop hình bạn muốn lấy.|Tap a coaster to see its designs, then message the shop with the one you want.
+Phí giao hàng bao nhiêu?|How much is delivery?
+Có được trả tiền khi nhận hàng không?|Can I pay on delivery?
+Không. Đơn đặt trên web chuyển khoản trước toàn bộ.|No. Orders on this website are paid in full by bank transfer in advance.
+Quá 30 phút chưa kịp chuyển khoản thì sao?|What if I can't transfer within 30 minutes?
+Đơn tự đóng, bạn đặt lại đơn mới. Nếu tiền đã chuyển rồi, bấm "Tra đơn" ở đầu trang rồi bấm "Tôi đã chuyển khoản" để shop kiểm tra.|The order closes by itself and you can place a new one. If you have already sent the money, tap "Track order" at the top of the page, then "I have transferred" so the shop can check.
+Đặt rồi có hủy được không?|Can I cancel after ordering?
+Đơn đã đặt trên web không hủy được, bạn xem lại mẫu và địa chỉ trước khi bấm đặt. Shop không nhận hoàn trả khi bạn đổi ý sau khi đơn đã được xác nhận.|Orders placed on this website cannot be cancelled, so please check the designs and address first. The shop does not accept returns if you change your mind after the order is confirmed.
+Tôi không nhớ mã đơn thì tra bằng cách nào?|How do I track my order if I forgot the code?
+Mở lại web bằng đúng máy và trình duyệt đã đặt rồi bấm "Tra đơn", đơn gần nhất đã điền sẵn.|Open this website on the same device and browser you ordered with and tap "Track order". Your latest order is already filled in.
+Mua trên web và mua trên Shopee khác nhau chỗ nào?|What is the difference between buying here and on Shopee?
+Giá và số hàng ở hai nơi tính riêng. Mua trên web thì chuyển khoản trước cho shop, mua trên Shopee thì theo quy định của Shopee.|Prices and stock are separate. Here you pay the shop by bank transfer in advance; on Shopee, Shopee's rules apply.
+Lót ly bị bẩn hoặc hút nước chậm thì làm sao?|What if the coaster is stained or absorbs slowly?
+Mài nhẹ chỗ bẩn bằng giấy nhám mịn. Hút chậm thì để ở chỗ thoáng cho khô hẳn, miếng lót sẽ hút lại như cũ.|Gently rub stains with fine sandpaper. If it absorbs slowly, leave it in an airy place to dry completely and it will absorb as before.
+Hàng tới bị vỡ hoặc lỗi thì làm gì?|What if it arrives broken or faulty?
+Quay video từ lúc hàng còn nguyên seal tới khi mở xong rồi nhắn cho shop để được hướng dẫn gửi video. Shop nhận đổi trả khi sản phẩm lỗi từ phía shop hoặc hư hại do vận chuyển.|Film from when the seal is intact until the package is fully open, then message the shop, who will tell you how to send the video. The shop accepts exchanges and returns when the product has a fault on the shop's side or was damaged in transit.
+Đóng|Close
+Đóng khung chat|Close chat
+Tin nhắn|Messages
+Tên của bạn|Your name
+Số điện thoại, không bắt buộc|Phone number, optional
+Nhập tin nhắn|Type a message
+Gửi|Send
+Đang gửi|Sending
+Ảnh|Photo
+Gửi ảnh|Send a photo
+Icon|Emoji
+Chọn icon|Choose an emoji
+Bỏ ảnh|Remove photo
+Ảnh sắp gửi|Photo to send
+Ảnh trong tin nhắn|Photo in message
+Đang tải ảnh|Loading photo
+Ảnh này không còn lưu|This photo is no longer stored
+Bạn cần hỏi mẫu, đặt hàng order hay giao trong ngày thì nhắn ở đây, gửi kèm ảnh cũng được. Câu trả lời của shop hiện trong khung này. Để xem lại, bạn mở web bằng đúng máy và trình duyệt đang dùng.|Message us here to ask about a coaster, pre-order or get same-day delivery. You can attach photos too. The shop's replies appear in this box, usually in Vietnamese. To see them again, open the website on this same device and browser.
+Câu trả lời của shop hiện trong khung này. Để xem lại, bạn mở web bằng đúng máy và trình duyệt đang dùng.|The shop's replies appear in this box. To see them again, open the website on this same device and browser.
+Cuộc chat trước đã đóng. Bạn nhắn tin mới để bắt đầu lại nhé.|The previous chat was closed. Send a new message to start again.
+Cuộc chat trước đã đóng. Bạn điền tên rồi gửi lại nhé.|The previous chat was closed. Enter your name and send again.
+Không đọc được ảnh này, bạn thử ảnh JPG hoặc PNG.|This photo can't be read. Try a JPG or PNG.
+Ảnh này quá nặng, bạn chọn ảnh khác giúp nhé.|This photo is too large. Please choose another.
+Không nhận được ảnh này, bạn chọn ảnh khác giúp nhé.|This photo can't be accepted. Please choose another.
+Bạn chưa nhập tin nhắn.|Please type a message.
+Bạn gửi hơi nhiều ảnh, chờ một lúc rồi gửi tiếp nhé.|You've sent a lot of photos. Wait a while, then send more.
+Bạn nhắn hơi nhanh, chờ vài phút rồi gửi tiếp nhé.|You're sending messages a bit fast. Wait a few minutes, then continue.
+Shop đang nhận nhiều tin nhắn, bạn thử lại sau ít phút.|The shop is receiving many messages. Please try again in a few minutes.
+Tin nhắn cần từ 1 đến 1000 ký tự.|Messages must be 1 to 1,000 characters.
+Tin nhắn dài quá 1000 ký tự, bạn tách ra giúp nhé.|The message is over 1,000 characters. Please split it.
+Xem đơn|View order
+Đơn của bạn|Your order
+Quay lại|Back
+Mẫu đã chọn|Your picks
+Nơi giao|Delivery
+Giao tới đâu?|Where should we deliver?
+Sửa|Edit
+Tên người nhận|Recipient's name
+Số điện thoại|Phone number
+Địa chỉ giao|Delivery address
+Số nhà, đường, phường, tỉnh thành|House number, street, ward, city or province
+Lời nhắn cho shop, không bắt buộc|Note to the shop, optional
+Ví dụ: gọi trước khi giao|For example: call before delivery
+Có mã giảm giá|I have a discount code
+Mã giảm giá|Discount code
+Áp dụng|Apply
+Shop nhận chuyển khoản trước, không thu tiền khi giao. Đơn đã đặt không hủy được, xem|The shop takes bank transfers in advance and does not collect cash on delivery. Orders cannot be cancelled once placed, see the
+. Shop chỉ dùng tên, số điện thoại và địa chỉ để giao đơn này.|. The shop uses your name, phone number and address only to deliver this order.
+Tiếp tục, điền nơi giao|Continue to delivery details
+Đặt hàng và lấy mã QR|Place order and get QR code
+Đang gửi đơn|Placing your order
+Đơn đang trống|Your order is empty
+Đơn đang trống. Mở một mẫu rồi chọn hình bạn thích là bắt đầu được.|Your order is empty. Open a coaster and choose a design you like to get started.
+Mở một mẫu, chọn hình bạn thích rồi bấm "Thêm vào đơn".|Open a coaster, choose a design you like, then tap "Add to order".
+đổi hình|change design
+Tiền hàng|Goods
+Phí giao|Delivery fee
+Miễn phí|Free
+Tổng cộng|Total
+Bạn điền tên người nhận nhé.|Please enter the recipient's name.
+Bạn điền số điện thoại để shop và người giao gọi được.|Please enter a phone number so the shop and the courier can call you.
+Số điện thoại cần đủ 10 số, ví dụ 0901234567.|The phone number needs 10 digits, for example 0901234567.
+Số điện thoại cần đủ 10 số.|The phone number needs 10 digits.
+Bạn điền địa chỉ giao nhé.|Please enter the delivery address.
+Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường, tỉnh thành.|The address is incomplete. Please include the house number, street, ward, and city or province.
+Địa chỉ còn thiếu, bạn ghi rõ số nhà, đường, phường.|The address is incomplete. Please include the house number, street and ward.
+Bạn chưa nhập tên.|Please enter your name.
+Bạn chưa chọn mẫu nào.|You haven't chosen a coaster yet.
+Đơn vừa đổi, bạn bấm áp dụng mã giảm giá lại nhé.|Your order has changed. Please apply the discount code again.
+Mã này không đúng hoặc đã hết hạn.|This code is wrong or has expired.
+Giá hoặc phí giao vừa đổi. Bạn xem lại tổng tiền rồi bấm đặt lần nữa nhé.|The price or delivery fee has just changed. Check the total, then place the order again.
+Có mẫu vừa ngừng bán, bạn tải lại trang giúp shop.|An item is no longer on sale. Please reload the page.
+Số lượng chưa đúng.|The quantity is not valid.
+Số này vừa đặt nhiều đơn. Bạn nhắn shop giúp nhé.|This number has just placed many orders. Please message the shop.
+Số này đang có 2 đơn chờ chuyển khoản. Bạn hoàn tất các đơn đó trước nhé.|This number already has 2 orders waiting for payment. Please complete those first.
+Shop đang nhận nhiều đơn, bạn thử lại sau ít phút.|The shop is receiving many orders. Please try again in a few minutes.
+Shop chưa cài phí giao nên web tạm chưa nhận đơn. Bạn nhắn shop giúp nhé.|The delivery fee hasn't been set, so the website can't take orders yet. Please message the shop.
+Shop chưa mở nhận đơn trên web. Bạn nhắn shop giúp nhé.|The shop isn't taking orders on the website yet. Please message the shop.
+Web tạm chưa nhận đơn vì shop đang cài đặt tài khoản nhận tiền hoặc phí giao. Các mẫu bạn chọn vẫn được giữ trên máy này.|The website isn't taking orders for now because the shop is setting up its bank account or delivery fee. Your picks are kept on this device.
+Web đang không kết nối được để nhận đơn, bạn thử tải lại trang. Các mẫu bạn chọn vẫn được giữ trên máy này.|The website can't connect to take orders. Try reloading the page. Your picks are kept on this device.
+Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.|Can't connect to the server. Check your connection and try again.
+Máy chủ đang bận, bạn thử lại sau.|The server is busy. Please try again later.
+Trình duyệt đã đầy bộ nhớ, thử ảnh nhỏ hơn.|The browser's storage is full. Try a smaller photo.
+Ảnh chụp|Photo
+Hình nào cũng được, shop chọn giúp|Any design, let the shop choose
+Shop chọn giúp|Shop's choice
+Bớt số lượng|Decrease quantity
+Thêm số lượng|Increase quantity
+Chất liệu|Material
+Đá diatomite|Diatomite stone
+Cỡ|Size
+10 × 10 cm, dày 0,9 cm|10 × 10 cm, 0.9 cm thick
+Còn lại|Left
+Xem trên Shopee|View on Shopee
+Đổi sang hình này|Change to this design
+Xem đơn và đặt|View order and check out
+Bạn chọn một hình ở trên trước nhé.|Please choose a design above first.
+Đặt hàng thành công|Order placed
+Đơn của bạn tới đâu rồi?|Where is your order?
+Mã đơn|Order code
+Số điện thoại đặt hàng|Phone number used to order
+Đang tìm đơn|Looking for your order
+Không thấy đơn khớp với mã và số điện thoại này. Bạn kiểm tra lại giúp nhé.|No order matches this code and phone number. Please check them again.
+Không thấy đơn này.|This order was not found.
+Chờ bạn chuyển khoản|Waiting for your transfer
+Shop đang kiểm tra tiền|The shop is checking your payment
+Shop đã nhận tiền|Payment received
+Đơn đã đóng|Order closed
+Đang đóng gói|Packing
+Đang giao|Out for delivery
+Đã giao|Delivered
+Hoàn hàng|Returned
+Shop xem tài khoản rồi xác nhận, bạn không cần làm gì thêm. Giữ mã đơn này để theo dõi.|The shop checks its account and confirms. You don't need to do anything else. Keep this order code to follow your order.
+Shop chưa thấy tiền của đơn này. Nếu bạn đã chuyển,|The shop hasn't seen the payment for this order. If you have sent it,
+kèm mã đơn nhé.|with your order code.
+Đơn chưa được báo chuyển khoản trong 30 phút nên đã đóng. Bạn đã chuyển tiền rồi thì bấm nút dưới đây.|No transfer was reported within 30 minutes, so the order was closed. If you have already sent the money, tap the button below.
+Đơn này đã đóng. Nếu bạn đã chuyển tiền, nhắn shop kèm mã đơn nhé.|This order is closed. If you have sent the money, message the shop with your order code.
+Tôi đã chuyển khoản|I have transferred
+Còn|You have
+để chuyển khoản.|left to transfer.
+Quét mã bằng app ngân hàng, số tiền và nội dung đã điền sẵn. Đang mở web trên điện thoại thì lưu ảnh QR rồi chọn ảnh trong app ngân hàng.|Scan the code with a Vietnamese banking app. The amount and message are already filled in. If you're on your phone, save the QR image and open it in your banking app.
+Bản xem thử, đừng chuyển tiền thật.|This is a demo. Do not send real money.
+Ngân hàng|Bank
+Số tài khoản|Account number
+Chủ tài khoản|Account holder
+Số tiền|Amount
+Nội dung|Message
+Sao chép|Copy
+Đã sao chép|Copied
+Lưu ảnh QR|Save QR image
+Không tạo được mã QR, bạn chuyển theo thông tin bên cạnh nhé.|The QR code couldn't be created. Please transfer using the details shown.
+Lót ly đá diatomite, bán từ 2026.|Diatomite coasters, on sale since 2026.
+Phường Phước Long, TP. Hồ Chí Minh|Phước Long Ward, Ho Chi Minh City
+Xem hàng|Browse
+Bao lì xì Tết|Tết envelopes
+Mua hàng|Shopping
+Đặt hàng|Place an order
+Mèo rừng|Wildcat
+Mèo Thỏ bá đạo|Cheeky Cat and Rabbit
+Táo mèo|Apple Cat
+Tô ma tô|Tomato
+Pastel đáng yêu|Lovely Pastel
+Gấu mèo đen|Black Bear and Cat
+Bánh donut|Donut
+Bánh ngọt|Pastries
+Cún vàng vuông|Square Yellow Puppy
+Gạch hoa|Floral Tile
+Khuy cài áo|Shirt Buttons
+Táo mèo đỏ|Red Apple Cat
+Emoji hoạt hình|Cartoon Emoji
+Táo Apple|Apple
+Bé Cừu|Little Sheep
+Biển cả|The Sea
+Mèo cưng|Pet Cats
+Thỏ Bunny|Bunny
+Bao lì xì Thỏ Mèo, set 10|Rabbit and Cat lucky money envelopes, set of 10
+Bé Sao Nhỏ|Little Star
+Cún iu Puppy|Puppy Love
+Đĩa CD retro|Retro CD
+Câu chuyện đồ chơi|Toy Story
+Maruko và Hanawa|Maruko and Hanawa
+Xóm nhí nhố|Silly Neighbourhood
+Lót chuột kê tay|Mouse pad with wrist rest
+Bình nước 500ml|500 ml water bottle
+Hàng in lệch, 40.000đ|Misprinted items, 40,000đ
+Vải chắp xanh lá|Green patchwork
+Mèo đen trắng|Black and white cat
+Sọc vàng|Yellow stripes
+Mèo Good|Good cat
+Thỏ cài hoa|Rabbit with a flower
+Thỏ giơ tay|Rabbit, arms up
+Mèo giơ tay|Cat, arms up
+Cún đốm|Spotted puppy
+Cún đeo tai nghe|Puppy with headphones
+Happy xanh rêu|Moss green Happy
+Cún dài|Long puppy
+Táo thắt nơ|Apple with a bow
+Chữ Apple|The word Apple
+Mèo trong quả táo|Cat in an apple
+Nền xanh lá|Green background
+Cà chua lớn|Big tomato
+Chùm cà chua|Tomatoes on the vine
+Nền kẻ ô|Checked background
+Túi lưới Lucky|Lucky net bag
+Trái tim|Hearts
+Sao|Stars
+Nơ|Bows
+Sọc lượn|Wavy stripes
+Gấu trúc|Panda
+Mèo đen|Black cat
+Gấu đen|Black bear
+Voi|Elephant
+Dâu tây|Strawberry
+Kem xanh|Blue icing
+Sô cô la|Chocolate
+Dâu hồng|Pink strawberry
+Doughnut dâu|Strawberry doughnut
+Bánh mì sô cô la|Chocolate bread
+Cún nơ đỏ|Puppy, red bow
+Cún vòng cổ xanh|Puppy, blue collar
+Cún đội mũ xanh|Puppy, blue hat
+Cún lông xù|Fluffy puppy
+Hồng dây xoắn|Pink scrolls
+Hồng nhánh hoa|Pink flower branch
+Xanh lá bông lớn|Green, big flower
+Xanh lá viền đậm|Green, bold outline
+Sao hồng nền sọc|Pink stars on stripes
+Sao đen nền ca rô|Black stars on checks
+Sao xanh nền cam|Blue stars on orange
+Sao đen nền trắng|Black stars on white
+Khuy xanh ca rô|Blue checked button
+Khuy vàng|Yellow button
+Khuy hồng chấm bi|Pink polka dot button
+Khuy chắp vải|Patchwork button
+Mèo và táo đỏ|Cat and red apples
+Nhiều táo|Lots of apples
+Kem và táo|Ice cream and apple
+Mặt vàng|Yellow face
+Mặt hồng|Pink face
+Mặt trắng tím|White and purple face
+Mặt xanh dương|Blue face
+Táo ca rô xanh|Blue checked apple
+Táo xanh lá|Green apple
+Táo đỏ chấm bi|Red polka dot apple
+Táo hồng|Pink apple
+Cừu nền hồng|Sheep on pink
+Cừu ôm trăng|Sheep holding the moon
+Cừu gặm cỏ|Grazing sheep
+Cừu nền xanh|Sheep on blue
+Sao biển cam|Orange starfish
+Ốc cam|Orange sea snail
+Ốc xanh|Blue sea snail
+Sò xanh|Blue scallop
+Sao biển xanh|Blue starfish
+Sò cam|Orange scallop
+Hổ|Tiger
+Cừu|Sheep
+Gấu|Bear
+Chuột hamster|Hamster
+Cherry nền ca rô|Cherry on checks
+Bánh kem hồng|Pink cake
+Bánh kem xanh|Blue cake
+Cherry nhỏ|Small cherries
+Mèo nâu trắng|Brown and white cat
+Mèo trắng|White cat
+Mèo cam|Orange cat
+Mèo xám|Grey cat
+Thỏ và sao|Rabbit and stars
+Ba chú thỏ|Three rabbits
+`.trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]}));
+const nh=(n,a,b=a+'s')=>n+' '+(+n===1?a:b),tien=s=>s.replace(/\d{1,3}(?:\.\d{3})+(?=đ|$)/g,x=>x.replace(/\./g,','));
+// Bảng phí: "1 đến 10 phần: 14.000đ; từ 20 phần: 25.000đ"
+const phi=s=>tien(s).replace(/Mỗi đơn/i,'Per order').replace(/(\d+) đến (\d+) phần/g,'$1 to $2 items').replace(/từ (\d+) phần/gi,'$1 items or more');
+// "Tên mẫu (Hình) x 2, Tên khác x 1"
+const mon=s=>s.replace(/(.+?)(?: \((.+?)\))? x (\d+)(, |$)/g,(_,a,b,n,c)=>d(a)+(b?' ('+d(b)+')':'')+' x '+n+c);
+const cap=s=>{if(D.has(s))return D.get(s);const i=s.lastIndexOf(', ');return i<0?d(s):d(s.slice(0,i))+', '+d(s.slice(i+2))};
+const giam=s=>s.split(' · ').map(x=>x.replace(/^(.+): giảm (\d+)%(?: (.+))?$/,(_,a,n,b)=>`${d(a)}: ${n}% off`+(b?' '+(nho.get(b)||b):''))).join(' · '),nho=new Map([...D].map(([a,b])=>[a.toLowerCase(),b.toLowerCase()]));
+const R=[
+[/^.+: giảm \d+%.*$/,s=>giam(s)],
+[/^Từ ([\d.]+đ)$/,(_,a)=>'From '+tien(a)],[/^Giao từ ([\d.]+đ)$/,(_,a)=>'Delivery from '+tien(a)],[/^Giao ([\d.]+đ)$/,(_,a)=>'Delivery '+tien(a)],
+[/^(\d+) mẫu$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],
+[/^([\d.]+đ) một (miếng|phần)$/,(_,a,b)=>tien(a)+(b==='phần'?' each':' per piece')],[/^Thêm vào đơn, (.+)$/,(_,a)=>'Add to order, '+tien(a)],
+[/^Đã thêm (\d+) miếng, shop chọn hình\.$/,(_,n)=>`Added ${nh(n,'piece')}, shop's choice of design.`],[/^Đã thêm (\d+) miếng (.+)\.$/,(_,n,h)=>`Added ${nh(n,'piece')}: ${d(h)}.`],[/^Đã thêm (\d+)\.$/,(_,n)=>`Added ${n}.`],
+[/^(.+), hình (.+), 10 × 10 cm\. Laptop và ly vẽ theo cùng tỉ lệ\.$/,(_,a,b)=>`${d(a)}, ${d(b)} design, 10 × 10 cm. The laptop and glass are drawn to the same scale.`],
+[/^Lót ly (.+), (.+), trên mặt bàn$/,(_,a,b)=>`${d(a)} coaster, ${d(b)}, on a desk`],[/^Lót ly (.+)$/,(_,a)=>d(a)+' coaster'],
+[/^Chọn (.+)$/,(_,a)=>'Choose '+d(a)],[/^Xem (.+) trên Shopee$/,(_,a)=>`View ${d(a)} on Shopee`],[/^Đổi hình (.+)$/,(_,a)=>'Change design: '+cap(a)],[/^Bớt (.+)$/,(_,a)=>'Remove one: '+cap(a)],[/^Thêm (.+)$/,(_,a)=>'Add one: '+cap(a)],
+[/^(\d+) món, chưa gồm phí giao$/,(_,n)=>nh(n,'item')+', delivery not included'],[/^Đơn đang có (\d+) món, tạm tính (.+)\.$/,(_,n,a)=>`Your order has ${nh(n,'item')}, subtotal ${tien(a)}.`],
+[/^Phí giao, (\d+) phần$/,(_,n)=>'Delivery fee, '+nh(n,'item')],[/^Mua thêm (.+) để được miễn phí giao$/,(_,a)=>`Add ${tien(a)} more for free delivery`],[/^Mã QR chuyển khoản (.+)$/,(_,a)=>'Transfer QR code '+tien(a)],[/^Mã này dùng cho đơn từ (.+)\.$/,(_,a)=>`This code is for orders from ${tien(a)}.`],
+[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
+[/^(.+) vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé\.$/,(_,a)=>d(a)+' has just sold out. Remove it, then continue.'],[/^(.+) vừa ngừng bán nên đã bỏ khỏi đơn\.$/,(_,a)=>d(a)+' is no longer on sale, so it was removed from your order.'],
+[/^Giá hoặc phí giao vừa đổi, tổng mới là (.+?đ)\. .+$/,(_,a)=>`The price or delivery fee has just changed. The new total is ${tien(a)}. Check it, then place the order again.`],
+[/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Giao qua SPX, tính theo số phần trong đơn\. (.+)\. Mỗi miếng .+$/,(_,a)=>`Delivered by SPX, based on the number of items in the order. ${phi(a)}. Each coaster, gift box or set of envelopes counts as one item.`],[/^(.+đ) một đơn, giao qua SPX\.$/,(_,a)=>tien(a)+' per order, delivered by SPX.'],
+[/^(?:\d+ đến \d+ phần|Mỗi đơn): .+$/,s=>phi(s)],[/^(GO\w+): (.+)$/,(_,a,b)=>a+': '+d(b)],[/^(.+ x \d+)\. Tổng (.+)\.$/,(_,a,b)=>`${mon(a)}. Total ${tien(b)}.`],[/^.+ x \d+$/,s=>mon(s)],
+[/^(.+), mã vận đơn$/,(_,a)=>a+', tracking number'],[/^Nhắn shop, có (\d+) tin mới$/,(_,n)=>`Message us, ${nh(n,'new message')}`],[/^Trả lời tự động, (.+)$/,(_,a)=>'Automatic reply, '+a],
+[/^, ([\d.]+đ)$/,(_,a)=>', '+tien(a)],[/^(.+), ([^,]+)$/,(s,a,b)=>D.has(a)||D.has(b)?d(a)+', '+d(b):s],[/^(.+),$/,(s,a)=>D.has(a)?D.get(a)+',':s],[/^-?[\d.]+đ$/,s=>tien(s)],[/^([\d.]+đ|[A-Z0-9]+)$/,s=>tien(s)]];
+// Dịch một câu, giữ khoảng trắng hai đầu. Không có trong bảng thì để nguyên.
+function d(s){const k=s.trim().replace(/\s+/g,' ');if(!k)return s;let v=D.get(k);if(v===undefined)for(const [r,f] of R)if(r.test(k)){v=k.replace(r,f);break}return v===undefined||v===k?s:s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0]}
+const TT=['placeholder','aria-label','alt','title'],bo=e=>!e||e.closest('script,style,textarea,.tn,[translate=no]')&&!e.closest('.tn small,.tn .anh');
+const chu=n=>{if(bo(n.parentElement))return;const v=d(n.data);if(v!==n.data)n.data=v},tt=e=>{for(const a of TT)if(e.hasAttribute(a)){const s=e.getAttribute(a),v=d(s);if(v!==s)e.setAttribute(a,v)}};
+const cay=g=>{if(g.nodeType===3)return chu(g);if(g.nodeType!==1)return;tt(g);const w=document.createTreeWalker(g,5);while(w.nextNode())w.currentNode.nodeType===3?chu(w.currentNode):tt(w.currentNode)};
+new MutationObserver(L=>{for(const m of L)m.type==='childList'?m.addedNodes.forEach(cay):m.type==='characterData'?chu(m.target):tt(m.target)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TT});
+if(document.body)cay(document.body);
+window.GD_EN=d;
+})();

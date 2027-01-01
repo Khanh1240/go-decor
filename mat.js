@@ -15,7 +15,7 @@ float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 void main(){vec3 q=P+2.;float a=ns(q*9.),b=ns(q*46.),c=ns(q*95.);
 vec3 da=vec3(.975,.945,.885)*(.93+.05*a+.05*b);da*=1.-.16*smoothstep(.74,.9,c)*(K>.5?1.:.5);vec3 mau=da;
-if(K<.5){vec2 w=P.xy/.945;vec4 x=texture2D(t,vec2(w.x*.5+.5,.5-w.y*.5));mau=da*(1.-x.a)+x.rgb*(.965+.07*b);}
+if(K<.5){vec2 w=P.xy/.98;vec4 x=texture2D(t,vec2(w.x*.5+.5,.5-w.y*.5));mau=da*(1.-x.a)+x.rgb*(.965+.07*b);}
 if(K<.5&&u>=0.){float r=length(P.xy)+(a-.5)*.05,v=smoothstep(.5,.56,r)*(1.-smoothstep(.63,.7,r))+.42*(1.-smoothstep(.5,.6,r));float s=smoothstep(0.,.07,u)*(1.-smoothstep(.15,1.,u+(a-.5)*.3));mau*=1.-.5*v*s;}
 vec3 n=normalize(N+vec3(a-.5,b-.5,0.)*.07),l=normalize(vec3(-.45,.75,.9));float d=max(dot(n,l),0.),e=max(dot(n,normalize(l+vec3(0,0,1))),0.);
 vec3 s=mau*(vec3(.52,.47,.42)+vec3(.62,.6,.57)*d)+.05*pow(e,22.);gl_FragColor=vec4(s,1.);}`));
@@ -24,7 +24,7 @@ const um=gl.getUniformLocation(pg,'m'),uu=gl.getUniformLocation(pg,'u'),buf=gl.c
 gl.enable(gl.DEPTH_TEST);gl.bindBuffer(gl.ARRAY_BUFFER,buf);[3,3,1].forEach((s,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,28,[0,12,24][i])});
 // Đường viền: tròn, hoặc vuông bo góc. Dày 0,9 trên bề ngang 10.
 function khoi(vuong){const C=[],H=.09,B=.022;
-  if(vuong)for(let g=0;g<4;g++)for(let j=0;j<=12;j++){const a=(g*90+j*7.5)*R,q=(g*90+45)*R;C.push([Math.sign(Math.cos(q))*.84+.16*Math.cos(a),Math.sign(Math.sin(q))*.84+.16*Math.sin(a),Math.cos(a),Math.sin(a)])}
+  if(vuong)for(let g=0;g<4;g++)for(let j=0;j<=12;j++){const a=(g*90+j*7.5)*R,q=(g*90+45)*R;C.push([Math.sign(Math.cos(q))*.75+.25*Math.cos(a),Math.sign(Math.sin(q))*.75+.25*Math.sin(a),Math.cos(a),Math.sin(a)])}
   else for(let i=0;i<120;i++){const a=i*3*R;C.push([Math.cos(a),Math.sin(a),Math.cos(a),Math.sin(a)])}
   const V=[],v=(c,s,z,nz,k)=>V.push(c[0]*s,c[1]*s,z,...(Math.abs(nz)===1?[0,0,nz]:[c[2]*Math.sqrt(1-nz*nz),c[3]*Math.sqrt(1-nz*nz),nz]),k),T=1-B;
   C.forEach((c,i)=>{const d=C[(i+1)%C.length],o=[0,0,1,0],dai=(s1,z1,n1,s2,z2,n2)=>{for(const [x,s,z,n] of [[c,s1,z1,n1],[c,s2,z2,n2],[d,s2,z2,n2],[c,s1,z1,n1],[d,s2,z2,n2],[d,s1,z1,n1]])v(x,s,z,n,1)};

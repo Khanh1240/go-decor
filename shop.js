@@ -11,7 +11,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s){const 
 const sub=()=>Object.keys(cart).reduce((a,k)=>a+cart[k]*by[ma1(k)].gia,0),het=p=>p.stock===0,dem=id=>Object.keys(cart).reduce((a,k)=>a+(!id||ma1(k)===id?cart[k]:0),0);
 // Hình nhỏ của một mẫu, cắt từ ảnh bộ
 const hh=(id,h)=>{const x1=Math.max(0,h.cx-h.r),y1=Math.max(0,h.cy-h.r),d=Math.min(Math.min(470,h.cx+h.r)-x1,Math.min(384,h.cy+h.r)-y1),g=(c,a,w)=>Math.max(0,Math.min(100,(a>0&&c+h.r<=w?c-d/2:a>0?w-d:0)/(w-d)*100)).toFixed(1)+'%';return `<span class="hh${I[id].dang.startsWith('Tròn')?'':' v'}" style="background-image:url(img/${id}.webp);background-size:${(47000/d).toFixed(1)}% auto;background-position:${g(h.cx,x1,470)} ${g(h.cy,y1,384)}"></span>`};
-const CAT=Object.entries(I).flatMap(([id,i])=>by[id]?i.hinh.filter(h=>h.cat).map(h=>({id,ten:h.ten,src:`img/${h.cat}.webp`,v:i.dang==='Vuông'})):[]);
+const CAT=Object.entries(I).flatMap(([id,i])=>by[id]?i.hinh.filter(h=>h.cat).map(h=>({id,ten:h.ten,src:`img/${h.cat}.webp?v=2`,v:i.dang==='Vuông'})):[]);
 
 const LY=P.filter(p=>p.theme!=='qua'),gia=LY.map(p=>p.gia),phi=S.ship_fee,muc=GD.shipRows(S),mucT=muc.map(([t,f],i)=>(i?t.toLowerCase():t)+': '+vnd(f)).join('; ');
 $('fgia').textContent='Từ '+vnd(Math.min(...gia));
@@ -74,7 +74,7 @@ $('tables').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('wood'
 $('put').onclick=()=>{$('put').textContent=$('cup').classList.toggle('on')?'Nhấc ly ra':'Đặt ly lên'};
 $('addd').onclick=()=>{const d=D[desk];$('addd').textContent=set(khoa(d.id,d.ten),1)?'Hết hàng':'Đã thêm';setTimeout(()=>$('addd').textContent='Chọn hình này',1400)};
 // Miếng lót xoay ở đầu trang
-const DAU=['c-tho-hoa','c-meo-good','c-gach','c-toma','c-panda'].map(c=>CAT.find(d=>d.src===`img/${c}.webp`)).filter(Boolean),tam=el=>m=>el.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===m));
+const DAU=['c-tho-hoa','c-meo-good','c-gach','c-toma','c-panda'].map(c=>CAT.find(d=>d.src===`img/${c}.webp?v=2`)).filter(Boolean),tam=el=>m=>el.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===m));
 if(DAU.length){const M=MAT($('xoay'),{nut:$('mats'),doi:tam($('mats'))}),di=i=>{[...$('doi').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));return M.dat(DAU[i].src,DAU[i].v)};
   $('doi').innerHTML=DAU.map((d,i)=>`<button data-i="${i}" aria-label="${esc(by[d.id].name)}, ${esc(d.ten)}"><img src="${d.src}" alt="" width="60" height="60"></button>`).join('');
   $('doi').onclick=e=>{const b=e.target.closest('button');if(b)di(+b.dataset.i)};$('uot').addEventListener('click',()=>M.uot());

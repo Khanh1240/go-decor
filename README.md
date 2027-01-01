@@ -3,6 +3,7 @@
 | File | Dùng để |
 |---|---|
 | `index.html`, `shop.js` | Trang bán hàng khách nhìn thấy |
+| `en.js` | Bản tiếng Anh của trang bán hàng, chỉ tải khi khách bấm English hoặc mở link có `?lang=en`. Thêm mẫu mới thì ghi tên tiếng Anh vào đây |
 | `mat.js` | Miếng lót ly 3D xoay được. Mặt trước lấy ảnh thật, cạnh và mặt sau là mô phỏng |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `chat.js` | Khung chat của khách trên trang bán hàng |

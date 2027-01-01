@@ -5,6 +5,15 @@
 <title>Gỗ Decor 'n more</title>
 <meta name="claude:search" content="Website cửa hàng lót ly đá diatomite. Khách lọc mẫu theo chủ đề và hình dáng, xem chi tiết từng mẫu, đặt thử lót ly lên mặt bàn, chọn phần quà, đặt hàng, tra đơn hoặc mua trên Shopee.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Tiếng Anh: ?lang=en hoặc nút ở đầu trang, máy khách nhớ lựa chọn. Nội dung dịch nằm trong en.js
+(()=>{const h=document.documentElement,K='godecor-lang',F=['f-name','f-phone','f-addr','f-note'],$=i=>document.getElementById(i);let l=new URLSearchParams(location.search).get('lang');
+try{if(l==='en'||l==='vi')localStorage.setItem(K,l);else l=localStorage.getItem(K)}catch(e){}
+if(l==='en'){h.lang='en';h.classList.add('cho');const s=document.createElement('script');s.src='en.js?v=1';s.onload=s.onerror=()=>h.classList.remove('cho');document.head.append(s)}
+addEventListener('DOMContentLoaded',()=>{const b=$('tieng'),en=l==='en';b.textContent=en?'Tiếng Việt':'English';b.lang=en?'vi':'en';
+try{const o=JSON.parse(sessionStorage.getItem(K)||'{}');sessionStorage.removeItem(K);for(const i in o)$(i).value=o[i]}catch(e){}
+b.onclick=()=>{const u=new URL(location);try{localStorage.setItem(K,en?'vi':'en');sessionStorage.setItem(K,JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value]))));u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',en?'vi':'en')}u.href===location.href?location.reload():location.href=u}})})();
+</script><style>.cho body{visibility:hidden}</style>
 <meta name="description" content="Lót ly đá diatomite in hình mèo, thỏ, bánh trái. Chọn hình, đặt hàng ngay trên web, chuyển khoản bằng mã QR.">
 <meta property="og:title" content="Gỗ Decor 'n more, lót ly đá diatomite"><meta property="og:description" content="Xoay xem từng miếng, chọn hình rồi đặt ngay trên web. Gửi từ TP. Hồ Chí Minh."><meta property="og:type" content="website"><meta property="og:url" content="https://khanh1240.github.io/go-decor/"><meta property="og:image" content="https://khanh1240.github.io/go-decor/img/meo-tho.webp">
 <link rel="icon" href="img/c-meo-good.webp">
@@ -34,14 +43,16 @@ a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;heigh
 header{position:sticky;top:0;z-index:9;background:var(--main)}
 header .in{display:flex;align-items:center;gap:26px;height:72px}
 header img{height:50px;width:auto}header nav{display:flex;gap:24px;margin-left:auto}
+.ngu{min-height:44px;padding:8px 2px;border:0;background:none;color:var(--ink);font:500 16px "Be Vietnam Pro",sans-serif;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;cursor:pointer}
 header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 @media(hover:hover){header nav a:hover{text-decoration:underline}.btn:hover{background:var(--inkh)}.btn.w:hover{background:var(--blush)}}
-@media(max-width:820px){html{scroll-padding-top:124px}header .in{flex-wrap:wrap;gap:0 16px;height:auto;padding-top:8px}#navtra{margin-left:auto}header .btn{min-height:44px;padding:8px 16px;font-size:15px}#navtra[hidden]+.btn{margin-left:auto}header nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:22px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;font-size:15px}}
+@media(max-width:820px){html{scroll-padding-top:124px}header .in{flex-wrap:wrap;gap:0 16px;height:auto;padding-top:8px}#navtra{margin-left:auto}header .in::after{content:"";order:2;flex-basis:100%}header .btn{min-height:44px;padding:8px 16px;font-size:15px}#navtra[hidden]+.btn{margin-left:auto}header .ngu{order:4;font-size:15px;margin-left:auto}header nav{order:3;flex:1 1 0;width:0;margin:0 0 0 -16px;padding:0 16px;gap:22px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;font-size:15px}}
 @media(max-width:380px){header .in{gap:0 8px}header img{height:40px}header .btn{padding:8px 13px}}
 </style>
 <header><div class="in">
 <a href="#dau-trang" aria-label="Gỗ Decor 'n more, về đầu trang"><img src="img/logo.png" alt="Gỗ Decor 'n more" width="372" height="215"></a>
 <nav aria-label="Chính"><a href="#mau">Mẫu lót ly</a><a href="#thu-ban">Thử lên bàn</a><a href="#phan-qua">Phần quà</a><a href="#cach-dung">Cách dùng</a><a href="#chinh-sach">Chính sách</a><a href="#hoi-dap">Thắc mắc</a></nav>
+<button class="ngu" id="tieng" translate="no">English</button>
 <button class="btn w" id="navtra" data-tra hidden>Tra đơn</button>
 <button class="btn" data-gio>Đã chọn <span id="count">0</span></button>
 </div></header>
@@ -50,6 +61,7 @@ header nav a{text-decoration:none;font-weight:500;padding:10px 0}
 .hero{background:var(--main);padding:clamp(20px,3vw,40px) 0 clamp(48px,6vw,80px);overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(42px,5.5vw,76px);line-height:1.06}
+html[lang=en] .hero h1{font-size:clamp(38px,4.7vw,64px)}
 .hero p{font-size:18px;margin:20px 0 28px;max-width:40ch}
 .act{display:flex;flex-wrap:wrap;gap:12px}
 .san{width:100%;max-width:500px;margin:auto}
@@ -113,7 +125,7 @@ dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddin
 </style>
 <section id="mau"><div class="in">
 <div class="top"><h2>Bàn bạn hợp với ai?</h2><div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div></div>
-<div class="flt"><p id="dem" role="status"></p><label>Hình dáng<select id="dang"><option value="">Tất cả</option><option>Tròn</option><option>Vuông</option><option>Lục giác</option><option>Cắt theo hình</option></select></label><label>Sắp xếp<select id="xep"><option value="">Theo shop</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></label></div>
+<div class="flt"><p id="dem" role="status"></p><label>Hình dáng<select id="dang"><option value="">Tất cả</option><option value="Tròn">Tròn</option><option value="Vuông">Vuông</option><option value="Lục giác">Lục giác</option><option value="Cắt theo hình">Cắt theo hình</option></select></label><label>Sắp xếp<select id="xep"><option value="">Theo shop</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></label></div>
 <div class="grid" id="grid"></div>
 <div class="more"><button class="btn" id="all">Xem hết các mẫu</button></div>
 <div class="oth"><h3>Các mẫu nhân vật và đồ dùng khác, xem hình trên Shopee</h3><ul id="oth"></ul></div>
@@ -142,7 +154,7 @@ dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddin
 </style>
 <section class="desk" id="thu-ban"><div class="in lab">
 <div class="wood" id="wood" data-t="sang"><div class="lap"><div class="keys"></div><div class="pad"></div></div>
-<div class="cst"><img id="cst" src="img/c-tho-hoa.webp" alt="Lót ly Mèo Thỏ bá đạo trên mặt bàn"></div>
+<div class="cst"><img id="cst" src="img/c-tho-hoa.webp?v=2" alt="Lót ly Mèo Thỏ bá đạo trên mặt bàn"></div>
 <svg class="cup" id="cup" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#e8f3f4" opacity=".82"/><circle cx="100" cy="100" r="98" fill="none" stroke="#fff" stroke-width="4"/><circle cx="100" cy="100" r="84" fill="#7a4221"/><path d="M22 92c30-34 52 22 82-6s46-10 74 4c2 50-32 92-78 92S20 144 22 92Z" fill="#b9793f"/><path d="M40 122c26-18 40 14 66 0s38-6 56-2c-8 28-32 50-62 50s-52-20-60-48Z" fill="#dcae78"/><g fill="#fff" opacity=".62" stroke="#fff" stroke-width="2"><rect x="52" y="50" width="42" height="42" rx="9" transform="rotate(-16 73 71)"/><rect x="104" y="62" width="44" height="44" rx="9" transform="rotate(22 126 84)"/><rect x="78" y="108" width="40" height="40" rx="9" transform="rotate(8 98 128)"/></g><path d="M22 62a88 88 0 0 1 40-41" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div>
 <div><h2>Đặt thử lên bàn của bạn</h2>
 <p id="cname" aria-live="polite">Mèo Thỏ bá đạo, 10 × 10 cm. Laptop và ly vẽ theo cùng tỉ lệ.</p>
@@ -208,7 +220,7 @@ dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);paddin
 .li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--track)}.li img{width:60px;height:60px;object-fit:cover;border-radius:12px}.li .hh{width:60px}.li p{font-size:15px;line-height:1.45}
 .gio{width:min(480px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:24px 0 0 24px;overflow:hidden}.gio[open]{display:flex;flex-direction:column;animation:gio 320ms cubic-bezier(.32,.72,0,1)}@keyframes gio{from{transform:translateX(100%)}}
 .gio[open]::backdrop,#dlg[open]::backdrop,.track[open]::backdrop{animation:mo 220ms ease}@keyframes mo{from{opacity:0}}#dlg[open],.track[open]{animation:len 260ms var(--out)}@keyframes len{from{opacity:0;transform:translateY(18px)}}
-.gh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 22px}.gh h2{font-size:26px;margin-right:auto}.gh .x{position:static;flex:none}.gh .cp{margin:0;min-height:44px}
+.gh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 22px}.gh h2{font-size:26px;margin-right:auto}.gh .x{position:static;flex:none}.gh .cp{margin:0;min-height:44px;flex:none}
 .buoc{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0 22px 12px;font-size:14px}.buoc li{border-top:5px solid var(--track);padding-top:6px}.buoc .on{border-color:var(--strong);font-weight:700}
 .gb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 20px}.gf{padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--track);background:#fff}.gf .btn{width:100%;min-height:54px;margin-top:12px;font-size:17px}.gf[hidden]{display:none}.gf .bad{margin-top:8px}
 .tt2{background:var(--blush);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px}.tt2 p{margin-right:auto}.tt2 .cp{background:#fff;flex:none;margin:0;min-height:44px}
@@ -298,6 +310,6 @@ footer{padding-bottom:96px}
 <dialog id="dlg" aria-labelledby="dten"></dialog>
 <footer><div class="in"><div><b>Gỗ Decor 'n more</b><p>Lót ly đá diatomite, bán từ 2026.<br>Phường Phước Long, TP. Hồ Chí Minh</p></div><div><b>Xem hàng</b><a href="#mau">Mẫu lót ly</a><a href="#phan-qua">Phần quà</a><a href="#qua-tet">Bao lì xì Tết</a></div><div><b>Mua hàng</b><a href="#dat-hang">Đặt hàng</a><a href="#chinh-sach">Chính sách mua hàng</a><a href="#hoi-dap">Thắc mắc</a><button class="lc" data-chat>Nhắn shop</button><a id="fsp" hidden>Shopee</a></div></div></footer>
 
-<script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=5"></script><script src="mat.js?v=1"></script><script src="shop.js?v=7" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
+<script src="config.js?v=2"></script><script src="data.js?v=3"></script><script src="store.js?v=5"></script><script src="mat.js?v=2"></script><script src="shop.js?v=8" defer></script><script src="tin.js?v=1" defer></script><script src="chat.js?v=2" defer></script>
 </body>
 </html>
