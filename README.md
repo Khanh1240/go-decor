@@ -12,6 +12,7 @@
 | `sku.js` | Kéo khung và nắn ảnh chụp thành mặt miếng lót khi thêm SKU ở trang quản trị |
 | `admin.html`, `admin.js`, `admin.css` | Trang quản trị |
 | `dau.js` | Chạy đầu tiên ở trang bán hàng: chọn tiếng Việt hay tiếng Anh, mở đúng trang theo link. Số `?v=` của `en.js` nằm ở đây |
+| `hieu.js` | Tên shop, logo và ảnh trên tab của cả hai trang, lấy từ Cài đặt. Bản có sẵn ghi ở `GOC` |
 | `khung.js` | Không cho trang khác nhúng trang quản trị vào khung |
 | `hai.js` | Mã 2 bước và nhật ký đổi tài khoản nhận tiền trong trang quản trị |
 | `.github/workflows/canh-tai-khoan.yml` | Khoảng 15 phút xem tài khoản nhận tiền một lần, bị đổi thì GitHub gửi email |
@@ -83,6 +84,10 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Ảnh có sẵn nằm trên GitHub Pages. Ảnh tải lên ở trang quản trị được thu nhỏ rồi mới lưu vào Supabase.
 - Trang quản trị chỉ tải đơn 62 ngày gần đây, sau đó mỗi phút chỉ hỏi đơn mới thay đổi.
 - Gói Free không tự sao lưu. Vào Cài đặt bấm "Tải bản sao lưu" mỗi tuần, trang Tổng quan sẽ nhắc. File có thông tin khách nên không để lên GitHub.
+
+## Tên shop, logo, ảnh trên tab
+- Đổi ở Cài đặt, mục đầu tiên. Trang bán hàng và trang quản trị đặt riêng, trang quản trị để trống ô nào thì lấy theo trang bán hàng.
+- Hình và tên hiện ra khi gửi link qua Zalo, Facebook nằm sẵn trong `index.html` (các dòng `og:`), đổi trong Cài đặt không ảnh hưởng tới. Muốn đổi thì sửa file đó.
 
 ## SKU
 - Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: tải ảnh, chọn dáng, kéo 4 chấm vào mép miếng lót, xem trước rồi lưu.

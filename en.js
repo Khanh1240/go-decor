@@ -226,7 +226,6 @@ Mẫu này chưa bán trên web, bạn xem trên Shopee.|This one is not sold on
 Chưa thấy mẫu nào khớp. Bạn thử từ ngắn hơn, ví dụ "mèo" hoặc "bánh".|No match found. Try a shorter word, for example "cat" or "cake".
 Đã chọn|Selected
 Chính|Main
-Gỗ Decor 'n more, về đầu trang|Gỗ Decor 'n more, back to top
 Bản xem thử, đơn đặt ở đây chỉ lưu trong trình duyệt này.|Demo version. Orders placed here are saved in this browser only.
 Về trang quản trị|Back to admin
 Lót ly đá diatomite|Diatomite stone coasters
@@ -653,7 +652,7 @@ const phi=s=>tien(s).replace(/Mỗi đơn/i,'Per order').replace(/(\d+) đến (
 const mon=s=>s.replace(/(.+?)(?: \((.+?)\))? x (\d+)(, |$)/g,(_,a,b,n,c)=>d(a)+(b?' ('+d(b)+')':'')+' x '+n+c);
 const cap=s=>{if(D.has(s))return D.get(s);const i=s.lastIndexOf(', ');return i<0?d(s):d(s.slice(0,i))+', '+d(s.slice(i+2))};
 const giam=s=>s.split(' · ').map(x=>x.replace(/^(.+): giảm (\d+)%(?: (.+))?$/,(_,a,n,b)=>`${d(a)}: ${n}% off`+(b?' '+(nho.get(b)||b):''))).join(' · '),nho=new Map([...D].map(([a,b])=>[a.toLowerCase(),b.toLowerCase()]));
-const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) mẫu còn hàng, thuộc (\d+) sản phẩm\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
+const R=[[/^(.+), về đầu trang$/,(_,a)=>a+', back to top'],[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) mẫu còn hàng, thuộc (\d+) sản phẩm\.$/,(_,a,b)=>`${a} designs in stock across ${b} collections.`],
 [/^.+: giảm \d+%.*$/,s=>giam(s)],
 [/^Từ ([\d.]+đ)$/,(_,a)=>'From '+tien(a)],[/^Giao từ ([\d.]+đ)$/,(_,a)=>'Delivery from '+tien(a)],[/^Giao ([\d.]+đ)$/,(_,a)=>'Delivery '+tien(a)],
 [/^(\d+) sản phẩm$/,(_,n)=>nh(n,'coaster')],[/^Đã chọn (\d+)$/,(_,n)=>'Selected '+n],[/^Chỉ còn (\d+)$/,(_,n)=>'Only '+n+' left'],[/^(\d+) miếng$/,(_,n)=>nh(n,'piece')],
@@ -667,12 +666,12 @@ const R=[[/^Gồm (.+) cũ$/,(_,a)=>'Includes former '+a],[/^(\d+) mẫu còn h�
 [/^Tìm thấy (\d+) kết quả$/,(_,n)=>nh(n,'result')],[/^Cả bộ, (\d+) mẫu$/,(_,n)=>'Whole collection, '+nh(n,'design')],[/^Mẫu này còn (\d+) miếng\.$/,(_,n)=>`Only ${n} left in this design.`],[/^Mã (.+)$/,(_,a)=>'Code '+a],[/^(.+) đã hết hàng\.$/,(_,a)=>d(a)+' is sold out.'],[/^(.+) chỉ còn (\d+) cái, bạn bớt lại giúp shop\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left. Please reduce the quantity.`],[/^(.+) chỉ còn (\d+) cái, bạn đã chọn (\d+)\.$/,(_,a,n,m)=>`Only ${n} of ${d(a)} left, and you have already selected ${m}.`],[/^(.+) chỉ còn (\d+) cái\.$/,(_,a,n)=>`Only ${n} of ${d(a)} left.`],
 [/^(.+) vừa hết hàng, bạn bỏ ra rồi đặt tiếp nhé\.$/,(_,a)=>d(a)+' has just sold out. Remove it, then continue.'],[/^(.+) vừa ngừng bán nên đã bỏ khỏi đơn\.$/,(_,a)=>d(a)+' is no longer on sale, so it was removed from your order.'],
 [/^Giá hoặc phí giao vừa đổi, tổng mới là (.+?đ)\. .+$/,(_,a)=>`The price or delivery fee has just changed. The new total is ${tien(a)}. Check it, then place the order again.`],
-[/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Phí giao (.+đ) một đơn, không tính theo số lượng\.$/,(_,a)=>`Delivery is ${tien(a)} per order, whatever the quantity.`],[/^Miễn phí giao cho đơn từ (.+đ)(\.?)$/,(_,a,c)=>'Free delivery on orders from '+tien(a)+c],[/^(.+) - Gỗ Decor 'n more$/,(_,a)=>d(a)+" - Gỗ Decor 'n more"],
+[/^Giá một miếng\. Hiện các mẫu từ (.+) đến (.+)\.$/,(_,a,b)=>`For one piece. Coasters currently range from ${tien(a)} to ${tien(b)}.`],[/^Phí giao (.+đ) một đơn, không tính theo số lượng\.$/,(_,a)=>`Delivery is ${tien(a)} per order, whatever the quantity.`],[/^Miễn phí giao cho đơn từ (.+đ)(\.?)$/,(_,a,c)=>'Free delivery on orders from '+tien(a)+c],
 [/^(?:\d+ đến \d+ phần|Mỗi đơn): .+$/,s=>phi(s)],[/^(GO\w+): (.+)$/,(_,a,b)=>a+': '+d(b)],[/^(.+ x \d+)\. Tổng (.+)\.$/,(_,a,b)=>`${mon(a)}. Total ${tien(b)}.`],[/^.+ x \d+$/,s=>mon(s)],
 [/^(.+), mã vận đơn$/,(_,a)=>a+', tracking number'],[/^Nhắn shop, có (\d+) tin mới$/,(_,n)=>`Message us, ${nh(n,'new message')}`],[/^Trả lời tự động, (.+)$/,(_,a)=>'Automatic reply, '+a],
 [/^, ([\d.]+đ)$/,(_,a)=>', '+tien(a)],[/^(.+), ([^,]+)$/,(s,a,b)=>D.has(a)||D.has(b)?d(a)+', '+d(b):s],[/^(.+),$/,(s,a)=>D.has(a)?D.get(a)+',':s],[/^-?[\d.]+đ$/,s=>tien(s)],[/^([\d.]+đ|[A-Z0-9]+)$/,s=>tien(s)]];
 // Dịch một câu, giữ khoảng trắng hai đầu. Không có trong bảng thì để nguyên.
-function d(s){const k=s.trim().replace(/\s+/g,' ');if(!k)return s;let v=D.get(k);if(v===undefined)for(const [r,f] of R)if(r.test(k)){v=k.replace(r,f);break}return v===undefined||v===k?s:s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0]}
+function d(s){const k=s.trim().replace(/\s+/g,' ');const ten=HIEU.ten(),duoi=' - '+ten;if(!k||k===ten)return s;if(k.endsWith(duoi))return d(k.slice(0,-duoi.length))+duoi;let v=D.get(k);if(v===undefined)for(const [r,f] of R)if(r.test(k)){v=k.replace(r,f);break}return v===undefined||v===k?s:s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0]}
 const TT=['placeholder','aria-label','alt','title'],bo=e=>!e||e.closest('script,style,textarea,.tn,[translate=no]')&&!e.closest('.tn small,.tn .anh');
 const chu=n=>{if(bo(n.parentElement))return;const v=d(n.data);if(v!==n.data)n.data=v},tt=e=>{for(const a of TT)if(e.hasAttribute(a)){const s=e.getAttribute(a),v=d(s);if(v!==s)e.setAttribute(a,v)}};
 const cay=g=>{if(g.nodeType===3)return chu(g);if(g.nodeType!==1)return;tt(g);const w=document.createTreeWalker(g,5);while(w.nextNode())w.currentNode.nodeType===3?chu(w.currentNode):tt(w.currentNode)};
