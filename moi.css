@@ -31,7 +31,8 @@ html.tr[lang=en] .hero h1{font-size:clamp(38px,4.7vw,66px)}
 /* Dải chữ uốn lượn ngăn đầu trang với phần dưới */
 .dai{position:relative;height:clamp(108px,11vw,150px);margin-top:clamp(12px,2vw,30px);overflow:hidden}
 .dai svg{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%)}
-.dai .n{fill:#fff}.dai .b{fill:none;stroke:var(--ink);stroke-width:62}.dai text{fill:var(--sun);font:400 30px Coiny,"Baloo 2",system-ui}
+/* stroke trong suốt: dấu chữ Coiny cao hơn khung chữ, thiếu nó thì Safari vẽ sót dấu lúc chữ chạy */
+.dai .n{fill:#fff}.dai .b{fill:none;stroke:var(--ink);stroke-width:62}.dai text{fill:var(--sun);stroke:transparent;stroke-width:16;font:400 30px Coiny,"Baloo 2",system-ui}
 
 /* Bốn ô thông tin */
 .tr .fact{background:none;color:var(--ink)}
