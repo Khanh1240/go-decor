@@ -39,12 +39,12 @@ window.GD_INFO = Object.fromEntries(Object.entries({
 }).map(([k,[dang,h]])=>[k,{dang,hinh:h.map((x,n)=>{const [ten,o,cat,rieng]=x.split('|'),[cx,cy,r]=o.split(',').map(Number);return {ten,cx,cy,r,cat:cat||'',rieng:rieng?`r-${k}-${n+1}`:'',xoay:rieng==='3'}})}]));
 
 // Danh mục và hình dáng. Shop sửa ở trang quản trị thì web dùng bản đã lưu trong cài đặt, chưa sửa thì dùng bản dưới đây.
-// k là mã, không đổi khi đổi tên. t là tên, e là tên tiếng Anh. d là kiểu xoay 3D: tron, vuong, hoặc khac (không xoay).
+// k là mã, không đổi khi đổi tên. t là tên, e là tên tiếng Anh. d là kiểu xoay 3D: tron, vuong, lucgiac, hoặc khac (không xoay).
 window.GD_NHOM = S => S?.nhom?.length ? S.nhom : Object.entries({thu:'Thú cưng',an:'Bánh trái',hoa:'Họa tiết',qua:'Quà tặng'}).map(([k,t])=>({k,t,e:''}));
-const DANG0 = [['tron','Tròn','tron'],['vuong','Vuông','vuong'],['lucgiac','Lục giác','khac'],['cat','Cắt theo hình','khac']].map(([k,t,d])=>({k,t,e:'',d}));
+const DANG0 = [['tron','Tròn','tron'],['vuong','Vuông','vuong'],['lucgiac','Lục giác','lucgiac'],['cat','Cắt theo hình','khac']].map(([k,t,d])=>({k,t,e:'',d}));
 window.GD_DANG = S => S?.dang?.length ? S.dang : DANG0;
 // Hình dáng của một sản phẩm: shop chọn trong quản trị, không thì theo bảng ở trên, không nữa thì theo SKU đầu tiên
-window.GD_DANGSP = (S,id,sku) => {const L=window.GD_DANG(S),c=window.GD_INFO[id]?.dang||'',k=S?.dangsp?.[id]??(DANG0.find(x=>c.startsWith(x.t))?.k||{tron:'tron',vuong:'vuong',khac:'cat'}[sku]||'');return L.find(x=>x.k===k)};
+window.GD_DANGSP = (S,id,sku) => {const L=window.GD_DANG(S),c=window.GD_INFO[id]?.dang||'',k=S?.dangsp?.[id]??(DANG0.find(x=>c.startsWith(x.t))?.k||{tron:'tron',vuong:'vuong',lucgiac:'lucgiac',lucdung:'lucgiac',khac:'cat'}[sku]||'');return L.find(x=>x.k===k)};
 
 // Phần quà ghép sẵn ban đầu. Khi shop đã sửa ở trang quản trị thì web dùng bản đã lưu. Mỗi món: [mã sản phẩm, tên mẫu]
 window.GD_QUA = [

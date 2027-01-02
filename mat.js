@@ -33,14 +33,12 @@ function van(){const S=1024,M=S-1,h=new Float32Array(S*S),o=new Uint8Array(S*S*3
   for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*3;o[i]=B((H(x-1,y)-H(x+1,y))*.35);o[i+1]=B((H(x,y-1)-H(x,y+1))*.35);o[i+2]=B(H(x,y)*.3)}
   return o}
 function loc(w){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,w);const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8)}
-// Đường viền: tròn, hoặc vuông bo góc. Dày 0,9 trên bề ngang 10.
-function khoi(vuong){const C=[],H=.09,B=.007;
-  if(vuong)for(let g=0;g<4;g++)for(let j=0;j<=12;j++){const a=(g*90+j*7.5)*R,q=(g*90+45)*R;C.push([Math.sign(Math.cos(q))*.75+.25*Math.cos(a),Math.sign(Math.sin(q))*.75+.25*Math.sin(a),Math.cos(a),Math.sin(a)])}
-  else for(let i=0;i<120;i++){const a=i*3*R;C.push([Math.cos(a),Math.sin(a),Math.cos(a),Math.sin(a)])}
+// Dựng khối theo đường viền của dáng d (MAT.vien ở cuối file). Dày 0,9 trên bề ngang 10.
+function khoi(d0){const C=MAT.vien(d0),H=.09,B=.007;
   const V=[],v=(c,s,z,nz,k)=>V.push(c[0]*s,c[1]*s,z,...(Math.abs(nz)===1?[0,0,nz]:[c[2]*Math.sqrt(1-nz*nz),c[3]*Math.sqrt(1-nz*nz),nz]),k),T=1-B;
   C.forEach((c,i)=>{const d=C[(i+1)%C.length],o=[0,0,1,0],dai=(s1,z1,n1,s2,z2,n2)=>{for(const [x,s,z,n] of [[c,s1,z1,n1],[c,s2,z2,n2],[d,s2,z2,n2],[c,s1,z1,n1],[d,s2,z2,n2],[d,s1,z1,n1]])v(x,s,z,n,1)};
     v(o,0,H,1,0);v(c,T,H,1,0);v(d,T,H,1,0);dai(T,H,.95,1,H-B,.3);dai(1,H-B,.05,1,B-H,-.05);dai(1,B-H,-.3,T,-H,-.95);v(o,0,-H,-1,2);v(d,T,-H,-1,2);v(c,T,-H,-1,2)});
-  nv=V.length/7;gl.uniform1f(gl.getUniformLocation(pg,'z'),vuong?3.4:3.72);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW)}
+  nv=V.length/7;gl.uniform1f(gl.getUniformLocation(pg,'z'),d0==='vuong'?3.4:3.72);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW)}
 let dang=null,phg=null;const KHO=new Map();
 function anh(i,T=tex){dang=T;const c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(i,2,2,1020,1020);gl.bindTexture(gl.TEXTURE_2D,T);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);loc(gl.CLAMP_TO_EDGE)}
 const GOC={truoc:[-18,-14],canh:[-79,-12],sau:[-200,-14]};
@@ -59,7 +57,7 @@ function ve(t){raf=0;const dt=Math.min(.033,Math.max(.001,(t-t0)/1000));t0=t;let
   else if(!keo){if(lo){if(it.matches){y=ty;x=tx;vy=vx=0}else{vy+=((ty-y)*34-vy*10.5)*dt;vx+=((tx-x)*34-vx*10.5)*dt;y+=vy*dt;x+=vx*dt;if(Math.abs(ty-y)+Math.abs(vy)+Math.abs(tx-x)+Math.abs(vx)>.15)dong=true;else{y=ty;x=tx;vy=vx=0}}}
     else if(Math.hypot(wx,wy)>2){keoQ(wx*dt,wy*dt);const g=Math.exp(-2.6*dt);wx*=g;wy*=g;dong=true}else wx=wy=0}
   if(!tudo&&q[0]<1){if(it.matches||q[0]>.999995)q=[1,0,0,0];else{const g=Math.exp(-3.2*dt);q=chuan([q[0]*g+1-g,q[1]*g,q[2]*g,q[3]*g]);dong=true}}
-  const [w,a,b]=goc(),c=1-2*(a*a+b*b);if(cho&&(c<-.2||!dong||it.matches)){khoi(cho.v);anh(cho.i);cho=null}
+  const [w,a,b]=goc(),c=1-2*(a*a+b*b);if(cho&&(c<-.2||!dong||it.matches)){khoi(cho.d);anh(cho.i);cho=null}
   to();
   if(dong)chay()}
 function to(){const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&cv.width!==w)cv.width=cv.height=w;gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -81,16 +79,22 @@ if(o.tu){new IntersectionObserver(([e])=>{hien=e.isIntersecting;if(hien)chay()})
   for(const t of ['pointerdown','pointerup','pointercancel'])cv.addEventListener(t,()=>nghi());it.addEventListener('change',chay)}
 const api={
   // Đổi hình: lật nguyên vòng, hình mới lên lúc đang quay lưng lại. ngay: thay liền, về mặt trước, không lật
-  async dat(src,v,ngay){if(phg){phg.src=src;return}nghi(ngay?1600:3000);api.src=src;const n=++lan,i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.src=src;try{await i.decode()}catch(e){return}if(n!==lan)return;if(ngay||!co||it.matches||!cv.offsetParent){khoi(v);anh(i);cho=null;co=true;ve0();y=ty=-18;x=tx=-14;vx=vy=0;lo=true;chay()}else{cho={i,v};toi('truoc',true);if(ty>y-200)ty-=360}},
+  async dat(src,d,ngay){if(phg){phg.src=src;return}nghi(ngay?1600:3000);api.src=src;const n=++lan,i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.src=src;try{await i.decode()}catch(e){return}if(n!==lan)return;if(ngay||!co||it.matches||!cv.offsetParent){khoi(d);anh(i);cho=null;co=true;ve0();y=ty=-18;x=tx=-14;vx=vy=0;lo=true;chay()}else{cho={i,d};toi('truoc',true);if(ty>y-200)ty-=360}},
   // Nạp sẵn hình vào card đồ họa để lúc đổi mẫu không phải chờ
   nap(src){if(!KHO.has(src))KHO.set(src,(async()=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.src=src;try{await i.decode()}catch(e){KHO.delete(src);return null}const cu=dang,T=gl.createTexture();anh(i,T);if(cu){dang=cu;gl.bindTexture(gl.TEXTURE_2D,cu)}return T})());return KHO.get(src)},
   // Đổi sang hình đã nạp: đứng thẳng mặt trước như tấm ảnh nhỏ vừa bấm, rồi nghiêng và xoay tiếp từ đó
-  len(src,v,T){api.src=src;if(phg){phg.src=src;return}lan++;cho=null;khoi(v);dang=T;gl.bindTexture(gl.TEXTURE_2D,T);co=true;ve0();y=x=vy=vx=0;ty=o.thang?0:-18;tx=o.thang?0:-14;lo=true;re=false;clearTimeout(hg);san=!!o.tu;to();chay()},
+  len(src,d,T){api.src=src;if(phg){phg.src=src;return}lan++;cho=null;khoi(d);dang=T;gl.bindTexture(gl.TEXTURE_2D,T);co=true;ve0();y=x=vy=vx=0;ty=o.thang?0:-18;tx=o.thang?0:-14;lo=true;re=false;clearTimeout(hg);san=!!o.tu;to();chay()},
   // Chụp lại đúng góc đang thấy
   chup(){if(phg||!co)return null;to();const c=document.createElement('canvas');c.width=c.height=cv.width;c.getContext('2d').drawImage(cv,0,0);return c},
   // Thay hình ngay, không lật. Trang quản trị dùng lúc đang kéo khung
-  ngay(c,v){lan++;cho=null;khoi(v);anh(c);if(!co){co=true;lo=true}chay()},
+  ngay(c,d){lan++;cho=null;khoi(d);anh(c);if(!co){co=true;lo=true}chay()},
   mat(k){nghi(6000);toi(k)}
 };
 if(o.nut)o.nut.onclick=e=>{const b=e.target.closest('[data-mat]');if(b)api.mat(b.dataset.mat)};
 return api};
+// Đường viền của từng dáng, tính từ tâm, bề ngang từ -1 tới 1. Mỗi điểm: [x, y, hướng ra ngoài x, hướng ra ngoài y].
+// tron, vuong (bo góc), lucgiac (sáu cạnh, cạnh phẳng ở trên), lucdung (sáu cạnh, góc nhọn ở trên). Dáng lạ thì coi như tròn.
+MAT.vien=d=>{const R=Math.PI/180,C=[],goc=(n,a0,xa,r)=>{for(let g=0;g<n;g++){const q=(a0+g*360/n)*R;for(let j=0;j<=12;j++){const a=q+(j/12-.5)*2*Math.PI/n;C.push([Math.cos(q)*xa+r*Math.cos(a),Math.sin(q)*xa+r*Math.sin(a),Math.cos(a),Math.sin(a)])}}};
+  if(d==='vuong')goc(4,45,.75*Math.SQRT2,.25);else if(d==='lucgiac'||d==='lucdung')goc(6,d==='lucdung'?30:0,1-.07/Math.cos(30*R),.07);
+  else for(let i=0;i<120;i++){const a=i*3*R;C.push([Math.cos(a),Math.sin(a),Math.cos(a),Math.sin(a)])}
+  return C};

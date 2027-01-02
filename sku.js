@@ -1,14 +1,15 @@
 // Nắn ảnh chụp thành mặt miếng lót thẳng, dùng khi thêm SKU ở trang quản trị.
 // Khung tròn đứng yên, người dùng kéo, phóng to, xoay ảnh cho mép miếng lót khớp khung. Ảnh chụp xéo thì chuyển sang kéo 4 chấm để nắn lại.
 window.NAN=(()=>{
-const CO=512,MOC={vuong:[[0,0],[1,0],[1,1],[0,1]],tron:[[.5,0],[1,.5],[.5,1],[0,.5]]},moc=d=>MOC[d==='tron'?'tron':'vuong'];
+// 4 mốc của từng dáng trên hình chuẩn cạnh 1, cũng là chỗ đặt 4 chấm khi nắn ảnh chụp xéo
+const Z=.5-Math.sqrt(3)/4,CO=512,MOC={lucgiac:[[.25,Z],[.75,Z],[.75,1-Z],[.25,1-Z]],lucdung:[[Z,.25],[1-Z,.25],[1-Z,.75],[Z,.75]],vuong:[[0,0],[1,0],[1,1],[0,1]],tron:[[.5,0],[1,.5],[.5,1],[0,.5]]},moc=d=>MOC[d]||MOC.vuong,vien=d=>d==='khac'?MOC.vuong:MAT.vien(d).map(([a,b])=>[.5+a/2,.5+b/2]);
 // Phép chiếu phối cảnh đưa 4 mốc của hình chuẩn (cạnh 1) tới 4 điểm trong ảnh
 function chieu(a,b){const M=[];a.forEach(([u,v],i)=>{const [x,y]=b[i];M.push([u,v,1,0,0,0,-u*x,-v*x,x],[0,0,0,u,v,1,-u*y,-v*y,y])});
   for(let i=0;i<8;i++){let k=i;for(let j=i+1;j<8;j++)if(Math.abs(M[j][i])>Math.abs(M[k][i]))k=j;[M[i],M[k]]=[M[k],M[i]];if(Math.abs(M[i][i])<1e-9)return null;for(let j=0;j<8;j++)if(j!==i){const f=M[j][i]/M[i][i];for(let c=i;c<9;c++)M[j][c]-=f*M[i][c]}}
   const h=M.map((r,i)=>r[8]/r[i]);return (u,v)=>{const w=h[6]*u+h[7]*v+1;return [(h[0]*u+h[1]*v+h[2])/w,(h[3]*u+h[4]*v+h[5])/w,w]}}
 // Khung hợp lệ: 4 điểm tạo thành hình lồi, không gấp chéo và không quá nhỏ
 const loi=p=>p.every((a,i)=>{const b=p[(i+1)%4],c=p[(i+2)%4];return (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])>400});
-function khuon(x,d,n){x.beginPath();if(d==='tron')x.arc(n/2,n/2,n/2-1,0,7);else if(d==='vuong')x.roundRect(1,1,n-2,n-2,n*.125);else x.rect(0,0,n,n)}
+function khuon(x,d,n){x.beginPath();if(d==='tron')x.arc(n/2,n/2,n/2-1,0,7);else if(d==='khac')x.rect(0,0,n,n);else{for(const [a,b] of vien(d))x.lineTo(1+a*(n-2),1+b*(n-2));x.closePath()}}
 function nan(px,p,d,n=CO){const f=chieu(moc(d),p),c=document.createElement('canvas'),x=c.getContext('2d'),o=x.createImageData(n,n),S=px.data,W=px.width,H=px.height,O=o.data;c.width=c.height=n;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){let r=0,g=0,b=0,a=0;
     for(let s=0;s<4;s++){const k=f(.5+((i+.25+.5*(s&1))/n-.5)*.985,.5+((j+.25+.5*(s>>1))/n-.5)*.985),X=Math.max(0,Math.min(W-1.001,k[0]-.5)),Y=Math.max(0,Math.min(H-1.001,k[1]-.5)),x0=X|0,y0=Y|0,u=X-x0,v=Y-y0;
@@ -32,10 +33,10 @@ function khung(el,doi){
   // Chế độ khung đứng yên: v là tâm, bề ngang và góc của khung tính trên ảnh. 4 điểm p suy ra từ v.
   const TI=.84,nho=()=>Math.min(cv.width,cv.height)*.12,to=()=>Math.min(cv.width,cv.height)*1.1,
     tuV=()=>{const a=Math.cos(v.g),b=Math.sin(v.g);p=moc(d).map(([m,n])=>{const X=(m-.5)*v.s,Y=(n-.5)*v.s;return [v.x+X*a-Y*b,v.y+X*b+Y*a]})},
-    tuP=()=>{const [A,B]=moc(d)===MOC.tron?[p[3],p[1]]:[p[0],p[1]];v={x:p.reduce((t,q)=>t+q[0],0)/4,y:p.reduce((t,q)=>t+q[1],0)/4,s:Math.hypot(B[0]-A[0],B[1]-A[1]),g:Math.atan2(B[1]-A[1],B[0]-A[0])}},
+    tuP=()=>{const i=d==='tron'?3:0,A=p[i],B=p[1],k=moc(d)[1][0]-moc(d)[i][0];v={x:p.reduce((t,q)=>t+q[0],0)/4,y:p.reduce((t,q)=>t+q[1],0)/4,s:Math.hypot(B[0]-A[0],B[1]-A[1])/k,g:Math.atan2(B[1]-A[1],B[0]-A[0])}},
     datV=n=>{v={...v,...n};v.s=Math.max(nho(),Math.min(to(),v.s));const h=v.s*.4;v.x=Math.max(Math.min(h,cv.width/2),Math.min(Math.max(cv.width-h,cv.width/2),v.x));v.y=Math.max(Math.min(h,cv.height/2),Math.min(Math.max(cv.height-h,cv.height/2),v.y));tuV();veT();doi()};
   function veT(){if(!px)return;const n=Math.round((nt.clientWidth||340)*Math.min(2,devicePixelRatio||1)),c=ntc.getContext('2d'),q=n*TI/v.s;ntc.width=ntc.height=n;c.fillStyle='#e9dcc0';c.fillRect(0,0,n,n);c.translate(n/2,n/2);c.rotate(-v.g);c.scale(q,q);c.imageSmoothingQuality='high';c.drawImage(cv,-v.x,-v.y);
-    const a=50-TI*50,w=TI*100,r=w*.125,s=d==='tron'?`M${a} 50a${w/2} ${w/2} 0 1 0 ${w} 0a${w/2} ${w/2} 0 1 0 ${-w} 0Z`:d==='vuong'?`M${a+r} ${a}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${w-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-w}a${r} ${r} 0 0 1 ${r} ${-r}Z`:`M${a} ${a}h${w}v${w}h${-w}Z`,[g1,g2]=nt.lastChild.children;g1.setAttribute('d','M0 0H100V100H0Z'+s);g2.setAttribute('d',s);
+    const a=50-TI*50,w=TI*100,s='M'+vien(d).map(([m,n])=>(a+m*w).toFixed(2)+' '+(a+n*w).toFixed(2)).join('L')+'Z',[g1,g2]=nt.lastChild.children;g1.setAttribute('d','M0 0H100V100H0Z'+s);g2.setAttribute('d',s);
     tp.value=1000*Math.log(to()/v.s)/Math.log(to()/nho());tx.value=-Math.round(Math.atan2(Math.sin(v.g),Math.cos(v.g))*360/Math.PI)/2}
   const D2=new Map();let moc2=null;
   // Một ngón để dời, hai ngón để phóng và xoay. Điểm dưới ngón tay luôn đi theo ngón tay.
@@ -53,8 +54,7 @@ function khung(el,doi){
   const bay=()=>{nt.hidden=ntt.hidden=xeo;k.hidden=!xeo;if(xeo)ve();else veT()};
   const goc=()=>{const W=cv.width,H=cv.height,r=Math.min(W,H)*.4;p=moc(d).map(([u,v])=>[W/2+(u-.5)*2*r,H/2+(v-.5)*2*r])};
   function ve(){if(!px)return;const W=cv.width,H=cv.height,f=chieu(moc(d),p);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const V=[];if(d==='tron')for(let i=0;i<72;i++)V.push([.5+.5*Math.cos(i*Math.PI/36),.5+.5*Math.sin(i*Math.PI/36)]);else if(d==='vuong')[[1,0],[1,1],[0,1],[0,0]].forEach(([a,b],g)=>{for(let j=0;j<=8;j++){const t=(g*90-90+j*11.25)*Math.PI/180;V.push([a+(a?-1:1)*.125+.125*Math.cos(t),b+(b?-1:1)*.125+.125*Math.sin(t)])}});else V.push(...MOC.vuong);
-    const s='M'+V.map(([u,v])=>f(u,v).slice(0,2).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';ng.setAttribute('d',`M0 0H${W}V${H}H0Z`+s);nv.setAttribute('d',s);nm.forEach((b,i)=>{b.style.left=p[i][0]/W*100+'%';b.style.top=p[i][1]/H*100+'%'})}
+    const s='M'+vien(d).map(([u,v])=>f(u,v).slice(0,2).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';ng.setAttribute('d',`M0 0H${W}V${H}H0Z`+s);nv.setAttribute('d',s);nm.forEach((b,i)=>{b.style.left=p[i][0]/W*100+'%';b.style.top=p[i][1]/H*100+'%'})}
   const dat=q=>{q=q.map(([a,b])=>[Math.max(0,Math.min(cv.width,a)),Math.max(0,Math.min(cv.height,b))]);if(!loi(q))return;p=q;ve();doi()};
   const tl=()=>cv.width/cv.getBoundingClientRect().width;
   function kinh(i){nl.hidden=i<0;if(i<0)return;const [a,b]=p[i],r=20*tl(),g=nl.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,120,120);g.drawImage(cv,a-r,b-r,2*r,2*r,0,0,120,120);g.strokeStyle='#bf400a';g.lineWidth=2;g.beginPath();g.moveTo(60,44);g.lineTo(60,76);g.moveTo(44,60);g.lineTo(76,60);g.stroke();nl.classList.toggle('ph',a<cv.width/2&&b<cv.height/2)}
@@ -83,5 +83,5 @@ function mep(c){const N=256,C=127.5,R=126.5,A=180,g=document.createElement('canv
   return t}
 // Cắt lại theo vòng tròn của mặt in, phóng cho đầy khung
 function got(c,t,n=c.width){const o=document.createElement('canvas'),x=o.getContext('2d'),r=t[2]-1,f=c.width/256;o.width=o.height=n;x.imageSmoothingQuality='high';x.drawImage(c,(128+t[0]-r)*f,(128+t[1]-r)*f,2*r*f,2*r*f,0,0,n,n);x.globalCompositeOperation='destination-in';khuon(x,'tron',n);x.fill();return o}
-return {khung,nan,chieu,mep,got};
+return {khung,nan,chieu,mep,got,moc};
 })();

@@ -33,6 +33,7 @@
 | `supabase/cap-nhat-8.sql` | Chặn đường vòng gỡ mã 2 bước hoặc thêm máy lạ rồi đổi số tài khoản. Chạy sau `cap-nhat-7.sql` |
 | `supabase/cap-nhat-9.sql` | Nhập, xuất kho cho từng SKU. Chạy sau `cap-nhat-8.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
 | `supabase/cap-nhat-10.sql` | Tự xóa thông tin khách sau 12 tháng. Chạy sau `cap-nhat-9.sql` |
+| `supabase/cap-nhat-11.sql` | Thêm kiểu miếng lót lục giác, đổi 10 SKU của Biển cả và Mèo cưng sang xoay 3D. Chạy sau `cap-nhat-10.sql`. Đăng mã mới lên web trước rồi mới chạy file này |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -90,11 +91,12 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Hình và tên hiện ra khi gửi link qua Zalo, Facebook nằm sẵn trong `index.html` (các dòng `og:`), đổi trong Cài đặt không ảnh hưởng tới. Muốn đổi thì sửa file đó.
 
 ## SKU
-- Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: tải ảnh, chọn dáng, kéo 4 chấm vào mép miếng lót, xem trước rồi lưu.
+- Vào Sản phẩm và kho, bấm SKU ở dòng của sản phẩm, rồi Thêm SKU mới: chọn kiểu miếng lót, tải ảnh, kéo ảnh cho mép miếng lót khớp khung, xem trước rồi lưu.
 - SKU để trống giá thì lấy giá chung của sản phẩm. SKU chưa có tồn kho riêng thì trừ vào kho chung.
 - Mẫu xoay 3D ở đầu trang chọn trong Cài đặt, mục Mẫu đại diện đầu trang. Đổi tên SKU thì chọn lại ở đó.
 - Hình có sẵn nằm trong `data.js`. SKU trùng tên với hình có sẵn thì web dùng SKU.
-- Dáng khác (lục giác, cắt theo hình) chưa có khối 3D, khách xem ảnh phẳng.
+- Tròn, vuông bo góc và lục giác xoay 3D được. Lục giác có hai kiểu: cạnh phẳng ở trên hoặc góc nhọn ở trên, chọn theo chiều hình in. Kiểu khác (bánh donut, cắt theo hình) thì khách xem ảnh.
+- SKU đang để kiểu khác, đổi sang kiểu xoay được thì web lấy luôn ảnh cũ ra cho bạn canh lại.
 
 ## Tin nhắn
 - Khách nhắn không cần đăng nhập. Trình duyệt của khách giữ một mã riêng, chỉ mã đó mở được cuộc chat. Đổi máy hoặc xóa dữ liệu trình duyệt thì khách không xem lại được.
