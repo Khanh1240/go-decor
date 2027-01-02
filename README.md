@@ -31,6 +31,7 @@
 | `supabase/cap-nhat-7.sql` | Mã 2 bước, khóa và ghi nhật ký việc đổi tài khoản nhận tiền. Chạy sau `cap-nhat-6.sql` |
 | `supabase/cap-nhat-8.sql` | Chặn đường vòng gỡ mã 2 bước hoặc thêm máy lạ rồi đổi số tài khoản. Chạy sau `cap-nhat-7.sql` |
 | `supabase/cap-nhat-9.sql` | Nhập, xuất kho cho từng SKU. Chạy sau `cap-nhat-8.sql`. Chạy file này trước rồi mới đăng mã mới lên web |
+| `supabase/cap-nhat-10.sql` | Tự xóa thông tin khách sau 12 tháng. Chạy sau `cap-nhat-9.sql` |
 
 Khi `config.js` còn trống:
 - Trang bán hàng chỉ cho xem và chọn mẫu, kèm dòng báo chưa nhận đơn trên web.
@@ -72,6 +73,7 @@ Khách chuyển tiền rồi mới thấy đơn đã đóng vẫn bấm báo đ�
 - Đơn có tên mẫu không khớp mẫu nào trên web thì trang quản trị hiện dòng chữ đỏ. Xem lại giá trước khi gói.
 - Bật mã 2 bước ở Cài đặt, mục Bảo vệ tài khoản. Nên thêm máy thứ hai hoặc chép khóa ra giấy.
 - Mất điện thoại và cả khóa dự phòng: vào Supabase > SQL Editor, chạy `delete from auth.mfa_factors where user_id in (select user_id from public.admins);` rồi đăng nhập bằng mật khẩu và bật lại.
+- Thông tin khách trong đơn tự xóa 12 tháng sau khi giao, tin nhắn tự xóa 12 tháng sau tin cuối. File sao lưu đã tải về máy thì không tự xóa, bạn tự xóa file cũ. Đổi số tháng thì sửa cả `don_thong_tin_cu` lẫn trang Chính sách bảo mật.
 - Đổi tài khoản nhận tiền phải bật mã 2 bước, mọi máy lấy mã đã thêm từ 24 giờ trước và mã vừa nhập trong 2 phút. Cần gấp thì sửa dòng `public` trong Supabase > Table Editor > settings. Mỗi lần đổi đều được ghi lại, trang quản trị không xóa được.
 - Email báo đổi tài khoản do GitHub gửi khi lần chạy Canh số tài khoản báo lỗi, có thể trễ hơn 15 phút. Kho không có thay đổi gì trong 60 ngày thì GitHub có thể tắt lịch chạy, vào mục Actions bật lại.
 - Tài khoản GitHub và Supabase phải bật xác minh 2 bước. Ai vào được GitHub thì đổi được số tài khoản trên mã QR.

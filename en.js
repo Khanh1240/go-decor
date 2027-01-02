@@ -109,7 +109,40 @@ Nhắn shop kèm mã đơn|Message the shop with your order code
 Nhắn ngay khi nhận hàng, gửi ảnh chỗ lỗi trong khung chat. Khung chat không nhận video nên shop sẽ chỉ bạn chỗ gửi.|Write as soon as you receive the order and send photos of the fault in the chat. The chat can't take videos, so the shop will tell you where to send it.
 Giữ nguyên hàng và hộp|Keep the item and packaging
 Chờ shop xem xong rồi hai bên thống nhất cách đổi trả.|Wait until the shop has checked, then agree on the exchange or return together.
-Thông tin của bạn|Your information
+Chính sách bảo mật|Privacy policy
+chính sách bảo mật|privacy policy
+Điều khoản sử dụng|Terms of use
+Áp dụng từ 02/01/2027.|In effect from 2 January 2027.
+Điện thoại: 0868 870 027|Phone: +84 868 870 027
+Tôi đã đọc|I have read the
+và đồng ý cho shop dùng thông tin trên để giao đơn.|and agree that the shop may use the details above to deliver this order.
+Giữ bao lâu|How long it is kept
+Tên, số điện thoại, địa chỉ và lời nhắn trong đơn tự xóa sau 12 tháng kể từ ngày giao xong. Đơn hủy hoặc hoàn thì tính từ ngày đóng đơn.|The name, phone number, address and note in an order are deleted automatically 12 months after delivery. For cancelled or returned orders, 12 months after the order was closed.
+Tin nhắn và ảnh trong khung chat tự xóa sau 12 tháng kể từ tin cuối.|Chat messages and photos are deleted automatically 12 months after the last message.
+Shop giữ lại mã đơn, sản phẩm và số tiền để tính sổ, không kèm thông tin của bạn.|The shop keeps the order code, items and amounts for its accounts, without your details.
+Địa chỉ mạng|Network address
+Khi bạn đặt đơn, tra đơn hoặc nhắn shop, web lưu một mã rút gọn từ địa chỉ mạng trong 1 đến 2 ngày để chặn người phá. Máy chủ của GitHub và Supabase có thể tự ghi địa chỉ mạng của người xem.|When you order, track an order or message the shop, the website keeps a short code made from your network address for 1 to 2 days to stop abuse. GitHub and Supabase servers may log visitors' network addresses themselves.
+kèm mã đơn và số điện thoại đã đặt, hoặc gọi|with your order code and the phone number you used, or call
+. Bạn cũng có thể rút lại đồng ý. Đơn đang giao thì giao xong shop mới xóa.|. You can also withdraw your consent. If an order is on its way, the details are deleted after delivery.
+Áp dụng khi nào|When these terms apply
+Khi bạn xem hoặc đặt hàng trên web này. Đơn mua trên Shopee theo quy định của Shopee.|When you browse or order on this website. Orders on Shopee follow Shopee's rules.
+Bạn điền đúng tên, số điện thoại và địa chỉ người nhận. Đơn chờ chuyển khoản trong 30 phút, quá giờ thì tự đóng. Shop nhận đơn khi đã thấy tiền vào tài khoản.|Enter the recipient's correct name, phone number and address. An order waits 30 minutes for your transfer, then closes automatically. The shop accepts the order once the money has arrived.
+Giá, giảm giá và phí giao tính theo lúc bạn đặt. Shop đổi giá sau đó thì đơn đã đặt vẫn giữ giá cũ.|Prices, discounts and delivery fees are those shown when you order. Later price changes do not affect orders already placed.
+Giá|Prices
+Hết hàng hoặc ghi nhầm giá|Out of stock or wrong price
+Shop nhắn bạn trước khi gói hàng. Bạn không đồng ý đổi thì shop hoàn đủ số tiền đã chuyển.|The shop contacts you before packing. If you do not accept the change, you get a full refund.
+Chuyển khoản nhầm|Wrong transfer
+ngay. Shop chỉ kiểm tra được khoản đã vào tài khoản của shop.|right away. The shop can only check money that reached its own account.
+Hình ảnh|Images
+Màu trên màn hình có thể hơi khác màu thật. Bạn hỏi shop trước khi dùng ảnh trên web để bán hàng.|Colours on screen may differ slightly from the real item. Ask the shop before using images from this website to sell anything.
+Shop chịu trách nhiệm|What the shop is responsible for
+Giao đúng mẫu và số lượng đã đặt. Hàng lỗi hoặc vỡ thì xử lý theo|Delivering the designs and quantities you ordered. Faulty or broken items are handled under the
+Bạn không được|What you may not do
+Đặt đơn ảo, dùng thông tin của người khác khi họ chưa cho phép hoặc tìm cách phá web. Shop có thể đóng đơn và ngừng trả lời.|Place fake orders, use someone else's details without permission or try to break the website. The shop may close the order and stop replying.
+Khi hai bên chưa thống nhất|If we disagree
+để cùng giải quyết trước. Quyền của người mua theo pháp luật Việt Nam vẫn giữ nguyên.|first so we can settle it together. Your rights as a buyer under Vietnamese law still apply.
+Khi shop sửa điều khoản|If these terms change
+Shop ghi ngày mới ở đầu trang này. Đơn đã đặt theo bản có lúc bạn đặt.|The new date is shown at the top of this page. Orders follow the version in effect when they were placed.
 Shop giữ gì|What the shop keeps
 Tên, số điện thoại, địa chỉ và lời nhắn bạn điền khi đặt, dùng để giao đơn đó. Tin nhắn và ảnh bạn gửi trong khung chat, dùng để trả lời bạn.|The name, phone number, address and note you enter when ordering, used to deliver that order. Messages and photos you send in the chat, used to answer you.
 Đưa cho ai|Who receives it
